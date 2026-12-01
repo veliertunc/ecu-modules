@@ -1,0 +1,184 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "20dffaa1-4a7e-564a-a9c3-dd6d1d3f46ca")
+	(paper "A3")
+	(title_block
+		(title "Communication Module - Overview")
+		(date "2026-12-01")
+		(rev "A")
+		(company "ecu_modules")
+		(comment 1 "2x RS-232 (ST3232, TX/RX/RTS/CTS), 2x RS-485/RS-422 (STR485 pair, 20 Mbps / 250 kbps)")
+		(comment 2 "System bus RS-485 on UART5, debug VCP on LPUART1")
+	)
+	(lib_symbols)
+	(sheet
+		(at 20 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "dae06110-0bd8-5136-bcc1-ced1ca36fbc0")
+		(property "Sheetname" "Power supply"
+			(at 20 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 20 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ccm"
+				(path "/20dffaa1-4a7e-564a-a9c3-dd6d1d3f46ca" (page "2"))
+			)
+		)
+	)
+	(sheet
+		(at 115 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "fe8dd131-68d8-5311-86b5-30d08b652503")
+		(property "Sheetname" "System bus"
+			(at 115 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "bus.kicad_sch"
+			(at 115 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ccm"
+				(path "/20dffaa1-4a7e-564a-a9c3-dd6d1d3f46ca" (page "3"))
+			)
+		)
+	)
+	(sheet
+		(at 210 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "d19045c8-2094-509e-a87b-c7573d7c269b")
+		(property "Sheetname" "MCU"
+			(at 210 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 210 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ccm"
+				(path "/20dffaa1-4a7e-564a-a9c3-dd6d1d3f46ca" (page "4"))
+			)
+		)
+	)
+	(sheet
+		(at 305 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "4ba65256-3efa-5a67-80ae-039d7be20724")
+		(property "Sheetname" "RS-232 ports"
+			(at 305 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rs232.kicad_sch"
+			(at 305 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ccm"
+				(path "/20dffaa1-4a7e-564a-a9c3-dd6d1d3f46ca" (page "5"))
+			)
+		)
+	)
+	(sheet
+		(at 20 75)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "71cbfabe-6eaa-5d0f-b049-81c53b0af75c")
+		(property "Sheetname" "RS-485 / RS-422 ports"
+			(at 20 74.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rs485.kicad_sch"
+			(at 20 105.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ccm"
+				(path "/20dffaa1-4a7e-564a-a9c3-dd6d1d3f46ca" (page "6"))
+			)
+		)
+	)
+	(text "CCM - Communication Module (gateway)\nMCU STM32G474RET6.\nRS232_1: USART1 PC4/PC5 + RTS PA12 / CTS PA11.  RS232_2: UART4 PC10/PC11 + RTS PA15 / CTS PB7.\nP1: USART2 PA2/PA3, DE PA1.  P2: USART3 PB10/PB11, DE PB14.  Bus: UART5 PC12/PD2, DE PB4.\nPer RS-485/422 port: LINK_A + LINK_B fitted = RS-485 2-wire, removed = RS-422 4-wire.\nSLR GPIO low = 20 Mbps, high = 250 kbps (STR485 DS12713)."
+		(exclude_from_sim no)
+		(at 20 130 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "a820aad9-1fb3-55a4-9a3a-abd60e12a3f5")
+	)
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "filename": "acm.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {}
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "60b668fd-8943-55c6-9740-d29e8237bbfa",
+      "Root"
+    ],
+    [
+      "e1b94c74-d5ee-5df6-825f-89c7fb27b74b",
+      "Power supply"
+    ],
+    [
+      "0f9405a5-1566-5f4b-ae70-079cf6f64f3f",
+      "System bus"
+    ],
+    [
+      "5ad44211-b2f1-596d-873d-010a2ea3614d",
+      "MCU"
+    ],
+    [
+      "0a9a645a-7f65-5608-8825-137f9fe472ce",
+      "Analog inputs"
+    ],
+    [
+      "e301aa28-f1f6-55f3-8aab-c8cccca8fedf",
+      "Analog outputs"
+    ]
+  ],
+  "text_variables": {}
+}

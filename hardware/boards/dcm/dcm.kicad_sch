@@ -1,0 +1,184 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "c96d830f-1ef0-5399-8981-688f74fe5be3")
+	(paper "A3")
+	(title_block
+		(title "Digital Control Module - Overview")
+		(date "2026-12-01")
+		(rev "A")
+		(company "ecu_modules")
+		(comment 1 "2x VNH5019A-E H-bridge (DC motor / proportional valve), 2x quadrature encoder")
+		(comment 2 "4x DO low-side (IPS4260L). VMOT 8-24 V operating (VNH5019A-E limit)")
+	)
+	(lib_symbols)
+	(sheet
+		(at 20 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "3e4dac24-ec3e-5a5f-b7fc-0e286c7c1a87")
+		(property "Sheetname" "Power supply"
+			(at 20 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 20 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3" (page "2"))
+			)
+		)
+	)
+	(sheet
+		(at 115 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "796d7421-0736-50ab-9515-5a1d11142cfe")
+		(property "Sheetname" "System bus"
+			(at 115 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "bus.kicad_sch"
+			(at 115 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3" (page "3"))
+			)
+		)
+	)
+	(sheet
+		(at 210 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "ed6634ea-d68d-5140-b950-174833639da3")
+		(property "Sheetname" "MCU"
+			(at 210 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 210 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3" (page "4"))
+			)
+		)
+	)
+	(sheet
+		(at 305 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "b4192dec-ef2a-5341-bcb6-fbddc758a8ee")
+		(property "Sheetname" "H-bridges"
+			(at 305 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "hbridge.kicad_sch"
+			(at 305 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3" (page "5"))
+			)
+		)
+	)
+	(sheet
+		(at 20 75)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "a09ee7de-e89b-5e72-ba22-223f9027241f")
+		(property "Sheetname" "Encoders and outputs"
+			(at 20 74.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "io.kicad_sch"
+			(at 20 105.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3" (page "6"))
+			)
+		)
+	)
+	(text "DCM - Digital Control Module\nMCU STM32G474RET6. H-bridge PWM on TIM1 CH1/CH2 (20 kHz), current sense on ADC1.\nEncoders on TIM2 and TIM3 in encoder mode. System bus on USART1, debug VCP on USART3.\nTODO(verify): VNH5019A-E reverse-battery MOSFET (CP pin) is not fitted; VMOT must be\nexternally fused and polarity protected."
+		(exclude_from_sim no)
+		(at 20 130 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "6b4c4883-5be1-5df2-8426-b06d82eb427a")
+	)
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+	(embedded_fonts no)
+)

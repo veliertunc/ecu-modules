@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "filename": "ccm.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {}
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "20dffaa1-4a7e-564a-a9c3-dd6d1d3f46ca",
+      "Root"
+    ],
+    [
+      "dae06110-0bd8-5136-bcc1-ced1ca36fbc0",
+      "Power supply"
+    ],
+    [
+      "fe8dd131-68d8-5311-86b5-30d08b652503",
+      "System bus"
+    ],
+    [
+      "d19045c8-2094-509e-a87b-c7573d7c269b",
+      "MCU"
+    ],
+    [
+      "4ba65256-3efa-5a67-80ae-039d7be20724",
+      "RS-232 ports"
+    ],
+    [
+      "71cbfabe-6eaa-5d0f-b049-81c53b0af75c",
+      "RS-485 / RS-422 ports"
+    ]
+  ],
+  "text_variables": {}
+}

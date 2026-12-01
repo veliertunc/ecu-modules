@@ -1,0 +1,184 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "60b668fd-8943-55c6-9740-d29e8237bbfa")
+	(paper "A3")
+	(title_block
+		(title "Analog Control Module - Overview")
+		(date "2026-12-01")
+		(rev "A")
+		(company "ecu_modules")
+		(comment 1 "8x AI 0-10 V / 4-20 mA (jumper), 2x AO 0-10 V, 2x AO 4-20 mA source")
+		(comment 2 "AO 0-10 V full scale needs VIN >= 12 V")
+	)
+	(lib_symbols)
+	(sheet
+		(at 20 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "e1b94c74-d5ee-5df6-825f-89c7fb27b74b")
+		(property "Sheetname" "Power supply"
+			(at 20 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 20 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "acm"
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa" (page "2"))
+			)
+		)
+	)
+	(sheet
+		(at 115 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "0f9405a5-1566-5f4b-ae70-079cf6f64f3f")
+		(property "Sheetname" "System bus"
+			(at 115 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "bus.kicad_sch"
+			(at 115 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "acm"
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa" (page "3"))
+			)
+		)
+	)
+	(sheet
+		(at 210 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "5ad44211-b2f1-596d-873d-010a2ea3614d")
+		(property "Sheetname" "MCU"
+			(at 210 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 210 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "acm"
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa" (page "4"))
+			)
+		)
+	)
+	(sheet
+		(at 305 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "0a9a645a-7f65-5608-8825-137f9fe472ce")
+		(property "Sheetname" "Analog inputs"
+			(at 305 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ai.kicad_sch"
+			(at 305 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "acm"
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa" (page "5"))
+			)
+		)
+	)
+	(sheet
+		(at 20 75)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "e301aa28-f1f6-55f3-8aab-c8cccca8fedf")
+		(property "Sheetname" "Analog outputs"
+			(at 20 74.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ao.kicad_sch"
+			(at 20 105.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "acm"
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa" (page "6"))
+			)
+		)
+	)
+	(text "ACM - Analog Control Module\nMCU STM32G474RET6, ADC1 IN1-4/IN6-9, DAC1 OUT1/OUT2, DAC2 OUT1, OPAMP3 follower on PB1.\nTODO(verify RM0440): AOI2 uses DAC3_CH2 routed internally to OPAMP3_VINP, output PB1.\nAI: 150R burden by jumper (4-20 mA), 22k/10k divider (0-10 V), TSV912 buffers.\nAO V: TSB572 gain 3.2. AO I: TSB572 + BD139/BD140, 8.05 mA/V (RULES.md 4.4)."
+		(exclude_from_sim no)
+		(at 20 130 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "82fa8848-8be4-5df3-8a78-cd2c33f9afe0")
+	)
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+	(embedded_fonts no)
+)

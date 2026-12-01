@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "filename": "mcm.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {}
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "1fd6e336-af72-5014-9609-266c9cc0b388",
+      "Root"
+    ],
+    [
+      "4fc6e0b6-5440-51e2-afd9-e8659897d5a3",
+      "Power supply"
+    ],
+    [
+      "5cb6ab58-66ff-5bc2-93d3-24cf17079b4b",
+      "MCU"
+    ],
+    [
+      "947d0da9-0860-5f42-929a-92daeec73803",
+      "System bus segments"
+    ],
+    [
+      "87bb32fb-c62d-5e74-8730-77d4cf38d26f",
+      "Service interfaces"
+    ]
+  ],
+  "text_variables": {}
+}

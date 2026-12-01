@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "filename": "iom.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {}
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "baa72f7f-8ab4-5230-8198-1926db5267f3",
+      "Root"
+    ],
+    [
+      "7522594e-f3f7-5b73-8aa8-92811245dd20",
+      "Power supply"
+    ],
+    [
+      "ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d",
+      "System bus"
+    ],
+    [
+      "f778f587-8280-579c-a99e-b74d13e0eab2",
+      "MCU"
+    ],
+    [
+      "792cbab4-73ab-5731-9bee-ae6887680812",
+      "Digital inputs"
+    ],
+    [
+      "c40bcccb-4d5d-5526-ba16-637fd2d7c5b1",
+      "Digital outputs"
+    ]
+  ],
+  "text_variables": {}
+}

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "filename": "dcm.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {}
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "c96d830f-1ef0-5399-8981-688f74fe5be3",
+      "Root"
+    ],
+    [
+      "3e4dac24-ec3e-5a5f-b7fc-0e286c7c1a87",
+      "Power supply"
+    ],
+    [
+      "796d7421-0736-50ab-9515-5a1d11142cfe",
+      "System bus"
+    ],
+    [
+      "ed6634ea-d68d-5140-b950-174833639da3",
+      "MCU"
+    ],
+    [
+      "b4192dec-ef2a-5341-bcb6-fbddc758a8ee",
+      "H-bridges"
+    ],
+    [
+      "a09ee7de-e89b-5e72-ba22-223f9027241f",
+      "Encoders and outputs"
+    ]
+  ],
+  "text_variables": {}
+}

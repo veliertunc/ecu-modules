@@ -1,0 +1,19 @@
+# KiCad
+*-backups/
+*.lck
+fp-info-cache
+*.kicad_prl
+_autosave-*
+~*.kicad_sch
+*.bak
+
+# Python
+__pycache__/
+*.pyc
+
+# Firmware build output
+build/
+*.elf
+*.bin
+*.hex
+*.map

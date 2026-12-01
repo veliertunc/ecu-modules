@@ -1,0 +1,184 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "baa72f7f-8ab4-5230-8198-1926db5267f3")
+	(paper "A3")
+	(title_block
+		(title "IO Module - Overview")
+		(date "2026-12-01")
+		(rev "A")
+		(company "ecu_modules")
+		(comment 1 "16x DI 12/24 V (sinking, PNP sensors), 8x DO low-side 0.5 A (IPS4260L)")
+		(comment 2 "Supply 9-30 V from system bus; DO field supply VDO 8-30 V on its own terminal")
+	)
+	(lib_symbols)
+	(sheet
+		(at 20 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "7522594e-f3f7-5b73-8aa8-92811245dd20")
+		(property "Sheetname" "Power supply"
+			(at 20 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 20 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3" (page "2"))
+			)
+		)
+	)
+	(sheet
+		(at 115 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d")
+		(property "Sheetname" "System bus"
+			(at 115 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "bus.kicad_sch"
+			(at 115 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3" (page "3"))
+			)
+		)
+	)
+	(sheet
+		(at 210 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "f778f587-8280-579c-a99e-b74d13e0eab2")
+		(property "Sheetname" "MCU"
+			(at 210 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 210 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3" (page "4"))
+			)
+		)
+	)
+	(sheet
+		(at 305 30)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "792cbab4-73ab-5731-9bee-ae6887680812")
+		(property "Sheetname" "Digital inputs"
+			(at 305 29.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "di.kicad_sch"
+			(at 305 60.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3" (page "5"))
+			)
+		)
+	)
+	(sheet
+		(at 20 75)
+		(size 80 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "c40bcccb-4d5d-5526-ba16-637fd2d7c5b1")
+		(property "Sheetname" "Digital outputs"
+			(at 20 74.2884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "do.kicad_sch"
+			(at 20 105.5884 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3" (page "6"))
+			)
+		)
+	)
+	(text "IOM - IO Module\nMCU STM32G474RET6. System bus RS-485 (STR485) on USART1 with hardware DE.\nDI: 10k wetting + 47k/10k divider + BAT54S clamp (RULES.md 4.4).\nDO: 2x IPS4260L, ILIM 1.0 A, cut-off 1 ms. Loads connect between DOx and VDO."
+		(exclude_from_sim no)
+		(at 20 130 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left top)
+		)
+		(uuid "a7b08c18-f2e4-5cc0-aa0b-adbd9c9d5c9e")
+	)
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+	(embedded_fonts no)
+)
