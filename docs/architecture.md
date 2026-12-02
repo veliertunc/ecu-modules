@@ -27,6 +27,7 @@
 | 3.3 V | LD1117S33TR, ferrite-filtered +3V3A for VDDA/VREF+ |
 | MCU | STM32G474 per AN5093 Fig. 8, 24 MHz HSE, SWD + VCP on STDC14 |
 | Bus | STR485, SLR tied high (250 kbps), 120 Ω termination jumper |
+| CAN | L9616 per DocID7425 Fig. 3, 120 Ω termination jumper, FDCAN TX open-drain + 2.2 kΩ to 5 V. MCM/CCM: 3 ports on a dedicated +5V_CAN L7983 |
 
 ## Power budget (+5 V rail, L7983 limit 300 mA)
 
@@ -41,7 +42,10 @@ The LDO passes its load current straight through, so the +3V3 load equals the
 | LED | 2 | 4 | 2 | 2 | 2 | 2 |
 | TSV912 (dual) | 1 | – | – | 4 | – | – |
 | EEPROM, misc. | 5 | 1 | 1 | 1 | 1 | 1 |
-| **Total (mA)** | | **149** | **191** | **103** | **99** | **99** |
+| L9616 dominant (on +5V) | 80 | – | – | 1 | 1 | 1 |
+| VNH5019A-E DIAG pull-ups | 6 | – | – | – | 1 | – |
+| **Total +5V (mA)** | | **149** | **191** | **183** | **185** | **179** |
+| L9616 dominant on separate +5V_CAN (mA) | 80 | 3 → **240** | 3 → **240** | – | – | – |
 
 Field loads (IPS4260L outputs, VNH5019A-E bridges, ACM op-amps) are fed from
 `VDO`, `VMOT` or `AVDD`, not from +5 V.

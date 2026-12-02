@@ -5,7 +5,7 @@ from kigen import Board
 MCU = "MCU_ST_STM32G4:STM32G474RETx"
 DI_PINS = ["PA0", "PA1", "PA2", "PA3", "PA4", "PA5", "PA6", "PA7",
            "PB0", "PB1", "PB2", "PB10", "PB11", "PB12", "PB13", "PB14"]
-DO_PINS = ["PC6", "PC7", "PC8", "PC9", "PA8", "PA9", "PA10", "PA11"]
+DO_PINS = ["PC6", "PC7", "PC8", "PC9", "PB15", "PA9", "PA10", "PA11"]
 
 
 def build(symlib):
@@ -15,10 +15,13 @@ def build(symlib):
     b.root_notes.append("IOM - IO Module\n"
                         "MCU STM32G474RET6. System bus RS-485 (STR485) on USART1 with hardware DE.\n"
                         "DI: 10k wetting + 47k/10k divider + BAT54S clamp (RULES.md 4.4).\n"
-                        "DO: 2x IPS4260L, ILIM 1.0 A, cut-off 1 ms. Loads connect between DOx and VDO.")
+                        "DO: 2x IPS4260L, ILIM 1.0 A, cut-off 1 ms. Loads connect between DOx and VDO.\n"
+                        "CAN1: FDCAN3 PA8/PA15. CAN: L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V; FDCAN pins are 5 V tolerant (FT).")
 
     B.power_supply(b.sheet("power", "Power supply"))
-    B.bus_node(b.sheet("bus", "System bus"))
+    bus = b.sheet("bus", "System bus and CAN")
+    B.bus_node(bus)
+    B.can_port(bus, "CAN1", "CAN1_TXD", "CAN1_RXD")
 
     m = b.sheet("mcu", "MCU")
     assign = {"PB6": ("BUS_TX", "USART1_TX"), "PB7": ("BUS_RX", "USART1_RX"), "PA12": ("BUS_DE", "USART1_DE"),
@@ -26,7 +29,8 @@ def build(symlib):
               "PC12": ("DOB_OL", "GPIO_EXTI"), "PD2": ("DOB_FLT", "GPIO_EXTI"),
               "PC0": ("ADDR0", "GPIO_Input"), "PC1": ("ADDR1", "GPIO_Input"),
               "PC2": ("ADDR2", "GPIO_Input"), "PC3": ("ADDR3", "GPIO_Input"),
-              "PC4": ("LED_RUN", "GPIO_Output"), "PC5": ("LED_FAULT", "GPIO_Output")}
+              "PC4": ("LED_RUN", "GPIO_Output"), "PC5": ("LED_FAULT", "GPIO_Output"),
+              "PA8": ("CAN1_RXD", "FDCAN3_RX"), "PA15": ("CAN1_TXD", "FDCAN3_TX")}
     for n, p in enumerate(DI_PINS, 1):
         assign[p] = ("DI%d_MCU" % n, "GPIO_Input")
     for n, p in enumerate(DO_PINS, 1):

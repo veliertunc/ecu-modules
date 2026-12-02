@@ -14,11 +14,11 @@ change it here first, in its own commit, with the reason.
 
 | Code | Module                       | MCU             | Key function                                          |
 |------|------------------------------|-----------------|-------------------------------------------------------|
-| MCM  | Master Controller Module     | STM32G474VETx   | System bus master (2 segments), RS-232 service, USB    |
-| CCM  | Communication Module         | STM32G474RETx   | All-in-one gateway: 2× RS-232, 2× RS-485/RS-422        |
-| ACM  | Analog Control Module        | STM32G474RETx   | 8× AI (0–10 V / 4–20 mA), 2× AO 0–10 V, 2× AO 4–20 mA |
-| DCM  | Digital Control Module       | STM32G474RETx   | 2× H-bridge (VNH5019A-E), 4× encoder/frequency in, 4× low-side out |
-| IOM  | IO Module                    | STM32G474RETx   | 16× digital in, 8× protected low-side out (IPS4260L)  |
+| MCM  | Master Controller Module     | STM32G474VETx   | System bus master (2 segments), 3× CAN, RS-232 service, USB |
+| CCM  | Communication Module         | STM32G474RETx   | All-in-one gateway: 2× RS-232, 2× RS-485/RS-422, 3× CAN |
+| ACM  | Analog Control Module        | STM32G474RETx   | 8× AI (0–10 V / 4–20 mA), 2× AO 0–10 V, 2× AO 4–20 mA, 1× CAN |
+| DCM  | Digital Control Module       | STM32G474RETx   | 2× H-bridge (VNH5019A-E), 4× encoder/frequency in, 4× low-side out, 1× CAN |
+| IOM  | IO Module                    | STM32G474RETx   | 16× digital in, 8× protected low-side out (IPS4260L), 1× CAN |
 
 All modules share:
 
@@ -27,6 +27,8 @@ All modules share:
   120 Ω termination by jumper). Node address from a 4-position DIP switch.
 * **Power input**: 9–30 V DC nominal (12 V and 24 V systems), reverse-polarity
   protected, TVS clamped, L7983 buck to +5 V, LDO to +3V3.
+* **CAN**: every module has at least one CAN port; MCM and CCM have three
+  (one per STM32G474 FDCAN instance). See §4.5.
 * **Debug**: ST STDC14 connector (STLINK-V3 compatible) with SWD + VCP.
 * **Status LEDs**: RUN (green), FAULT (red).
 
@@ -68,6 +70,7 @@ All modules share:
 | Analog-supply TVS           | SM6T33A           | Diode:SM6T33A                             | 600 W |
 | ESD array (14 V lines)      | ESDA14V2SC5       | Power_Protection:ESDA14V2SC5              | AI / AO terminals |
 | USB ESD                     | USBLC6-2SC6       | Power_Protection:USBLC6-2SC6              | DS4260 Fig. 13: capacitor on VBUS |
+| CAN transceiver             | L9616             | ecu_st:L9616 (custom)                     | AEC-Q100, ISO 11898, ≤ 1 Mbaud, VS 4.5–5.5 V, 80 mA dominant. Pinout DocID7425 Rev 3 Table 2; wiring Fig. 3 |
 | EEPROM                      | M24C02-WMN6TP     | Memory_EEPROM:M24C02-WMN                  | Master configuration storage |
 
 Parts that were evaluated and **rejected** (do not re-introduce without updating this file):
@@ -186,6 +189,17 @@ firmware/
   cables); CCM ports and MCM segments drive SLR from a GPIO.
 * MCU UART pins must use the hardware `USARTx_DE` alternate function for RS-485
   driver enable wherever the pin map allows it.
+
+* **CAN** (L9616, DocID7425 Rev 3): Figure 3 wiring, 120 Ω termination on a
+  jumper at each bus end, ASC tied to GND (≤ 1 Mbaud), RX1 unconnected.
+  * L9616 needs TXO ≥ 0.7 × VS (Table 4), so the FDCAN TX pin runs as
+    open-drain with a 2.2 kΩ pull-up to the transceiver's VS. RXO swings to VS.
+  * Therefore **every FDCAN RX/TX pin must be 5 V tolerant (FT, FT_a, FT_c,
+    FT_f, FT_u)**. PB12/PB13 are TT_a and must never carry CAN.
+  * L9616 draws up to 80 mA dominant. Boards with three ports (MCM, CCM) get
+    a second L7983PU50R for `+5V_CAN`; single-port boards use `+5V`.
+  * ST offers no standalone CAN FD transceiver, so the FDCAN peripherals run
+    in classic CAN mode (≤ 1 Mbaud).
 
 ### 4.6 MCU pin rules (STM32G474)
 

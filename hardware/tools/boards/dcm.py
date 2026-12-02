@@ -13,16 +13,20 @@ def build(symlib):
         "4x DO low-side (IPS4260L). VMOT 8-24 V operating (VNH5019A-E limit)"])
     b.root_notes.append("DCM - Digital Control Module\n"
                         "MCU STM32G474RET6. H-bridge PWM on TIM1 CH1/CH2 (20 kHz), current sense on ADC1.\n"
-                        "Encoders on TIM2 and TIM3 in encoder mode. System bus on USART1, debug VCP on USART3.\n"
+                        "Encoders on TIM2 and TIM3 in encoder mode. System bus on USART1 (PC4/PC5), VCP on USART3.\n"
+                        "CAN1: FDCAN2 PB5/PB6, L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V (FT pins).\n"
                         "VNH5019A-E wired per DocID15701 Figure 4 (option A): STD140N6F7 reverse-battery MOSFET\n"
                         "driven by CP. VMOT must still be externally fused.")
 
     B.power_supply(b.sheet("power", "Power supply"))
-    B.bus_node(b.sheet("bus", "System bus"))
+    bus = b.sheet("bus", "System bus and CAN")
+    B.bus_node(bus)
+    B.can_port(bus, "CAN1", "CAN1_TXD", "CAN1_RXD")
 
     m = b.sheet("mcu", "MCU")
     assign = {
-        "PB6": ("BUS_TX", "USART1_TX"), "PB7": ("BUS_RX", "USART1_RX"), "PA12": ("BUS_DE", "USART1_DE"),
+        "PC4": ("BUS_TX", "USART1_TX"), "PC5": ("BUS_RX", "USART1_RX"), "PA12": ("BUS_DE", "USART1_DE"),
+        "PB5": ("CAN1_RXD", "FDCAN2_RX"), "PB6": ("CAN1_TXD", "FDCAN2_TX"),
         "PB10": ("VCP_TX", "USART3_TX"), "PB11": ("VCP_RX", "USART3_RX"),
         "PA8": ("HB1_PWM", "TIM1_CH1"), "PA9": ("HB2_PWM", "TIM1_CH2"),
         "PC6": ("HB1_INA", "GPIO_Output"), "PC7": ("HB1_INB", "GPIO_Output"),
@@ -34,10 +38,10 @@ def build(symlib):
         "PA6": ("ENC2_A_MCU", "TIM3_CH1"), "PA7": ("ENC2_B_MCU", "TIM3_CH2"),
         "PB12": ("DO1_CTL", "GPIO_Output"), "PB13": ("DO2_CTL", "GPIO_Output"),
         "PB14": ("DO3_CTL", "GPIO_Output"), "PB15": ("DO4_CTL", "GPIO_Output"),
-        "PB4": ("DO_OL", "GPIO_EXTI"), "PB5": ("DO_FLT", "GPIO_EXTI"),
+        "PB4": ("DO_OL", "GPIO_EXTI"), "PA10": ("DO_FLT", "GPIO_EXTI"),
         "PC0": ("ADDR0", "GPIO_Input"), "PC1": ("ADDR1", "GPIO_Input"),
         "PC2": ("ADDR2", "GPIO_Input"), "PC3": ("ADDR3", "GPIO_Input"),
-        "PC4": ("LED_RUN", "GPIO_Output"), "PC5": ("LED_FAULT", "GPIO_Output")}
+        "PA4": ("LED_RUN", "GPIO_Output"), "PA5": ("LED_FAULT", "GPIO_Output")}
     B.mcu(m, b, MCU, "STM32G474RETx", assign, vcp=("VCP_TX", "VCP_RX"),
           leds={"LED_RUN": "green", "LED_FAULT": "red"}, dip=["ADDR0", "ADDR1", "ADDR2", "ADDR3"])
 

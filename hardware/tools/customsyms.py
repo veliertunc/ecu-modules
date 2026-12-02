@@ -130,6 +130,37 @@ def std140n6f7(symlib):
     return s
 
 
+def l9616():
+    """L9616 high-speed CAN transceiver, SO-8. Pinout from ST DocID7425 Rev 3,
+    Table 2 (1 TXO, 2 GND, 3 VS, 4 RXO, 5 RX1, 6 C_L, 7 C_H, 8 ASC)."""
+    name = "L9616"
+    body = [S("symbol"), name + "_0_1",
+            [S("rectangle"), [S("start"), -7.62, 7.62], [S("end"), 7.62, -7.62],
+             [S("stroke"), [S("width"), 0.254], [S("type"), S("default")]], [S("fill"), [S("type"), S("background")]]]]
+    pins = [
+        _pin("input", -10.16, 5.08, 0, "TXO", "1"),
+        _pin("output", -10.16, 2.54, 0, "RXO", "4"),
+        _pin("input", -10.16, -2.54, 0, "ASC", "8"),
+        _pin("output", -10.16, -5.08, 0, "RX1", "5"),
+        _pin("bidirectional", 10.16, 2.54, 180, "C_H", "7"),
+        _pin("bidirectional", 10.16, -2.54, 180, "C_L", "6"),
+        _pin("power_in", 0, 10.16, 270, "VS", "3"),
+        _pin("power_in", 0, -10.16, 90, "GND", "2"),
+    ]
+    return [S("symbol"), name, [S("exclude_from_sim"), S("no")], [S("in_bom"), S("yes")], [S("on_board"), S("yes")],
+            [S("property"), "Reference", "U", [S("at"), -7.62, 8.89, 0], effects(justify="left bottom")],
+            [S("property"), "Value", name, [S("at"), 1.27, 8.89, 0], effects(justify="left bottom")],
+            [S("property"), "Footprint", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", [S("at"), 0, -12.7, 0],
+             effects(hide=True)],
+            [S("property"), "Datasheet", "https://www.st.com/resource/en/datasheet/l9616.pdf",
+             [S("at"), 0, -15.24, 0], effects(hide=True)],
+            [S("property"), "Description", "Automotive high-speed CAN transceiver, ISO 11898, 1 Mbaud, VS 4.5-5.5 V, "
+                                           "SO-8 (pinout DocID7425 Rev 3 Table 2)", [S("at"), 0, -17.78, 0],
+             effects(hide=True)],
+            [S("property"), "ki_keywords", "CAN transceiver ST", [S("at"), 0, 0, 0], effects(hide=True)],
+            body, [S("symbol"), name + "_1_1"] + pins, [S("embedded_fonts"), S("no")]]
+
+
 def register(symlib):
     """Create custom symbols if they are not in ecu_st.kicad_sym yet."""
     if "ecu_st:ST3232" not in symlib.custom:
@@ -138,5 +169,7 @@ def register(symlib):
         symlib.add_custom("TSB572", tsb572(symlib))
     if "ecu_st:STD140N6F7" not in symlib.custom:
         symlib.add_custom("STD140N6F7", std140n6f7(symlib))
+    if "ecu_st:L9616" not in symlib.custom:
+        symlib.add_custom("L9616", l9616())
     if "ecu_st:IPS4260L" not in symlib.custom:
         symlib.add_custom("IPS4260L", ips4260l())

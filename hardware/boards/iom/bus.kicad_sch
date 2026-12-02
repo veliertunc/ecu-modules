@@ -5,7 +5,7 @@
 	(uuid "ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d")
 	(paper "A4")
 	(title_block
-		(title "IO Module - System bus")
+		(title "IO Module - System bus and CAN")
 		(date "2026-12-02")
 		(rev "A")
 		(company "ecu_modules")
@@ -107,6 +107,128 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names (offset 1.016) (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke (width 0.1524) (type default))
+					(fill (type none))
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke (width 0.1524) (type default))
+					(fill (type none))
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke (width 0.1524) (type default))
+					(fill (type none))
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "3"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -777,6 +899,176 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "ecu_st:L9616"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -7.62 8.89 0)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left bottom)
+				)
+			)
+			(property "Value" "L9616"
+				(at 1.27 8.89 0)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+				(at 0 -12.7 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/l9616.pdf"
+				(at 0 -15.24 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "Description" "Automotive high-speed CAN transceiver, ISO 11898, 1 Mbaud, VS 4.5-5.5 V, SO-8 (pinout DocID7425 Rev 3 Table 2)"
+				(at 0 -17.78 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "CAN transceiver ST"
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(symbol "L9616_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+			)
+			(symbol "L9616_1_1"
+				(pin input line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "TXO"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin output line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "RXO"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "4"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "ASC"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "8"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin output line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "RX1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "5"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "C_H"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "7"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "C_L"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "6"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 10.16 270)
+					(length 2.54)
+					(name "VS"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "3"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3V3"
 			(power)
 			(pin_numbers (hide yes))
@@ -843,6 +1135,89 @@
 				)
 			)
 			(symbol "+3V3_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name "~"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:+5V"
+			(power)
+			(pin_numbers (hide yes))
+			(pin_names (offset 0) (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(effects
+					(font (size 1.27 1.27))
+					(hide yes)
+				)
+			)
+			(symbol "+5V_0_1"
+				(polyline
+					(pts (xy -0.762 1.27) (xy 0 2.54))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0 2.54) (xy 0.762 1.27))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0 0) (xy 0 2.54))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "+5V_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -2488,6 +2863,736 @@
 		)
 		(uuid "519648e7-3cb6-53f6-9d20-9ab43587b6b6")
 	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 35.56 104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "54dafe57-503f-54cf-87d9-bcf71b5c239f")
+		(property "Reference" "J3"
+			(at 35.56 99.06 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "CAN1"
+			(at 35.56 109.22 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Connector_Phoenix_MC:PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal"
+			(at 35.56 104.14 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 35.56 104.14 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 35.56 104.14 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "926b4945-26ee-55df-8028-c471ab6e54b6"))
+		(pin "2" (uuid "265b7db4-e12e-593b-b147-b43006a83b02"))
+		(pin "3" (uuid "c984f941-28d1-5550-af7d-4515f2cb91ac"))
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3/ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d" (reference "J3") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 30.48 106.68) (xy 27.94 106.68))
+		(stroke (width 0) (type default))
+		(uuid "b5c3536e-66ab-510e-a0e3-63bab4c57c53")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 27.94 106.68 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "86c1dfb5-bcff-5295-bf49-c0d48428ef6c")
+		(property "Reference" "#PWR052"
+			(at 21.59 106.68 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 21.865 106.68 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 27.94 106.68 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 27.94 106.68 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 27.94 106.68 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "8ece2fa1-cd9a-5d7f-9f99-1969bbe750f0"))
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3/ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d" (reference "#PWR052") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 30.48 104.14) (xy 27.94 104.14))
+		(stroke (width 0) (type default))
+		(uuid "5ccf35a2-9425-5e4c-9254-a2df19cda9d7")
+	)
+	(label "CAN1_L"
+		(at 27.94 104.14 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "50f1ca64-07b9-5469-b181-c2b25456205f")
+	)
+	(wire
+		(pts (xy 30.48 101.6) (xy 27.94 101.6))
+		(stroke (width 0) (type default))
+		(uuid "2415c187-5f1f-5f7c-8971-0d722c187ff8")
+	)
+	(label "CAN1_H"
+		(at 27.94 101.6 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "f0d6e583-a247-5e71-9a91-4d151f44a668")
+	)
+	(symbol
+		(lib_id "ecu_st:L9616")
+		(at 71.12 116.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "381df5f9-8ab5-5066-b8d3-280d8bb71b07")
+		(property "Reference" "U4"
+			(at 63.5 107.95 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Value" "L9616"
+			(at 72.39 107.95 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 71.12 129.54 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/l9616.pdf"
+			(at 71.12 132.08 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Automotive high-speed CAN transceiver, ISO 11898, 1 Mbaud, VS 4.5-5.5 V, SO-8 (pinout DocID7425 Rev 3 Table 2)"
+			(at 71.12 134.62 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "STMicroelectronics"
+			(at 71.12 116.84 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "MPN" "L9616"
+			(at 71.12 116.84 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "35b2cafd-1d75-5132-8601-55eab425aef6"))
+		(pin "4" (uuid "1adb2e33-e980-5b8e-a68f-53baa5c144f5"))
+		(pin "8" (uuid "3ecb2466-e2ef-57c7-84ce-a1023f1c4bb5"))
+		(pin "5" (uuid "9ca3f6ed-24a6-5281-b300-21534bfd3d00"))
+		(pin "7" (uuid "15e83b28-4844-5744-b440-cfbc3a5ff134"))
+		(pin "6" (uuid "adb26d0d-d7d0-5f35-9ff4-ab448b76904d"))
+		(pin "3" (uuid "53caa5fe-0f2a-5a53-bbe7-5ecce14f6844"))
+		(pin "2" (uuid "1671594b-886b-5e9e-a7e9-7a8d61944627"))
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3/ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d" (reference "U4") (unit 1))
+			)
+		)
+	)
+	(no_connect
+		(at 60.96 121.92)
+		(uuid "d0586e1b-6b7b-5dc0-b41d-c39b8a18d53c")
+	)
+	(wire
+		(pts (xy 60.96 119.38) (xy 58.42 119.38))
+		(stroke (width 0) (type default))
+		(uuid "ad1aa50d-8f0c-5b1e-8d75-0918b9655d23")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 58.42 119.38 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "a98a4b04-d0db-57da-85ce-abf6e61941fd")
+		(property "Reference" "#PWR053"
+			(at 52.07 119.38 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 52.345 119.38 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 58.42 119.38 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 58.42 119.38 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 58.42 119.38 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1cc3aacb-4409-5406-aade-64ed9d907010"))
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3/ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d" (reference "#PWR053") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 60.96 114.3) (xy 58.42 114.3))
+		(stroke (width 0) (type default))
+		(uuid "1e46eba8-b3ca-59b1-9819-915c4d9413f6")
+	)
+	(global_label "CAN1_RXD"
+		(shape bidirectional)
+		(at 58.42 114.3 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "d705ee8f-1e46-568a-a80b-767cb26dcf6f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 58.42 114.3 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 60.96 111.76) (xy 58.42 111.76))
+		(stroke (width 0) (type default))
+		(uuid "100154b9-3df6-5a2b-ab56-f0f6ed5179a8")
+	)
+	(global_label "CAN1_TXD"
+		(shape bidirectional)
+		(at 58.42 111.76 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "a43d0bb9-bf13-53c3-bce2-985c49b55621")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 58.42 111.76 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 71.12 127) (xy 71.12 129.54))
+		(stroke (width 0) (type default))
+		(uuid "0aff2c46-ac3c-554a-826d-a1d268168953")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 71.12 129.54 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "074d2ab9-b03f-5866-99a4-a96f145d08b7")
+		(property "Reference" "#PWR054"
+			(at 71.12 135.89 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 71.12 135.615 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 71.12 129.54 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 71.12 129.54 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 71.12 129.54 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "0da9f083-3f8b-5084-920d-4124f85dbefe"))
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3/ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d" (reference "#PWR054") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 71.12 106.68) (xy 71.12 104.14))
+		(stroke (width 0) (type default))
+		(uuid "2ee548e2-35fb-5cc0-8048-ef76d19f232a")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 71.12 104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "afa45d6d-6032-57aa-a661-1fcfc135de24")
+		(property "Reference" "#PWR055"
+			(at 71.12 107.95 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 71.12 98.065 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 71.12 104.14 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 71.12 104.14 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 71.12 104.14 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "b7c1ed0a-c521-5552-9c88-712fd99dcd17"))
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3/ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d" (reference "#PWR055") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 81.28 119.38) (xy 83.82 119.38))
+		(stroke (width 0) (type default))
+		(uuid "ba8f0687-cb64-5ed1-857e-ae4ec5b59472")
+	)
+	(label "CAN1_L"
+		(at 83.82 119.38 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "2b8f89e6-ecc7-516d-abfb-4fda5f1923a8")
+	)
+	(wire
+		(pts (xy 81.28 114.3) (xy 83.82 114.3))
+		(stroke (width 0) (type default))
+		(uuid "4d2f75ef-9a67-5751-931b-f2cc4ecc90bb")
+	)
+	(label "CAN1_H"
+		(at 83.82 114.3 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "b5840be8-5454-59be-8f16-d9cd1f7268f9")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 104.14 109.22 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8081e95f-1fa4-57f4-bf34-dc2b4cbd91bb")
+		(property "Reference" "R4"
+			(at 106.172 109.22 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "2.2k"
+			(at 104.14 109.22 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 102.362 109.22 90)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 104.14 109.22 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 104.14 109.22 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1aba489d-bbe9-5728-8b52-9cdcb9c800b3"))
+		(pin "2" (uuid "bcbafa4e-b655-55d4-a0f5-b8e3fb91b9d1"))
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3/ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d" (reference "R4") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 104.14 113.03) (xy 104.14 115.57))
+		(stroke (width 0) (type default))
+		(uuid "b94a30fc-3ec3-5c27-ac92-d5d196bbc0d4")
+	)
+	(global_label "CAN1_TXD"
+		(shape bidirectional)
+		(at 104.14 115.57 270)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "f0011620-a7d8-5aad-9d06-8fbec55b5c09")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 104.14 115.57 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 104.14 105.41) (xy 104.14 102.87))
+		(stroke (width 0) (type default))
+		(uuid "833d2b17-ccf1-5d3f-98b5-689c2fd9713f")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 104.14 102.87 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "b82adcd9-cb5e-549c-9530-7a13242c3a25")
+		(property "Reference" "#PWR056"
+			(at 104.14 106.68 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 104.14 96.795 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 104.14 102.87 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 104.14 102.87 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 104.14 102.87 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "0836781b-695c-5136-8ef6-07e6b4683e71"))
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3/ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d" (reference "#PWR056") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 116.84 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7eba1449-501b-52f3-8a75-7e70c0826f98")
+		(property "Reference" "R5"
+			(at 118.872 111.76 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "120R"
+			(at 116.84 111.76 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 115.062 111.76 90)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 116.84 111.76 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 116.84 111.76 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "bb393e93-2393-5687-826e-5405e827dda2"))
+		(pin "2" (uuid "a7573bcc-251e-54b7-bab1-df2b70e4038a"))
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3/ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d" (reference "R5") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 116.84 115.57) (xy 116.84 118.11))
+		(stroke (width 0) (type default))
+		(uuid "61324e4b-5e34-5592-99de-fa0a7c28c57b")
+	)
+	(label "CAN1_TERM"
+		(at 116.84 118.11 270)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "89cad3a9-388d-5561-9700-c5c63d98b12f")
+	)
+	(wire
+		(pts (xy 116.84 107.95) (xy 116.84 105.41))
+		(stroke (width 0) (type default))
+		(uuid "b0577602-b9f0-53d8-9b6a-568b7a692e18")
+	)
+	(label "CAN1_H"
+		(at 116.84 105.41 90)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "af8ac0b5-f594-5825-a1de-146d2ecdfd02")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 147.32 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "52719416-1216-5d5f-8349-4154932e7ee5")
+		(property "Reference" "JP2"
+			(at 147.32 99.06 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "TERM"
+			(at 147.32 106.68 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 147.32 101.6 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 147.32 101.6 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 147.32 101.6 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "06520336-a1fa-5b7d-a2ba-b5db79560343"))
+		(pin "2" (uuid "5b02cae5-243d-54fe-a6c6-672139789bc2"))
+		(instances
+			(project "iom"
+				(path "/baa72f7f-8ab4-5230-8198-1926db5267f3/ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d" (reference "JP2") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 142.24 104.14) (xy 139.7 104.14))
+		(stroke (width 0) (type default))
+		(uuid "b397f048-7910-599f-8049-e877ed053a10")
+	)
+	(label "CAN1_L"
+		(at 139.7 104.14 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "74549891-1db0-533d-9e45-76dfd99c44eb")
+	)
+	(wire
+		(pts (xy 142.24 101.6) (xy 139.7 101.6))
+		(stroke (width 0) (type default))
+		(uuid "417f2db5-76f3-5090-baa0-a8df3039003e")
+	)
+	(label "CAN1_TERM"
+		(at 139.7 101.6 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "75ebe3ae-ac4d-546b-851b-882fbe775e29")
+	)
 	(text "System bus RS-485 (Modbus-RTU) BUS"
 		(exclude_from_sim no)
 		(at 15 24.5 0)
@@ -2500,6 +3605,19 @@
 			(justify left bottom)
 		)
 		(uuid "bd6989ba-c75a-50de-a7f1-00de6f088808")
+	)
+	(text "CAN1 (L9616, DocID7425 Fig. 3)"
+		(exclude_from_sim no)
+		(at 15 93.05 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "18723a4e-a68b-569d-aa93-7fe68dd3f2d3")
 	)
 	(embedded_fonts no)
 )

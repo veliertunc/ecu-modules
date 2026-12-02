@@ -26,7 +26,7 @@ CHAR_W = 1.05            # approx. advance of 1.27 mm KiCad font
 PAPERS = [("A4", 297, 210), ("A3", 420, 297), ("A2", 594, 420), ("A1", 841, 594), ("A0", 1189, 841)]
 
 POWER_SYMBOLS = {"GND": "power:GND", "+3V3": "power:+3V3", "+5V": "power:+5V"}
-POWER_NETS = {"GND", "+3V3", "+5V", "+3V3A", "VIN", "VIN_PROT", "AVDD", "VDO", "VMOT"}
+POWER_NETS = {"GND", "+3V3", "+5V", "+5V_CAN", "+3V3A", "VIN", "VIN_PROT", "AVDD", "VDO", "VMOT"}
 # body direction of each power symbol at rotation 0 (lib coords, y up)
 POWER_UP = {"power:+3V3", "power:+5V", "power:VCC", "power:PWR_FLAG"}
 

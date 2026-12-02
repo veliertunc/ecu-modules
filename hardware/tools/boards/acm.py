@@ -17,12 +17,15 @@ def build(symlib):
                         "MCU STM32G474RET6, ADC1 IN1-4/IN6-9, DAC1 OUT1/OUT2, DAC2 OUT1, OPAMP3 follower on PB1.\n"
                         "TODO(verify RM0440): AOI2 uses DAC3_CH2 routed internally to OPAMP3_VINP, output PB1.\n"
                         "AI: 150R burden by jumper (4-20 mA), 22k/10k divider (0-10 V), TSV912 buffers.\n"
-                        "AO V: TSB572 gain 3.2. AO I: TSB572 + BD139/BD140, 8.05 mA/V (RULES.md 4.4).")
+                        "AO V: TSB572 gain 3.2. AO I: TSB572 + BD139/BD140, 8.05 mA/V (RULES.md 4.4).\n"
+                        "CAN1: FDCAN3 PA8/PA15. CAN: L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V; FDCAN pins are 5 V tolerant (FT).")
 
     pw = b.sheet("power", "Power supply")
     B.power_supply(pw)
     B.avdd_supply(pw)
-    B.bus_node(b.sheet("bus", "System bus"))
+    bus = b.sheet("bus", "System bus and CAN")
+    B.bus_node(bus)
+    B.can_port(bus, "CAN1", "CAN1_TXD", "CAN1_RXD")
 
     m = b.sheet("mcu", "MCU")
     assign = {"PB6": ("BUS_TX", "USART1_TX"), "PB7": ("BUS_RX", "USART1_RX"), "PA12": ("BUS_DE", "USART1_DE"),
@@ -31,7 +34,8 @@ def build(symlib):
               "PA6": ("AOI1_SET", "DAC2_OUT1"), "PB1": ("AOI2_SET", "OPAMP3_VOUT"),
               "PC6": ("ADDR0", "GPIO_Input"), "PC7": ("ADDR1", "GPIO_Input"),
               "PC8": ("ADDR2", "GPIO_Input"), "PC9": ("ADDR3", "GPIO_Input"),
-              "PC12": ("LED_RUN", "GPIO_Output"), "PD2": ("LED_FAULT", "GPIO_Output")}
+              "PC12": ("LED_RUN", "GPIO_Output"), "PD2": ("LED_FAULT", "GPIO_Output"),
+              "PA8": ("CAN1_RXD", "FDCAN3_RX"), "PA15": ("CAN1_TXD", "FDCAN3_TX")}
     for n, (p, f) in enumerate(AI_PINS, 1):
         assign[p] = ("AI%d_ADC" % n, f)
     B.mcu(m, b, MCU, "STM32G474RETx", assign, vcp=("VCP_TX", "VCP_RX"),

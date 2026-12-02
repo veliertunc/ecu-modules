@@ -52,28 +52,16 @@ def conn(sh, nets, value=None, fp=None):
 
 
 # ---------------------------------------------------------------- power
-def power_supply(sh, vin="VIN", fuse="1.1A"):
-    """VIN -> polyfuse -> TVS -> reverse diode -> VIN_PROT -> L7983 5 V -> LD1117 3.3 V."""
+def power_supply(sh, vin="VIN", fuse="1.1A", can_rail=False):
+    """VIN -> polyfuse -> TVS -> reverse diode -> VIN_PROT -> L7983 5 V -> LD1117 3.3 V.
+    can_rail: second L7983 for +5V_CAN (boards with three L9616, 3 x 80 mA)."""
     sh.group("Input protection")
     sh.add("Device:Polyfuse", "F", fuse, {"1": vin, "2": "VIN_F"}, FUSE1812)
     sh.add("Diode:SM15T36A", "D", "SM15T36A", {"1": "VIN_F", "2": "GND"}, fields=st("SM15T36A"))
     sh.add("Device:D_Schottky", "D", "STPS3L60U", {"1": "VIN_PROT", "2": "VIN_F"}, SMB, fields=st("STPS3L60U"))
     sh.add("Device:C_Polarized", "C", "47uF/63V", {"1": "VIN_PROT", "2": "GND"}, CP8x10)
 
-    # DS13354 Figure 1 (typical application circuit): EN/UVLO tied to VIN,
-    # VBIAS tied to GND, CIN and COUT only. Values from Table 8 (5 V, 500 kHz):
-    # CIN 1 uF, CVCC 470 nF, L 100 uH, COUT 3.3 uF, RFSW 5.6 k to GND (Table 7).
-    # LNM/LCM high = low-noise mode (pin table option).
-    sh.group("5 V buck (L7983PU50R, DS13354 Fig. 1, Table 7/8)")
-    sh.add("Regulator_Switching:L7983PU50R", "U", "L7983PU50R",
-           {"8": "VIN_PROT", "7": "VIN_PROT", "3": "BUCK_VCC", "5": "BUCK_VCC", "4": "BUCK_FSW",
-            "10": "GND", "6": "PG_5V", "9": "BUCK_LX", "1": "+5V", "2": "GND"}, fields=st("L7983PU50R"))
-    C(sh, "1uF/100V", "VIN_PROT", fp=C1206)
-    C(sh, "470nF", "BUCK_VCC")
-    R(sh, "5.6k", "BUCK_FSW", "GND")
-    R(sh, "100k", "+5V", "PG_5V")
-    sh.add("Device:L", "L", "100uH", {"1": "BUCK_LX", "2": "+5V"}, L6045)
-    C(sh, "3.3uF/16V", "+5V", fp=C0805)
+    buck5v(sh, "+5V", "BUCK")
 
     # LD1117 DocID2572 Figure 4: CIN 100 nF, COUT 10 uF.
     sh.group("3.3 V LDO (LD1117S33TR, DocID2572 Fig. 4)")
@@ -87,6 +75,25 @@ def power_supply(sh, vin="VIN", fuse="1.1A"):
     sh.add("Device:FerriteBead", "FB", "600R@100MHz", {"1": "+3V3", "2": "+3V3A"}, FB0603)
     C(sh, "1uF", "+3V3A")
     C(sh, "100nF", "+3V3A")
+    if can_rail:
+        buck5v(sh, "+5V_CAN", "BUCKC")
+
+
+def buck5v(sh, out, tag):
+    """L7983PU50R 5 V buck. DS13354 Figure 1 (typical application circuit):
+    EN/UVLO tied to VIN, VBIAS tied to GND, CIN and COUT only. Values from
+    Table 8 (5 V, 500 kHz): CIN 1 uF, CVCC 470 nF, L 100 uH, COUT 3.3 uF,
+    RFSW 5.6 k to GND (Table 7). LNM/LCM high = low-noise mode (pin table)."""
+    sh.group("%s buck (L7983PU50R, DS13354 Fig. 1, Table 7/8)" % out)
+    sh.add("Regulator_Switching:L7983PU50R", "U", "L7983PU50R",
+           {"8": "VIN_PROT", "7": "VIN_PROT", "3": tag + "_VCC", "5": tag + "_VCC", "4": tag + "_FSW",
+            "10": "GND", "6": tag + "_PG", "9": tag + "_LX", "1": out, "2": "GND"}, fields=st("L7983PU50R"))
+    C(sh, "1uF/100V", "VIN_PROT", fp=C1206)
+    C(sh, "470nF", tag + "_VCC")
+    R(sh, "5.6k", tag + "_FSW", "GND")
+    R(sh, "100k", out, tag + "_PG")
+    sh.add("Device:L", "L", "100uH", {"1": tag + "_LX", "2": out}, L6045)
+    C(sh, "3.3uF/16V", out, fp=C0805)
 
 
 def avdd_supply(sh):
@@ -262,3 +269,22 @@ def rs232_port(sh, p):
     C(sh, "100nF", "+3V3")
     sh.add("Connector:DE9_Pins", "J", p, {"1": "NC", "2": p + "_RXD", "3": p + "_TXD", "4": "NC", "5": "GND",
                                            "6": "NC", "7": p + "_RTSO", "8": p + "_CTSI", "9": "NC"}, DB9)
+
+
+# ---------------------------------------------------------------- CAN
+def can_port(sh, name, tx, rx, vs="+5V"):
+    """L9616 high-speed CAN port (DocID7425 Rev 3).
+
+    Figure 3: controller TXO/RXO direct, RA = 120 ohm at each bus end (jumper).
+    ASC tied to GND for <= 1 Mbaud (section 4). RX1 (reference output) unused.
+    Table 4: TXO high level >= 0.7 x VS, so the 3.3 V MCU drives TXO with the
+    FDCAN TX pin in open-drain mode and a 2.2 k pull-up to VS. RXO swings to VS:
+    both MCU pins must be 5 V tolerant (FT), which the board pin maps ensure.
+    """
+    sh.group("%s (L9616, DocID7425 Fig. 3)" % name)
+    conn(sh, [name + "_H", name + "_L", "GND"], name)
+    sh.add("ecu_st:L9616", "U", "L9616", {"TXO": tx, "RXO": rx, "ASC": "GND", "RX1": "NC",
+                                         "C_H": name + "_H", "C_L": name + "_L", "VS": vs, "GND": "GND"},
+           fields=st("L9616"))
+    R(sh, "2.2k", vs, tx)
+    termination(sh, name + "_H", name + "_L", name + "_TERM")

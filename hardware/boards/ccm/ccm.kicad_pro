@@ -36,6 +36,10 @@
       "RS-232 ports"
     ],
     [
+      "439f657f-7015-5192-93f8-3264ae02bc84",
+      "CAN ports"
+    ],
+    [
       "71cbfabe-6eaa-5d0f-b049-81c53b0af75c",
       "RS-485 / RS-422 ports"
     ]

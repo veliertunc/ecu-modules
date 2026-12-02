@@ -21,9 +21,13 @@ text). This applies to all boards that use the part.
 | BAT54SFILM | BAT54 datasheet, package figure | OK | SOT-23 series configuration, pin 3 common. |
 | STPS3L60U, SM15T36A, SM6T33A | — | OK | Two-terminal parts; polarity checked against the symbol graphics. |
 | STD140N6F7 | STD140N6F7 datasheet, p. 1 | OK | G 1, D 2/tab, S 3 match the symbol. |
+| L9616 (added 2026-12-02) | DocID7425 Rev 3, Table 2, Table 4, Fig. 3, §4 | New | Pinout Table 2. Fig. 3: TXO/RXO to the controller, RA 120 Ω at each bus end (jumper). ASC to GND (≤ 1 Mbaud, §4). RX1 unused. Level interface required by Table 4 (TXO VIH ≥ 0.7 VS): FDCAN TX open-drain + 2.2 kΩ to VS; all FDCAN pins are FT. No supply capacitor is shown in the datasheet, so none is fitted (same policy as IPS4260L). |
 
 ## Still open
 
+* Supply decoupling for IPS4260L and L9616: neither datasheet shows a capacitor,
+  so none is fitted under RULES.md §4.0. General practice is 100 nF at VCC/VS;
+  adding it needs a decision recorded in RULES.md.
 * ACM AOI2: DAC3_CH2 → OPAMP3 follower → PB1 internal routing must be checked in
   RM0440 (reference manual not audited here).
 * IPS4260L footprint exposed pad (KiCad EP 2.85 × 4 mm vs. package 3.0 × 4.2 mm).

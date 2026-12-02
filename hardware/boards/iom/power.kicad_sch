@@ -2561,7 +2561,7 @@
 		(stroke (width 0) (type default))
 		(uuid "88d62d11-2f88-5499-8b3f-2be397a26524")
 	)
-	(label "PG_5V"
+	(label "BUCK_PG"
 		(at 58.42 78.74 0)
 		(fields_autoplaced yes)
 		(effects
@@ -3027,7 +3027,7 @@
 		(stroke (width 0) (type default))
 		(uuid "1db87c9d-e7dc-58b6-ac10-0ce8e23be952")
 	)
-	(label "PG_5V"
+	(label "BUCK_PG"
 		(at 129.54 92.71 270)
 		(fields_autoplaced yes)
 		(effects
@@ -4949,7 +4949,7 @@
 		)
 		(uuid "b8d52c63-80ad-5a19-8007-36d52977a956")
 	)
-	(text "5 V buck (L7983PU50R, DS13354 Fig. 1, Table 7/8)"
+	(text "+5V buck (L7983PU50R, DS13354 Fig. 1, Table 7/8)"
 		(exclude_from_sim no)
 		(at 15 69.67 0)
 		(effects
@@ -4960,7 +4960,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e9d98e8a-53ff-5bce-bd93-04c009f9b652")
+		(uuid "43f24df8-2ac1-5ef0-91a7-281006eedc85")
 	)
 	(text "3.3 V LDO (LD1117S33TR, DocID2572 Fig. 4)"
 		(exclude_from_sim no)

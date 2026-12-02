@@ -32,6 +32,10 @@
       "System bus segments"
     ],
     [
+      "635590d1-8195-56c4-b291-57f8b94e0443",
+      "CAN ports"
+    ],
+    [
       "87bb32fb-c62d-5e74-8730-77d4cf38d26f",
       "Service interfaces"
     ]

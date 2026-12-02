@@ -1,13 +1,14 @@
 Qty,References,Value,Footprint,Symbol,MPN,Manufacturer
-1,J3,STDC14,Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical_SMD,Connector:Conn_ST_STDC14,,
-1,JP1,TERM,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Connector_Generic:Conn_01x02,,
-1,J4,VMOT_IN,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Connector_Generic:Conn_01x02,,
-1,JP2,BOOT0 (2-3 = flash),Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Connector_Generic:Conn_01x03,,
+1,J4,STDC14,Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical_SMD,Connector:Conn_ST_STDC14,,
+2,JP1 JP2,TERM,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Connector_Generic:Conn_01x02,,
+1,J5,VMOT_IN,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",Connector_Generic:Conn_01x02,,
+1,JP3,BOOT0 (2-3 = flash),Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Connector_Generic:Conn_01x03,,
+1,J3,CAN1,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal",Connector_Generic:Conn_01x03,,
 1,J1,BUS_IN,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",Connector_Generic:Conn_01x04,,
 1,J2,BUS_OUT,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",Connector_Generic:Conn_01x04,,
-1,J7,DO1-4,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",Connector_Generic:Conn_01x04,,
-1,J5,MOTORS,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",Connector_Generic:Conn_01x04,,
-1,J6,ENCODERS,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_6-G-3.81_1x06_P3.81mm_Horizontal",Connector_Generic:Conn_01x06,,
+1,J8,DO1-4,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",Connector_Generic:Conn_01x04,,
+1,J6,MOTORS,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",Connector_Generic:Conn_01x04,,
+1,J7,ENCODERS,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_6-G-3.81_1x06_P3.81mm_Horizontal",Connector_Generic:Conn_01x06,,
 10,C5 C8 C9 C10 C12 C13 C14 C15 C18 C19,100nF,Capacitor_SMD:C_0603_1608Metric,Device:C,,
 1,C26,100nF/100V,Capacitor_SMD:C_0805_2012Metric,Device:C,,
 4,C27 C28 C29 C30,100pF,Capacitor_SMD:C_0603_1608Metric,Device:C,,
@@ -29,26 +30,27 @@ Qty,References,Value,Footprint,Symbol,MPN,Manufacturer
 1,D4,red,LED_SMD:LED_0603_1608Metric,Device:LED,,
 1,F1,1.1A,Fuse:Fuse_1812_4532Metric,Device:Polyfuse,,
 1,F2,500mA,Fuse:Fuse_1812_4532Metric,Device:Polyfuse,,
-2,R16 R26,1.5k,Resistor_SMD:R_0603_1608Metric,Device:R,,
+2,R18 R28,1.5k,Resistor_SMD:R_0603_1608Metric,Device:R,,
 1,R2,100k,Resistor_SMD:R_0603_1608Metric,Device:R,,
-11,R4 R15 R17 R25 R27 R29 R31 R33 R35 R42 R43,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,
-1,R3,120R,Resistor_SMD:R_0805_2012Metric,Device:R,,
-1,R41,120k,Resistor_SMD:R_0603_1608Metric,Device:R,,
-12,R6 R7 R8 R9 R10 R11 R12 R18 R19 R20 R21 R22,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,
-4,R36 R37 R38 R39,2.2k,Resistor_SMD:R_0603_1608Metric,Device:R,,
-4,R13 R14 R23 R24,3.3k,Resistor_SMD:R_0603_1608Metric,Device:R,,
-1,R5,390R,Resistor_SMD:R_0603_1608Metric,Device:R,,
-4,R28 R30 R32 R34,4.7k,Resistor_SMD:R_0603_1608Metric,Device:R,,
+11,R6 R17 R19 R27 R29 R31 R33 R35 R37 R44 R45,10k,Resistor_SMD:R_0603_1608Metric,Device:R,,
+2,R3 R5,120R,Resistor_SMD:R_0805_2012Metric,Device:R,,
+1,R43,120k,Resistor_SMD:R_0603_1608Metric,Device:R,,
+12,R8 R9 R10 R11 R12 R13 R14 R20 R21 R22 R23 R24,1k,Resistor_SMD:R_0603_1608Metric,Device:R,,
+5,R4 R38 R39 R40 R41,2.2k,Resistor_SMD:R_0603_1608Metric,Device:R,,
+4,R15 R16 R25 R26,3.3k,Resistor_SMD:R_0603_1608Metric,Device:R,,
+1,R7,390R,Resistor_SMD:R_0603_1608Metric,Device:R,,
+4,R30 R32 R34 R36,4.7k,Resistor_SMD:R_0603_1608Metric,Device:R,,
 1,R1,5.6k,Resistor_SMD:R_0603_1608Metric,Device:R,,
-1,R40,60.4k,Resistor_SMD:R_0603_1608Metric,Device:R,,
+1,R42,60.4k,Resistor_SMD:R_0603_1608Metric,Device:R,,
 4,D6 D7 D8 D9,BAT54SFILM,Package_TO_SOT_SMD:SOT-23,Diode:BAT54S,BAT54SFILM,STMicroelectronics
 2,D1 D5,SM15T36A,Diode_SMD:ST_D_SMC,Diode:SM15T36A,SM15T36A,STMicroelectronics
-2,U5 U6,VNH5019A-E,Package_SO:ST_MultiPowerSO-30,Driver_Motor:VNH5019A-E,VNH5019A-E,STMicroelectronics
+2,U6 U7,VNH5019A-E,Package_SO:ST_MultiPowerSO-30,Driver_Motor:VNH5019A-E,VNH5019A-E,STMicroelectronics
 1,U3,STR485,Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.646x3.1mm,Interface_UART:STR485,STR485,STMicroelectronics
-1,U4,STM32G474RETx,Package_QFP:LQFP-64_10x10mm_P0.5mm,MCU_ST_STM32G4:STM32G474RETx,STM32G474RET6,STMicroelectronics
+1,U5,STM32G474RETx,Package_QFP:LQFP-64_10x10mm_P0.5mm,MCU_ST_STM32G4:STM32G474RETx,STM32G474RET6,STMicroelectronics
 1,U2,LD1117S33TR,Package_TO_SOT_SMD:SOT-223-3_TabPin2,Regulator_Linear:LD1117S33TR_SOT223,LD1117S33TR,STMicroelectronics
 1,U1,L7983PU50R,Package_DFN_QFN:ST_DFN-10-1EP_3x3mm_P0.5mm_EP0.62x0.98mm,Regulator_Switching:L7983PU50R,L7983PU50R,STMicroelectronics
 1,SW2,ADDR,Button_Switch_SMD:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile,Switch:SW_DIP_x04,,
 1,SW1,RESET,Button_Switch_SMD:SW_SPST_TL3342,Switch:SW_Push,,
-1,U7,IPS4260L,Package_SO:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP2.85x4mm,ecu_st:IPS4260L,IPS4260L,STMicroelectronics
+1,U8,IPS4260L,Package_SO:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP2.85x4mm,ecu_st:IPS4260L,IPS4260L,STMicroelectronics
+1,U4,L9616,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,ecu_st:L9616,L9616,STMicroelectronics
 2,Q1 Q2,STD140N6F7,Package_TO_SOT_SMD:TO-252-2,ecu_st:STD140N6F7,STD140N6F7,STMicroelectronics

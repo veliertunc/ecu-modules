@@ -1,103 +1,108 @@
-+3V3               C6.1 C11.1 C12.1 C13.1 C14.1 C15.1 C16.1 C17.1 C18.1 D7.2 D8.2 D9.2 D10.2 D12.2 D13.2 D14.2 D15.2 FB1.1 J3.3 JP2.1 R7.1 R8.1 U2.2 U3.1 U3.10 U3.7 U4.1 U4.16 U4.32 U4.48 U4.64
-+3V3A              C7.1 C8.1 C19.1 C20.1 C28.1 C29.1 C34.1 C35.1 FB1.2 U4.28 U4.29 U5.8 U6.8 U7.8 U8.8
-+5V                C4.1 C5.1 L1.2 R2.1 U1.1 U2.3
-ADDR0              SW2.8 U4.38
-ADDR1              SW2.7 U4.39
-ADDR2              SW2.6 U4.40
-ADDR3              SW2.5 U4.41
-AI1                D6.1 J4.1 JP3.1 R10.1
-AI1_ADC            U4.12 U5.1 U5.2
-AI1_DIV            R10.2 R11.1 R12.1
-AI1_F              C24.1 D7.3 R12.2 U5.3
-AI1_SH             JP3.2 R9.1
-AI2                D6.3 J4.3 JP4.1 R14.1
-AI2_ADC            U4.13 U5.6 U5.7
-AI2_DIV            R14.2 R15.1 R16.1
-AI2_F              C25.1 D8.3 R16.2 U5.5
-AI2_SH             JP4.2 R13.1
-AI3                D6.4 J4.5 JP5.1 R18.1
-AI3_ADC            U4.14 U6.1 U6.2
-AI3_DIV            R18.2 R19.1 R20.1
-AI3_F              C26.1 D9.3 R20.2 U6.3
-AI3_SH             JP5.2 R17.1
-AI4                D6.5 J4.7 JP6.1 R22.1
-AI4_ADC            U4.17 U6.6 U6.7
-AI4_DIV            R22.2 R23.1 R24.1
-AI4_F              C27.1 D10.3 R24.2 U6.5
-AI4_SH             JP6.2 R21.1
-AI5                D11.1 J5.1 JP7.1 R26.1
-AI5_ADC            U4.8 U7.1 U7.2
-AI5_DIV            R26.2 R27.1 R28.1
-AI5_F              C30.1 D12.3 R28.2 U7.3
-AI5_SH             JP7.2 R25.1
-AI6                D11.3 J5.3 JP8.1 R30.1
-AI6_ADC            U4.9 U7.6 U7.7
-AI6_DIV            R30.2 R31.1 R32.1
-AI6_F              C31.1 D13.3 R32.2 U7.5
-AI6_SH             JP8.2 R29.1
-AI7                D11.4 J5.5 JP9.1 R34.1
-AI7_ADC            U4.10 U8.1 U8.2
-AI7_DIV            R34.2 R35.1 R36.1
-AI7_F              C32.1 D14.3 R36.2 U8.3
-AI7_SH             JP9.2 R33.1
-AI8                D11.5 J5.7 JP10.1 R38.1
-AI8_ADC            U4.11 U8.6 U8.7
-AI8_DIV            R38.2 R39.1 R40.1
-AI8_F              C33.1 D15.3 R40.2 U8.5
-AI8_SH             JP10.2 R37.1
-AOI1               D17.1 J6.5 Q2.2
-AOI1_B1            R47.1 U10.1
-AOI1_B1R           Q1.3 R47.2
-AOI1_B2            R50.1 U10.7
-AOI1_B2R           Q2.3 R50.2
-AOI1_C1            Q1.2 R49.2 U10.5
-AOI1_E1            Q1.1 R48.1 U10.2
-AOI1_E2            Q2.1 R51.2 U10.6
-AOI1_SET           U4.20 U10.3
-AOI2               D18.1 J6.7 Q4.2
-AOI2_B1            R52.1 U11.1
-AOI2_B1R           Q3.3 R52.2
-AOI2_B2            R55.1 U11.7
-AOI2_B2R           Q4.3 R55.2
-AOI2_C1            Q3.2 R54.2 U11.5
-AOI2_E1            Q3.1 R53.1 U11.2
-AOI2_E2            Q4.1 R56.2 U11.6
-AOI2_SET           U4.25 U11.3
-AOV1               D16.1 J6.1 R43.2
-AOV1_AMP           R41.1 R43.1 U9.1
-AOV1_FB            R41.2 R42.1 U9.2
-AOV1_SET           U4.18 U9.3
-AOV2               D16.3 J6.3 R46.2
-AOV2_AMP           R44.1 R46.1 U9.7
-AOV2_FB            R44.2 R45.1 U9.6
-AOV2_SET           U4.19 U9.5
-AVDD               C9.1 C10.1 C36.1 C37.1 C38.1 D3.1 R3.2 R49.1 R51.1 R54.1 R56.1 U9.8 U10.8 U11.8
-BOOT0              R5.1 U4.61
-BOOT0_SEL          JP2.2 R5.2
++3V3               C6.1 C11.1 C12.1 C13.1 C14.1 C15.1 C16.1 C17.1 C18.1 D7.2 D8.2 D9.2 D10.2 D12.2 D13.2 D14.2 D15.2 FB1.1 J4.3 JP3.1 R9.1 R10.1 U2.2 U3.1 U3.10 U3.7 U5.1 U5.16 U5.32 U5.48 U5.64
++3V3A              C7.1 C8.1 C19.1 C20.1 C28.1 C29.1 C34.1 C35.1 FB1.2 U5.28 U5.29 U6.8 U7.8 U8.8 U9.8
++5V                C4.1 C5.1 L1.2 R2.1 R5.1 U1.1 U2.3 U4.3
+ADDR0              SW2.8 U5.38
+ADDR1              SW2.7 U5.39
+ADDR2              SW2.6 U5.40
+ADDR3              SW2.5 U5.41
+AI1                D6.1 J5.1 JP4.1 R12.1
+AI1_ADC            U5.12 U6.1 U6.2
+AI1_DIV            R12.2 R13.1 R14.1
+AI1_F              C24.1 D7.3 R14.2 U6.3
+AI1_SH             JP4.2 R11.1
+AI2                D6.3 J5.3 JP5.1 R16.1
+AI2_ADC            U5.13 U6.6 U6.7
+AI2_DIV            R16.2 R17.1 R18.1
+AI2_F              C25.1 D8.3 R18.2 U6.5
+AI2_SH             JP5.2 R15.1
+AI3                D6.4 J5.5 JP6.1 R20.1
+AI3_ADC            U5.14 U7.1 U7.2
+AI3_DIV            R20.2 R21.1 R22.1
+AI3_F              C26.1 D9.3 R22.2 U7.3
+AI3_SH             JP6.2 R19.1
+AI4                D6.5 J5.7 JP7.1 R24.1
+AI4_ADC            U5.17 U7.6 U7.7
+AI4_DIV            R24.2 R25.1 R26.1
+AI4_F              C27.1 D10.3 R26.2 U7.5
+AI4_SH             JP7.2 R23.1
+AI5                D11.1 J6.1 JP8.1 R28.1
+AI5_ADC            U5.8 U8.1 U8.2
+AI5_DIV            R28.2 R29.1 R30.1
+AI5_F              C30.1 D12.3 R30.2 U8.3
+AI5_SH             JP8.2 R27.1
+AI6                D11.3 J6.3 JP9.1 R32.1
+AI6_ADC            U5.9 U8.6 U8.7
+AI6_DIV            R32.2 R33.1 R34.1
+AI6_F              C31.1 D13.3 R34.2 U8.5
+AI6_SH             JP9.2 R31.1
+AI7                D11.4 J6.5 JP10.1 R36.1
+AI7_ADC            U5.10 U9.1 U9.2
+AI7_DIV            R36.2 R37.1 R38.1
+AI7_F              C32.1 D14.3 R38.2 U9.3
+AI7_SH             JP10.2 R35.1
+AI8                D11.5 J6.7 JP11.1 R40.1
+AI8_ADC            U5.11 U9.6 U9.7
+AI8_DIV            R40.2 R41.1 R42.1
+AI8_F              C33.1 D15.3 R42.2 U9.5
+AI8_SH             JP11.2 R39.1
+AOI1               D17.1 J7.5 Q2.2
+AOI1_B1            R49.1 U11.1
+AOI1_B1R           Q1.3 R49.2
+AOI1_B2            R52.1 U11.7
+AOI1_B2R           Q2.3 R52.2
+AOI1_C1            Q1.2 R51.2 U11.5
+AOI1_E1            Q1.1 R50.1 U11.2
+AOI1_E2            Q2.1 R53.2 U11.6
+AOI1_SET           U5.20 U11.3
+AOI2               D18.1 J7.7 Q4.2
+AOI2_B1            R54.1 U12.1
+AOI2_B1R           Q3.3 R54.2
+AOI2_B2            R57.1 U12.7
+AOI2_B2R           Q4.3 R57.2
+AOI2_C1            Q3.2 R56.2 U12.5
+AOI2_E1            Q3.1 R55.1 U12.2
+AOI2_E2            Q4.1 R58.2 U12.6
+AOI2_SET           U5.25 U12.3
+AOV1               D16.1 J7.1 R45.2
+AOV1_AMP           R43.1 R45.1 U10.1
+AOV1_FB            R43.2 R44.1 U10.2
+AOV1_SET           U5.18 U10.3
+AOV2               D16.3 J7.3 R48.2
+AOV2_AMP           R46.1 R48.1 U10.7
+AOV2_FB            R46.2 R47.1 U10.6
+AOV2_SET           U5.19 U10.5
+AVDD               C9.1 C10.1 C36.1 C37.1 C38.1 D3.1 R3.2 R51.1 R53.1 R56.1 R58.1 U10.8 U11.8 U12.8
+BOOT0              R7.1 U5.61
+BOOT0_SEL          JP3.2 R7.2
 BUCK_FSW           R1.1 U1.4
 BUCK_LX            L1.1 U1.9
+BUCK_PG            R2.2 U1.6
 BUCK_VCC           C3.1 U1.3 U1.5
 BUS_A              J1.3 J2.3 R4.1 U3.8
 BUS_B              J1.4 J2.4 JP1.2 U3.9
-BUS_DE             U3.3 U4.46
-BUS_RX             U3.2 U4.60
+BUS_DE             U3.3 U5.46
+BUS_RX             U3.2 U5.60
 BUS_TERM           JP1.1 R4.2
-BUS_TX             U3.5 U4.59
-GND                C1.2 C2.2 C3.2 C4.2 C5.2 C6.2 C7.2 C8.2 C9.2 C10.2 C11.2 C12.2 C13.2 C14.2 C15.2 C16.2 C17.2 C18.2 C19.2 C20.2 C21.2 C22.2 C23.2 C24.2 C25.2 C26.2 C27.2 C28.2 C29.2 C30.2 C31.2 C32.2 C33.2 C34.2 C35.2 C36.2 C37.2 C38.2 D1.2 D3.2 D6.2 D7.1 D8.1 D9.1 D10.1 D11.2 D12.1 D13.1 D14.1 D15.1 D16.2 D17.2 D18.2 J1.2 J2.2 J3.11 J3.5/7 J4.2 J4.4 J4.6 J4.8 J5.2 J5.4 J5.6 J5.8 J6.2 J6.4 J6.6 J6.8 JP2.3 R1.2 R9.2 R11.2 R13.2 R15.2 R17.2 R19.2 R21.2 R23.2 R25.2 R27.2 R29.2 R31.2 R33.2 R35.2 R37.2 R39.2 R42.2 R45.2 R48.2 R53.2 SW1.2 SW2.1 SW2.2 SW2.3 SW2.4 U1.10/11 U1.2 U2.1 U3.11/6 U3.4 U4.15/31/47/63 U4.27 U5.4 U6.4 U7.4 U8.4 U9.4 U10.4 U11.4 Y1.2/4
-HSE_IN             C22.1 U4.5 Y1.1
-HSE_OUT            R6.1 U4.6
-HSE_XO             C23.1 R6.2 Y1.3
-LED_FAULT          D5.1 U4.55
-LED_FAULT_A        D5.2 R8.2
-LED_RUN            D4.1 U4.54
-LED_RUN_A          D4.2 R7.2
-NRST               C21.1 J3.12 SW1.1 U4.7
-PG_5V              R2.2 U1.6
-SWCLK              J3.6 U4.50
-SWDIO              J3.4 U4.49
-SWO                J3.8 U4.56
-VCP_RX             J3.14 U4.33
-VCP_TX             J3.13 U4.30
+BUS_TX             U3.5 U5.59
+CAN1_H             J3.1 R6.1 U4.7
+CAN1_L             J3.2 JP2.2 U4.6
+CAN1_RXD           U4.4 U5.42
+CAN1_TERM          JP2.1 R6.2
+CAN1_TXD           R5.2 U4.1 U5.51
+GND                C1.2 C2.2 C3.2 C4.2 C5.2 C6.2 C7.2 C8.2 C9.2 C10.2 C11.2 C12.2 C13.2 C14.2 C15.2 C16.2 C17.2 C18.2 C19.2 C20.2 C21.2 C22.2 C23.2 C24.2 C25.2 C26.2 C27.2 C28.2 C29.2 C30.2 C31.2 C32.2 C33.2 C34.2 C35.2 C36.2 C37.2 C38.2 D1.2 D3.2 D6.2 D7.1 D8.1 D9.1 D10.1 D11.2 D12.1 D13.1 D14.1 D15.1 D16.2 D17.2 D18.2 J1.2 J2.2 J3.3 J4.11 J4.5/7 J5.2 J5.4 J5.6 J5.8 J6.2 J6.4 J6.6 J6.8 J7.2 J7.4 J7.6 J7.8 JP3.3 R1.2 R11.2 R13.2 R15.2 R17.2 R19.2 R21.2 R23.2 R25.2 R27.2 R29.2 R31.2 R33.2 R35.2 R37.2 R39.2 R41.2 R44.2 R47.2 R50.2 R55.2 SW1.2 SW2.1 SW2.2 SW2.3 SW2.4 U1.10/11 U1.2 U2.1 U3.11/6 U3.4 U4.2 U4.8 U5.15/31/47/63 U5.27 U6.4 U7.4 U8.4 U9.4 U10.4 U11.4 U12.4 Y1.2/4
+HSE_IN             C22.1 U5.5 Y1.1
+HSE_OUT            R8.1 U5.6
+HSE_XO             C23.1 R8.2 Y1.3
+LED_FAULT          D5.1 U5.55
+LED_FAULT_A        D5.2 R10.2
+LED_RUN            D4.1 U5.54
+LED_RUN_A          D4.2 R9.2
+NRST               C21.1 J4.12 SW1.1 U5.7
+SWCLK              J4.6 U5.50
+SWDIO              J4.4 U5.49
+SWO                J4.8 U5.56
+VCP_RX             J4.14 U5.33
+VCP_TX             J4.13 U5.30
 VIN                F1.1 J1.1 J2.1
 VIN_F              D1.1 D2.2 F1.2
 VIN_PROT           C1.1 C2.1 D2.1 R3.1 U1.7 U1.8

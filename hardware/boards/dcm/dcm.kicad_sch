@@ -55,7 +55,7 @@
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
 		(uuid "796d7421-0736-50ab-9515-5a1d11142cfe")
-		(property "Sheetname" "System bus"
+		(property "Sheetname" "System bus and CAN"
 			(at 115 29.2884 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -168,7 +168,7 @@
 			)
 		)
 	)
-	(text "DCM - Digital Control Module\nMCU STM32G474RET6. H-bridge PWM on TIM1 CH1/CH2 (20 kHz), current sense on ADC1.\nEncoders on TIM2 and TIM3 in encoder mode. System bus on USART1, debug VCP on USART3.\nVNH5019A-E wired per DocID15701 Figure 4 (option A): STD140N6F7 reverse-battery MOSFET\ndriven by CP. VMOT must still be externally fused."
+	(text "DCM - Digital Control Module\nMCU STM32G474RET6. H-bridge PWM on TIM1 CH1/CH2 (20 kHz), current sense on ADC1.\nEncoders on TIM2 and TIM3 in encoder mode. System bus on USART1 (PC4/PC5), VCP on USART3.\nCAN1: FDCAN2 PB5/PB6, L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V (FT pins).\nVNH5019A-E wired per DocID15701 Figure 4 (option A): STD140N6F7 reverse-battery MOSFET\ndriven by CP. VMOT must still be externally fused."
 		(exclude_from_sim no)
 		(at 20 130 0)
 		(effects
