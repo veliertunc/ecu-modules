@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Analog Control Module - Analog outputs")
-		(date "2026-12-01")
+		(date "2026-12-02")
 		(rev "A")
 		(company "ecu_modules")
 		(comment 1 "8x AI 0-10 V / 4-20 mA (jumper), 2x AO 0-10 V, 2x AO 4-20 mA source")
@@ -1152,7 +1152,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Custom: standard dual op-amp pinout (TODO verify)"
+			(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Pinout per DS11248 Rev 9 Figure 2 / Table 2"
 				(at 0 0 0)
 				(effects
 					(font (size 1.27 1.27))
@@ -1552,8 +1552,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "abd30ee0-2dcf-5020-8cef-fde3467a3ce2")
-		(property "Reference" "#PWR170"
+		(uuid "00ea42f4-4e9e-57b7-b0c0-b15cc997adcc")
+		(property "Reference" "#PWR166"
 			(at 21.59 50.8 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1587,10 +1587,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "53096b8c-43ec-5197-80db-835cc0c8edfd"))
+		(pin "1" (uuid "fddcda6e-306a-53cd-a890-925baffc9c90"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR170") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR166") (unit 1))
 			)
 		)
 	)
@@ -1621,8 +1621,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "34ee8af5-9378-5c7e-b856-33b6e106d402")
-		(property "Reference" "#PWR171"
+		(uuid "6d96505e-7f1a-5ba9-8137-bbe539425d91")
+		(property "Reference" "#PWR167"
 			(at 21.59 45.72 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1656,10 +1656,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "9c1d1922-107a-500c-94d8-21f988053402"))
+		(pin "1" (uuid "235021f3-f55c-5b77-9971-bf26403d71f9"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR171") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR167") (unit 1))
 			)
 		)
 	)
@@ -1690,8 +1690,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "69066124-6cf1-5b8c-bde4-e7aec09badee")
-		(property "Reference" "#PWR172"
+		(uuid "4f986604-3d88-5e65-9f81-42b00ae1832d")
+		(property "Reference" "#PWR168"
 			(at 21.59 40.64 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1725,10 +1725,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "ee0dc299-d4dd-5cf9-b238-00f21b98d1dc"))
+		(pin "1" (uuid "c92e4899-ec0c-50be-9941-2036ff753469"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR172") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR168") (unit 1))
 			)
 		)
 	)
@@ -1759,8 +1759,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "875453cb-9bc6-50fa-ac7e-29e0e1d56d62")
-		(property "Reference" "#PWR173"
+		(uuid "244b73a2-c6c4-52ed-a95d-0d8a1612cfa5")
+		(property "Reference" "#PWR169"
 			(at 21.59 35.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1794,10 +1794,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "10aef750-c318-5882-80dd-3b4e7f4015cf"))
+		(pin "1" (uuid "3380a932-7cfc-5b15-8419-a2428a9d09d0"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR173") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR169") (unit 1))
 			)
 		)
 	)
@@ -1912,8 +1912,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "018b0e59-93ac-5deb-a925-7e7ad9835345")
-		(property "Reference" "#PWR174"
+		(uuid "19f93541-1bba-5c36-94ae-e940be79b987")
+		(property "Reference" "#PWR170"
 			(at 50.8 57.15 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1947,10 +1947,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "4afefff6-89e4-5332-a0ab-cdd8b940a78f"))
+		(pin "1" (uuid "eaeb5be1-b89a-5e7e-8c31-40c86db35a0e"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR174") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR170") (unit 1))
 			)
 		)
 	)
@@ -2067,8 +2067,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "9e325810-ce31-5b31-972b-c5c55e565e26")
-		(property "Reference" "#PWR175"
+		(uuid "0f8b2716-7e6d-5779-8706-5e3e9e6de544")
+		(property "Reference" "#PWR171"
 			(at 99.06 33.02 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2102,10 +2102,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "6e41110e-d12f-5331-9e51-bcdc8416aec8"))
+		(pin "1" (uuid "1ce624c2-fde8-5840-b582-172bc9b54e2d"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR175") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR171") (unit 1))
 			)
 		)
 	)
@@ -2200,8 +2200,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "34c58936-2416-57f9-b0af-6e889511040c")
-		(property "Reference" "#PWR176"
+		(uuid "598cc33d-5114-5582-9504-0753c8d62bb7")
+		(property "Reference" "#PWR172"
 			(at 134.62 33.02 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2235,10 +2235,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "27c72748-2c4e-5703-a1ac-b8265c5ebe30"))
+		(pin "1" (uuid "dcd59dc7-7c79-5e65-98cb-ca615ab634f4"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR176") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR172") (unit 1))
 			)
 		)
 	)
@@ -2279,7 +2279,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Custom: standard dual op-amp pinout (TODO verify)"
+		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Pinout per DS11248 Rev 9 Figure 2 / Table 2"
 			(at 40.64 83.82 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2500,8 +2500,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "c381f87b-6911-50cc-adaa-989527c0fb0d")
-		(property "Reference" "#PWR177"
+		(uuid "9f866fe7-99eb-5250-a1ed-3005bb1c0363")
+		(property "Reference" "#PWR173"
 			(at 86.36 106.68 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2535,10 +2535,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "7995e9fa-17f0-54cc-9598-7877631220c8"))
+		(pin "1" (uuid "325f6e19-56dc-5196-873b-35ec9cb0ec97"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR177") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR173") (unit 1))
 			)
 		)
 	)
@@ -2671,7 +2671,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Custom: standard dual op-amp pinout (TODO verify)"
+		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Pinout per DS11248 Rev 9 Figure 2 / Table 2"
 			(at 134.62 83.82 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2892,8 +2892,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "dd86264f-7ad9-50c3-bf92-b84d714aced5")
-		(property "Reference" "#PWR178"
+		(uuid "e7c20930-657c-5df7-a874-dcf246b39f75")
+		(property "Reference" "#PWR174"
 			(at 180.34 106.68 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2927,10 +2927,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "ff91a2d4-d9df-5fb6-a929-d33489afa9fc"))
+		(pin "1" (uuid "9c3e85d1-3c97-5ef7-95ad-673157f03946"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR178") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR174") (unit 1))
 			)
 		)
 	)
@@ -3063,7 +3063,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Custom: standard dual op-amp pinout (TODO verify)"
+		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Pinout per DS11248 Rev 9 Figure 2 / Table 2"
 			(at 210.82 93.98 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3105,8 +3105,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "1ac1d39a-a4ae-5e07-af50-a37d8a214531")
-		(property "Reference" "#PWR179"
+		(uuid "627b9c95-1143-5394-a237-9016f670a121")
+		(property "Reference" "#PWR175"
 			(at 208.28 110.49 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3140,10 +3140,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "0c252ab2-fe5b-5982-a5c6-c0db474cde47"))
+		(pin "1" (uuid "8e5a3920-dff4-5cdc-8dc0-0466f814e5aa"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR179") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR175") (unit 1))
 			)
 		)
 	)
@@ -3160,8 +3160,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "ae5ebede-0b16-59df-b915-286a9a6750a9")
-		(property "Reference" "#PWR180"
+		(uuid "adf8ed57-1f18-510b-ae5e-1ea7f253cded")
+		(property "Reference" "#PWR176"
 			(at 208.28 87.63 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3195,10 +3195,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "7975ba65-f099-5b7d-829b-d61ba29b804e"))
+		(pin "1" (uuid "b3d45066-def2-52c6-9772-d80f2165ff68"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR180") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR176") (unit 1))
 			)
 		)
 	)
@@ -3210,8 +3210,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b5bdefdd-74c3-5414-9287-50b7aae2758e")
-		(property "Reference" "C39"
+		(uuid "57661fb4-ea77-5396-bc66-d858fad5e718")
+		(property "Reference" "C36"
 			(at 226.695 86.36 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3246,18 +3246,18 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "b54f3ac4-4522-572a-a0e6-dfff77dc9fcd"))
-		(pin "2" (uuid "315854cd-94ad-56c8-be87-388cabea0975"))
+		(pin "1" (uuid "5f626e30-464e-57ee-8077-18dc1a007da9"))
+		(pin "2" (uuid "5bac3b37-0d81-5219-ab93-172e8ba26adb"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "C39") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "C36") (unit 1))
 			)
 		)
 	)
 	(wire
 		(pts (xy 226.06 92.71) (xy 226.06 95.25))
 		(stroke (width 0) (type default))
-		(uuid "2732432b-f141-5a1a-9e23-23c1bbeeb557")
+		(uuid "5435d29c-abd4-52db-b159-68870923b8b3")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3267,8 +3267,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "25378c00-2dcf-5e11-bfa3-53b9bc0cedf7")
-		(property "Reference" "#PWR181"
+		(uuid "3df8d33e-335e-50f5-9ea4-eb8bcb117f58")
+		(property "Reference" "#PWR177"
 			(at 226.06 101.6 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3302,17 +3302,17 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "643a6cec-132d-5e78-81d9-3840a37950ba"))
+		(pin "1" (uuid "dda804f0-d8f5-5e4a-be21-cacc2c7d61b7"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR181") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR177") (unit 1))
 			)
 		)
 	)
 	(wire
 		(pts (xy 226.06 85.09) (xy 226.06 82.55))
 		(stroke (width 0) (type default))
-		(uuid "905a1d91-622d-5681-8b8f-da6d1966c25d")
+		(uuid "d2ba5fc6-2f5c-5fac-b6b0-f14434129f34")
 	)
 	(symbol
 		(lib_id "power:VCC")
@@ -3322,8 +3322,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "458fef51-25e8-5fee-9f7f-e6e563eae7d4")
-		(property "Reference" "#PWR182"
+		(uuid "186dc376-05ca-5e7f-bb23-094ec1ae4c05")
+		(property "Reference" "#PWR178"
 			(at 226.06 86.36 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3357,10 +3357,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "f105cf26-7c7f-5d65-aedb-b4eb7a54c145"))
+		(pin "1" (uuid "54d18a44-435f-5ab3-9e20-e5ffdec87eb0"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR182") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR178") (unit 1))
 			)
 		)
 	)
@@ -3401,7 +3401,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Custom: standard dual op-amp pinout (TODO verify)"
+		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Pinout per DS11248 Rev 9 Figure 2 / Table 2"
 			(at 40.64 137.16 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3518,7 +3518,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Custom: standard dual op-amp pinout (TODO verify)"
+		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Pinout per DS11248 Rev 9 Figure 2 / Table 2"
 			(at 86.36 137.16 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3627,7 +3627,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Custom: standard dual op-amp pinout (TODO verify)"
+		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Pinout per DS11248 Rev 9 Figure 2 / Table 2"
 			(at 119.38 147.32 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3669,8 +3669,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "ab3d3b08-531b-5d86-98b5-e082a60b40f6")
-		(property "Reference" "#PWR183"
+		(uuid "b0d520ed-f624-54b3-9ffc-a9405a869603")
+		(property "Reference" "#PWR179"
 			(at 116.84 163.83 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3704,10 +3704,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "d38041b6-4479-55a8-8914-347a58123d38"))
+		(pin "1" (uuid "016f245f-81f7-5d94-be7f-6b8b45bae3a9"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR183") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR179") (unit 1))
 			)
 		)
 	)
@@ -3724,8 +3724,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "d045436c-fb31-59cf-acbb-0e1fbe0ca2d3")
-		(property "Reference" "#PWR184"
+		(uuid "6cb0fcb0-30dd-55a7-bb46-ddcdb4a9ad22")
+		(property "Reference" "#PWR180"
 			(at 116.84 140.97 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3759,10 +3759,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "87487561-87f2-529a-9737-400613405041"))
+		(pin "1" (uuid "4725dbf6-ba12-56d7-904a-ba6b6a6ff139"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR184") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR180") (unit 1))
 			)
 		)
 	)
@@ -3774,8 +3774,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0d6f654e-22f4-53e1-980c-4b9b39d81926")
-		(property "Reference" "C40"
+		(uuid "86127166-f99c-5385-9ff0-863ce706e100")
+		(property "Reference" "C37"
 			(at 135.255 139.7 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3810,18 +3810,18 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "68405cfe-23a6-5909-81c1-9377d357836b"))
-		(pin "2" (uuid "172787bd-cfd3-58e0-9873-52c4ca1020f9"))
+		(pin "1" (uuid "24a6fae8-228c-5980-8b26-21d18fe0bee9"))
+		(pin "2" (uuid "fb7c188a-a513-548b-9188-ccbe3dfd2622"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "C40") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "C37") (unit 1))
 			)
 		)
 	)
 	(wire
 		(pts (xy 134.62 146.05) (xy 134.62 148.59))
 		(stroke (width 0) (type default))
-		(uuid "cf10f01b-dd07-5e4e-8d77-bb8bcc880d45")
+		(uuid "0190d77b-21ca-541a-abd4-4795b852bc5b")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3831,8 +3831,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "0f1b7ff5-23cc-5bcb-b787-25b7885215ed")
-		(property "Reference" "#PWR185"
+		(uuid "98ae72cf-ef67-5d0a-8d26-f0439d5a4a9f")
+		(property "Reference" "#PWR181"
 			(at 134.62 154.94 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3866,17 +3866,17 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "78f16ece-d522-5ad8-99a6-d54bb2657bc1"))
+		(pin "1" (uuid "2a417e82-a3ff-524c-8877-1e6cb2eb444d"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR185") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR181") (unit 1))
 			)
 		)
 	)
 	(wire
 		(pts (xy 134.62 138.43) (xy 134.62 135.89))
 		(stroke (width 0) (type default))
-		(uuid "ebf70bdd-458e-5b55-81c3-37bc9519daef")
+		(uuid "cc28fdfa-4886-5197-a4bd-e10e3a845593")
 	)
 	(symbol
 		(lib_id "power:VCC")
@@ -3886,8 +3886,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "47305b5d-7cfe-507a-8153-aa89f13c2ab0")
-		(property "Reference" "#PWR186"
+		(uuid "8e90cc6f-47a5-5f9e-87a0-d5b92d9675be")
+		(property "Reference" "#PWR182"
 			(at 134.62 139.7 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3921,10 +3921,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "c3e025bc-7156-5163-b201-f97156597c36"))
+		(pin "1" (uuid "6f7306e2-98a4-564e-96e9-837ea0e3b5d5"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR186") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR182") (unit 1))
 			)
 		)
 	)
@@ -4180,8 +4180,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "c8ebaa9a-df90-50a5-a667-f34d64715626")
-		(property "Reference" "#PWR187"
+		(uuid "995a74a8-6a4a-5841-914e-6bf485e165af")
+		(property "Reference" "#PWR183"
 			(at 200.66 160.02 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4215,10 +4215,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "8b485229-1d7f-50c7-bd74-c2273f4fb670"))
+		(pin "1" (uuid "279f1e17-9cd1-5104-b3a3-bc595cd29870"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR187") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR183") (unit 1))
 			)
 		)
 	)
@@ -4313,8 +4313,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "414cb3eb-1d48-5bdb-aa9c-c32fc3e43cf7")
-		(property "Reference" "#PWR188"
+		(uuid "418816bf-c1a6-5279-95c4-671dda6f7f93")
+		(property "Reference" "#PWR184"
 			(at 215.9 139.7 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4348,10 +4348,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "e472fd11-0a28-55f8-8562-e8378068bd82"))
+		(pin "1" (uuid "edd00d58-a868-5706-93a2-3f7745c54539"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR188") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR184") (unit 1))
 			)
 		)
 	)
@@ -4621,8 +4621,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "dd5cf82d-7ffd-5cde-9485-657604bd91b0")
-		(property "Reference" "#PWR189"
+		(uuid "674e3a58-2410-5b91-bfa4-aa5d07639efd")
+		(property "Reference" "#PWR185"
 			(at 279.4 139.7 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4656,10 +4656,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "81beee7f-938b-549b-a255-e31706dba479"))
+		(pin "1" (uuid "7018cbb9-d617-5b58-af3b-9c91a06ac1b4"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR189") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR185") (unit 1))
 			)
 		)
 	)
@@ -4700,7 +4700,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Custom: standard dual op-amp pinout (TODO verify)"
+		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Pinout per DS11248 Rev 9 Figure 2 / Table 2"
 			(at 40.64 190.5 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4817,7 +4817,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Custom: standard dual op-amp pinout (TODO verify)"
+		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Pinout per DS11248 Rev 9 Figure 2 / Table 2"
 			(at 86.36 190.5 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4926,7 +4926,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Custom: standard dual op-amp pinout (TODO verify)"
+		(property "Description" "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. Pinout per DS11248 Rev 9 Figure 2 / Table 2"
 			(at 119.38 200.66 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4968,8 +4968,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "5c76ca6e-87da-5372-90ff-b1298e2275b2")
-		(property "Reference" "#PWR190"
+		(uuid "1d1b144f-4f64-536a-9fb8-9aef1300d8fe")
+		(property "Reference" "#PWR186"
 			(at 116.84 217.17 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5003,10 +5003,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "feae355c-d129-5eeb-8243-eb81e806d32f"))
+		(pin "1" (uuid "940fec83-2545-5233-bba6-373d446b293a"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR190") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR186") (unit 1))
 			)
 		)
 	)
@@ -5023,8 +5023,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "2f908290-c492-5263-864d-5f3c70d3f80e")
-		(property "Reference" "#PWR191"
+		(uuid "b1c322ea-3048-5edd-9ddc-6638bd48a754")
+		(property "Reference" "#PWR187"
 			(at 116.84 194.31 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5058,10 +5058,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "3fa008a1-3eb5-5a7e-9fca-0b743e09db38"))
+		(pin "1" (uuid "dc13d412-6c3c-524c-a98b-ffd0f7225eca"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR191") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR187") (unit 1))
 			)
 		)
 	)
@@ -5073,8 +5073,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "de38e78a-d72d-59fe-ac5e-0f11c33419a8")
-		(property "Reference" "C41"
+		(uuid "7493cde8-b742-5783-8dae-8a5444bafe75")
+		(property "Reference" "C38"
 			(at 135.255 195.58 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5109,18 +5109,18 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "204fd753-0b53-51e1-9106-30d10485b480"))
-		(pin "2" (uuid "1114e9a5-3f63-585d-88bd-0961fa211b8e"))
+		(pin "1" (uuid "c06257c1-8e2b-552c-8f2a-858f1f2dfb6f"))
+		(pin "2" (uuid "c04048e9-d172-5f3f-9a26-d0c2caecbd43"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "C41") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "C38") (unit 1))
 			)
 		)
 	)
 	(wire
 		(pts (xy 134.62 201.93) (xy 134.62 204.47))
 		(stroke (width 0) (type default))
-		(uuid "85fda723-1f51-5fc5-9aed-84508869cdf9")
+		(uuid "161c7376-044d-53ba-a758-4b0f95440811")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5130,8 +5130,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "13f99c5c-3712-52f0-8e3e-ceb295fbedca")
-		(property "Reference" "#PWR192"
+		(uuid "dc1e8fb1-f73d-56c3-8ba5-2c6b6db5b737")
+		(property "Reference" "#PWR188"
 			(at 134.62 210.82 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5165,17 +5165,17 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "58018775-eba4-5678-96cb-bbbde83dd7f1"))
+		(pin "1" (uuid "0dc795e1-42d6-59c3-bae1-a8a32e2dee91"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR192") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR188") (unit 1))
 			)
 		)
 	)
 	(wire
 		(pts (xy 134.62 194.31) (xy 134.62 191.77))
 		(stroke (width 0) (type default))
-		(uuid "547740a9-dfe5-57c0-b747-89a1dd22672d")
+		(uuid "034e74a9-bdfc-57aa-aa0b-f0f87889095e")
 	)
 	(symbol
 		(lib_id "power:VCC")
@@ -5185,8 +5185,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "54af0656-1ef5-5409-832a-09c578c87f76")
-		(property "Reference" "#PWR193"
+		(uuid "2ce4633b-db4a-58c4-ad69-d398704f55ad")
+		(property "Reference" "#PWR189"
 			(at 134.62 195.58 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5220,10 +5220,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "8fddee44-76ed-5d09-b515-78d98cbbbab3"))
+		(pin "1" (uuid "d0f2d3fc-75e1-56e0-b8f1-e8d0fb15febf"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR193") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR189") (unit 1))
 			)
 		)
 	)
@@ -5479,8 +5479,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "fb916ff4-cced-598c-ac06-194570abfb4a")
-		(property "Reference" "#PWR194"
+		(uuid "87065f84-0d32-5227-90d4-0f657dab3393")
+		(property "Reference" "#PWR190"
 			(at 200.66 213.36 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5514,10 +5514,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "44da67b4-2dc0-500e-9b7a-be2c10eed942"))
+		(pin "1" (uuid "74308f07-df27-590b-9fe1-96454e7c2c8f"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR194") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR190") (unit 1))
 			)
 		)
 	)
@@ -5612,8 +5612,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "86ea0a6c-adb3-568a-8c16-07c36ec76db1")
-		(property "Reference" "#PWR195"
+		(uuid "7ce01bfd-d8a8-53ed-b07e-6912ccff1dc6")
+		(property "Reference" "#PWR191"
 			(at 215.9 195.58 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5647,10 +5647,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "75d0f681-d6b0-5685-8d9c-b20e1533ff62"))
+		(pin "1" (uuid "c996fcf3-45c5-5dab-92cc-7c9e87191938"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR195") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR191") (unit 1))
 			)
 		)
 	)
@@ -5920,8 +5920,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "c11fc69f-a1bb-5905-9a51-2ed7133b2a67")
-		(property "Reference" "#PWR196"
+		(uuid "b55b50d0-0ffd-581f-8306-525352a80700")
+		(property "Reference" "#PWR192"
 			(at 279.4 195.58 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5955,10 +5955,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "952ad39f-b157-5586-bb37-e84f4cd6175d"))
+		(pin "1" (uuid "3015260c-220c-5144-91c4-e0cb171f90ad"))
 		(instances
 			(project "acm"
-				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR196") (unit 1))
+				(path "/60b668fd-8943-55c6-9740-d29e8237bbfa/e301aa28-f1f6-55f3-8aab-c8cccca8fedf" (reference "#PWR192") (unit 1))
 			)
 		)
 	)

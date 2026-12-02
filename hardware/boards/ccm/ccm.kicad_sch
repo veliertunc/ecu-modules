@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Communication Module - Overview")
-		(date "2026-12-01")
+		(date "2026-12-02")
 		(rev "A")
 		(company "ecu_modules")
 		(comment 1 "2x RS-232 (ST3232, TX/RX/RTS/CTS), 2x RS-485/RS-422 (STR485 pair, 20 Mbps / 250 kbps)")

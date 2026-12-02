@@ -50,13 +50,13 @@ def st3232(symlib):
     """ST3232: same SO-16 pinout as ST202E/MAX232 family (C1+ 1, VS+ 2, C1- 3,
     C2+ 4, C2- 5, VS- 6, T2OUT 7, R2IN 8, R2OUT 9, T2IN 10, T1IN 11, R1OUT 12,
     R1IN 13, T1OUT 14, GND 15, VCC 16). Graphic taken from the KiCad ST202ExD
-    symbol. TODO(verify) against the ST3232 datasheet before layout."""
+    symbol. Verified against ST3232B/C datasheet DocID7454 Rev 12, Figure 1 / Table 2."""
     s = _rename(symlib.flatten("Interface_UART", "ST202ExD"), "ST3232")
     _set_prop(s, "Value", "ST3232")
     _set_prop(s, "Footprint", "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm")
-    _set_prop(s, "Datasheet", "https://www.st.com/en/interfaces-and-transceivers/st3232.html")
+    _set_prop(s, "Datasheet", "https://www.st.com/resource/en/datasheet/st3232b.pdf")
     _set_prop(s, "Description", "3.0-5.5 V RS-232 dual driver/receiver, +/-15 kV ESD, 0.1 uF charge pump, SOIC-16. "
-                                "Custom: pinout as ST202E (TODO verify vs ST3232 datasheet)")
+                                "Pinout per DocID7454 Rev 12 Table 2; application circuit Figure 2 / Table 9")
     _set_prop(s, "ki_keywords", "RS232 transceiver ST")
     return s
 
@@ -69,7 +69,7 @@ def tsb572(symlib):
     _set_prop(s, "Footprint", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
     _set_prop(s, "Datasheet", "https://www.st.com/resource/en/datasheet/tsb572.pdf")
     _set_prop(s, "Description", "Dual 36 V, 2.5 MHz rail-to-rail input/output op-amp, SO-8. "
-                                "Custom: standard dual op-amp pinout (TODO verify)")
+                                "Pinout per DS11248 Rev 9 Figure 2 / Table 2")
     return s
 
 
@@ -118,11 +118,25 @@ def ips4260l():
             body, units, [S("embedded_fonts"), S("no")]]
 
 
+def std140n6f7(symlib):
+    """STD140N6F7 60 V 3.8 mOhm N-MOSFET, DPAK (G 1, D 2/tab, S 3) - same ST DPAK
+    pinout as the KiCad STD7NK40Z symbol. Used as the VNH5019A-E reverse-battery
+    switch (DocID15701 Figure 4)."""
+    s = _rename(symlib.flatten("Transistor_FET", "STD7NK40Z"), "STD140N6F7")
+    _set_prop(s, "Value", "STD140N6F7")
+    _set_prop(s, "Footprint", "Package_TO_SOT_SMD:TO-252-2")
+    _set_prop(s, "Datasheet", "https://www.st.com/resource/en/datasheet/std140n6f7.pdf")
+    _set_prop(s, "Description", "80 A Id, 60 V Vds, 3.8 mOhm max at Vgs 10 V, N-Channel STripFET F7 MOSFET, DPAK")
+    return s
+
+
 def register(symlib):
     """Create custom symbols if they are not in ecu_st.kicad_sym yet."""
     if "ecu_st:ST3232" not in symlib.custom:
         symlib.add_custom("ST3232", st3232(symlib))
     if "ecu_st:TSB572" not in symlib.custom:
         symlib.add_custom("TSB572", tsb572(symlib))
+    if "ecu_st:STD140N6F7" not in symlib.custom:
+        symlib.add_custom("STD140N6F7", std140n6f7(symlib))
     if "ecu_st:IPS4260L" not in symlib.custom:
         symlib.add_custom("IPS4260L", ips4260l())

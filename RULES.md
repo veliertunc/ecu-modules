@@ -50,23 +50,24 @@ All modules share:
 
 | Function                    | ST part           | KiCad symbol                              | Notes |
 |-----------------------------|-------------------|-------------------------------------------|-------|
-| MCU (modules)               | STM32G474RET6     | MCU_ST_STM32G4:STM32G474RETx              | LQFP-64, 170 MHz Cortex-M4F, FDCAN, 5× 12-bit ADC, 7× DAC |
+| MCU (modules)               | STM32G474RET6     | MCU_ST_STM32G4:STM32G474RETx              | LQFP-64. Support circuit per AN5093 Fig. 8: 100 nF/VDD + 10 µF, VBAT = VDD, VDDA/VREF+ via bead 1 µF + 100 nF each, NRST 100 nF + button, BOOT0 10 k to selector, HSE 24 MHz 20 pF + 390 Ω |
 | MCU (master)                | STM32G474VET6     | MCU_ST_STM32G4:STM32G474VETx              | LQFP-100 |
-| Buck regulator 5 V          | L7983PU50R        | Regulator_Switching:L7983PU50R            | 3.5–60 V in, 300 mA, DFN-10. 500 kHz: RFSW 5.6 kΩ→GND, L 100 µH, VBIAS=VOUT (DS13354 Table 7/8) |
-| LDO 3.3 V                   | LD1117S33TR       | Regulator_Linear:LD1117S33TR_SOT223       | 800 mA |
-| RS-485 / RS-422 transceiver | STR485            | Interface_UART:STR485                     | VCC 3.0–3.6 V, VL 1.65–3.6 V, SLR: GND=20 Mbps, VL=250 kbps (DS12713) |
-| RS-232 transceiver          | ST3232ECDR        | ecu_st:ST3232 (custom)                    | 3.0–5.5 V, 0.1 µF pumps; industry-standard MAX3232 SO-16 pinout. **Verify pinout vs. ST3232 datasheet before layout** |
+| Buck regulator 5 V          | L7983PU50R        | Regulator_Switching:L7983PU50R            | 3.5–60 V in, 300 mA, DFN-10. Fig. 1: EN/UVLO = VIN, VBIAS = GND, EP = GND. 500 kHz: RFSW 5.6 kΩ→GND, L 100 µH (DS13354 Table 7/8) |
+| LDO 3.3 V                   | LD1117S33TR       | Regulator_Linear:LD1117S33TR_SOT223       | 800 mA. DocID2572 Fig. 4: CIN 100 nF, COUT 10 µF |
+| RS-485 / RS-422 transceiver | STR485            | Interface_UART:STR485                     | VCC 3.0–3.6 V, VL 1.65–3.6 V, SLR: GND=20 Mbps, VL=250 kbps. 100 nF on VCC and on VL + 1 µF (DS12713 Fig. 2, §3) |
+| RS-232 transceiver          | ST3232BDR         | ecu_st:ST3232 (custom)                    | −40…85 °C, SO-16. Pinout verified: DocID7454 Rev 12 Table 2. Fig. 2 / Table 9 at 3.3 V: C1–C4 and Cbypass 0.1 µF |
 | Op-amp 3.3 V RRIO           | TSV912IDT         | Amplifier_Operational:TSV912IDT           | AI buffers |
-| Op-amp 36 V RRIO            | TSB572IDT         | ecu_st:TSB572 (custom)                    | AO stages. Standard dual op-amp SO-8 pinout. **Verify** |
-| H-bridge                    | VNH5019A-E        | Driver_Motor:VNH5019A-E                   | 30 A, 5.5–24 V operating, CS current sense |
-| Quad low-side switch        | IPS4260L          | ecu_st:IPS4260L (custom)                  | 8–50 V, 0.5 A/ch, HTSSOP-20. Pinout from DS12305 Rev 7 Table 1 |
+| Op-amp 36 V RRIO            | TSB572IDT         | ecu_st:TSB572 (custom)                    | AO stages. Pinout verified: DS11248 Rev 9 Fig. 2 |
+| H-bridge                    | VNH5019A-E        | Driver_Motor:VNH5019A-E                   | DocID15701 Fig. 4 (option A): 1 k on INA/INB/PWM/DIAG, DIAG 3.3 k to +5 V, CS 1.5 k + 10 k + 33 nF, CS_DIS 10 k to GND (Table 1), reverse-battery MOSFET on CP |
+| Reverse-battery MOSFET      | STD140N6F7        | ecu_st:STD140N6F7 (custom)                | 60 V, 3.8 mΩ, DPAK (G 1, D 2/tab, S 3). Meets Fig. 4 note: BVdss > 20 V, RDS(on) < 1/3 of bridge (18 mΩ) |
+| Quad low-side switch        | IPS4260L          | ecu_st:IPS4260L (custom)                  | 8–50 V, 0.5 A/ch, HTSSOP-20. Pinout DS12305 Rev 7 Table 1; wiring Fig. 7 (VZ to supply) |
 | NPN / PNP (AO 4–20 mA)      | BD139 / BD140     | Transistor_BJT:BD139 / BD140              | TO-126 |
 | Schottky clamp              | BAT54SFILM        | Diode:BAT54S                              | SOT-23, DI/AI clamps |
 | Reverse-polarity diode      | STPS3L60U         | Device:D_Schottky                         | 60 V 3 A SMB |
 | Input TVS                   | SM15T36A          | Diode:SM15T36A                            | 1500 W, VRM 30.8 V |
 | Analog-supply TVS           | SM6T33A           | Diode:SM6T33A                             | 600 W |
 | ESD array (14 V lines)      | ESDA14V2SC5       | Power_Protection:ESDA14V2SC5              | AI / AO terminals |
-| USB ESD                     | USBLC6-2SC6       | Power_Protection:USBLC6-2SC6              | |
+| USB ESD                     | USBLC6-2SC6       | Power_Protection:USBLC6-2SC6              | DS4260 Fig. 13: capacitor on VBUS |
 | EEPROM                      | M24C02-WMN6TP     | Memory_EEPROM:M24C02-WMN                  | Master configuration storage |
 
 Parts that were evaluated and **rejected** (do not re-introduce without updating this file):
@@ -100,6 +101,19 @@ firmware/
 ```
 
 ## 4. Hardware design rules
+
+### 4.0 Datasheet connections are mandatory
+
+* Every IC pin must be connected exactly as the ST datasheet's **typical
+  application circuit** shows, with the component values given there.
+* Deviate only where the datasheet itself offers the alternative (a pin table
+  option, a selection table, a reference design table). In that case, cite the
+  figure or table next to the connection in the board source.
+* "Common practice" or efficiency arguments are never a reason to deviate.
+  If the datasheet text and its application figure disagree, follow the figure
+  and record the conflict as `TODO(verify)` in `docs/architecture.md`.
+* Before adding or changing a part, read its typical application circuit and
+  check every pin against it, including EN, bias, mode and exposed-pad pins.
 
 ### 4.1 Schematics are generated
 

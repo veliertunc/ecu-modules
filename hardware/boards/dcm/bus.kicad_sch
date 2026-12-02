@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Digital Control Module - System bus")
-		(date "2026-12-01")
+		(date "2026-12-02")
 		(rev "A")
 		(company "ecu_modules")
 		(comment 1 "2x VNH5019A-E H-bridge (DC motor / proportional valve), 2x quadrature encoder")
@@ -1117,8 +1117,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "20bea242-6bb0-554f-9587-e45ab7471c31")
-		(property "Reference" "#PWR041"
+		(uuid "2c0225c9-d5b7-5a7f-9195-998c7a5e0872")
+		(property "Reference" "#PWR037"
 			(at 21.59 35.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1152,10 +1152,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "0d402d04-7ef6-57ff-8cd0-fc2b9a6a259c"))
+		(pin "1" (uuid "8f51838c-c27f-50ac-a865-f1ea864fed7b"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR041") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR037") (unit 1))
 			)
 		)
 	)
@@ -1172,8 +1172,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "d53f6d45-f6b2-5dbb-aa6d-0680921a4512")
-		(property "Reference" "#PWR042"
+		(uuid "390d4370-6359-5309-a973-2f24847eb0b1")
+		(property "Reference" "#PWR038"
 			(at 31.75 33.02 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1207,10 +1207,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "9115bdd3-20f4-5999-acae-f1cf93106125"))
+		(pin "1" (uuid "e57d557f-9054-556e-8685-43f2eb17241e"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR042") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR038") (unit 1))
 			)
 		)
 	)
@@ -1307,8 +1307,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "92723eb2-96d2-507e-bd51-79224420b30f")
-		(property "Reference" "#PWR043"
+		(uuid "96e37ebf-4603-5083-838a-922f2b2ffc2b")
+		(property "Reference" "#PWR039"
 			(at 49.53 35.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1342,10 +1342,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "3ce776bb-fc0d-5de9-89aa-6ea4e362fcf5"))
+		(pin "1" (uuid "798f1116-8d8f-53dd-a016-e628f3a7a811"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR043") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR039") (unit 1))
 			)
 		)
 	)
@@ -1362,8 +1362,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "bbf3d7a7-bdde-5fdf-8926-09198452a09a")
-		(property "Reference" "#PWR044"
+		(uuid "1becae1d-1835-5bdd-b286-e7faed8ee457")
+		(property "Reference" "#PWR040"
 			(at 59.69 33.02 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1397,10 +1397,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "563875d8-285c-54fd-b2e3-8687fbc80ca6"))
+		(pin "1" (uuid "b0a722a6-43f4-5db8-b707-27f203f68752"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR044") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR040") (unit 1))
 			)
 		)
 	)
@@ -1534,8 +1534,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "b6b17623-fdd8-5f86-a077-1b54c4f7c73b")
-		(property "Reference" "#PWR045"
+		(uuid "e263b3d3-0205-583c-824c-2137f212f276")
+		(property "Reference" "#PWR041"
 			(at 80.01 50.8 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1569,10 +1569,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "b218a16e-61f5-5c8b-bd28-9ff0468eca9e"))
+		(pin "1" (uuid "a3693993-9673-514d-bec3-0a2f4e7bdd61"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR045") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR041") (unit 1))
 			)
 		)
 	)
@@ -1611,8 +1611,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "e259547a-5c27-56c5-83c3-f8652f9160f9")
-		(property "Reference" "#PWR046"
+		(uuid "61a05f03-e3ca-56a6-9424-97622c49376c")
+		(property "Reference" "#PWR042"
 			(at 96.52 39.37 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1646,10 +1646,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "1863bfb7-1195-504c-91f8-b300e2168f4b"))
+		(pin "1" (uuid "10bad369-7340-5089-a661-4d95270e3277"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR046") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR042") (unit 1))
 			)
 		)
 	)
@@ -1666,8 +1666,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "6193036c-43dc-5d4f-b1bc-446651e77a77")
-		(property "Reference" "#PWR047"
+		(uuid "856d81e1-baf3-547a-9f9e-7d41011a0bca")
+		(property "Reference" "#PWR043"
 			(at 99.06 77.47 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1701,10 +1701,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "e211d11c-254e-52e1-ae31-0fbc9f1f8014"))
+		(pin "1" (uuid "595db247-1f42-53ed-9c2e-f892307f177f"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR047") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR043") (unit 1))
 			)
 		)
 	)
@@ -1721,8 +1721,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "130a2ff7-eb29-5109-911d-95bf4901bf9e")
-		(property "Reference" "#PWR048"
+		(uuid "f274723e-425e-55b9-aff2-ed971426676d")
+		(property "Reference" "#PWR044"
 			(at 99.06 39.37 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1756,10 +1756,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "1d17c4ad-9a76-5404-a93d-6beb2a05eee6"))
+		(pin "1" (uuid "ab298b04-3426-57d3-9eef-8c61bfd08d09"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR048") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR044") (unit 1))
 			)
 		)
 	)
@@ -1804,8 +1804,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "d9522632-5f24-5642-ba73-3b1e374cbd21")
-		(property "Reference" "#PWR049"
+		(uuid "e73807f1-9fed-55ec-96a9-d8b323f1d032")
+		(property "Reference" "#PWR045"
 			(at 107.95 43.18 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1839,10 +1839,10 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "fd083922-988f-53f6-9c2f-e2a1eec73903"))
+		(pin "1" (uuid "7ecaf6d8-1fc5-5bac-aa70-ba5b4581e0de"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR049") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR045") (unit 1))
 			)
 		)
 	)
@@ -1854,8 +1854,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9312bbe7-63fc-5548-8028-41128ae07ff1")
-		(property "Reference" "C11"
+		(uuid "0f6aef8b-1bbe-5eb5-b365-0e35ce001b63")
+		(property "Reference" "C9"
 			(at 135.255 38.1 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1890,18 +1890,18 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "d70b38ac-30c9-5463-98a9-55b8ddd6bafd"))
-		(pin "2" (uuid "fb779a7a-4b0c-560e-8592-76d3dc28c17c"))
+		(pin "1" (uuid "ce69ed16-9f3a-568b-bec7-08bacf10deb0"))
+		(pin "2" (uuid "7811910a-edaa-5920-9154-e542c0d8298c"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "C11") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "C9") (unit 1))
 			)
 		)
 	)
 	(wire
 		(pts (xy 134.62 44.45) (xy 134.62 46.99))
 		(stroke (width 0) (type default))
-		(uuid "66017b48-7e2a-5fa4-997a-58fa99325afd")
+		(uuid "d95c83db-f063-5986-a53e-346c9e72232d")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1911,8 +1911,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "b693c378-0b21-587d-b7b8-f158e5533e9b")
-		(property "Reference" "#PWR050"
+		(uuid "2d88b433-a33a-5a0a-b481-f0587161d22d")
+		(property "Reference" "#PWR046"
 			(at 134.62 53.34 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1946,17 +1946,17 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "2b47ccea-e149-5dfa-b9b5-cdd5fe07bb3d"))
+		(pin "1" (uuid "e50d93f1-49df-5e39-b9ca-b8c0befe5c7e"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR050") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR046") (unit 1))
 			)
 		)
 	)
 	(wire
 		(pts (xy 134.62 36.83) (xy 134.62 34.29))
 		(stroke (width 0) (type default))
-		(uuid "a0d3d8db-4ecd-5dee-abd4-e14aa11a62b5")
+		(uuid "d356393e-816b-56be-b035-497270f895a2")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -1966,8 +1966,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "a2007a93-60b9-5002-be2a-1242830c6043")
-		(property "Reference" "#PWR051"
+		(uuid "32f93402-fa72-5fd0-8e42-02a357e5a7bd")
+		(property "Reference" "#PWR047"
 			(at 134.62 38.1 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2001,7 +2001,331 @@
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "583f3c5b-1598-56d7-96ae-540c10d5975c"))
+		(pin "1" (uuid "9dcdf2de-3e9a-5c91-896a-716b7d38bc8b"))
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR047") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 149.86 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b8a9800e-38fb-5328-85bf-97e48e7de962")
+		(property "Reference" "C10"
+			(at 150.495 38.1 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 150.495 43.18 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 150.8252 44.45 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 149.86 40.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 149.86 40.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "82d5718b-4182-5a1e-9c32-75679f1ef0d9"))
+		(pin "2" (uuid "544cd1ff-0fd9-52c3-a411-e76b77ebdb00"))
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "C10") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 149.86 44.45) (xy 149.86 46.99))
+		(stroke (width 0) (type default))
+		(uuid "d1df52be-ae57-5092-888b-539060043059")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 149.86 46.99 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "122c6246-d500-597f-94fc-da7e375f69da")
+		(property "Reference" "#PWR048"
+			(at 149.86 53.34 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 149.86 53.065 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 46.99 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 149.86 46.99 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 149.86 46.99 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "6b4df421-3f81-53b5-820e-674ae3a32b6e"))
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR048") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 149.86 36.83) (xy 149.86 34.29))
+		(stroke (width 0) (type default))
+		(uuid "15ad90d5-766c-5826-891f-141931c45fa3")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 149.86 34.29 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "da07caea-0c0a-547f-af1d-9ec887db6e5e")
+		(property "Reference" "#PWR049"
+			(at 149.86 38.1 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 149.86 27.69 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 34.29 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 149.86 34.29 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 149.86 34.29 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "135c488d-ecba-5fe9-a5d2-ce7499b0ef29"))
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR049") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 165.1 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d475c8ee-1c38-52e6-8dc3-2fc833d589ce")
+		(property "Reference" "C11"
+			(at 165.735 38.1 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "1uF"
+			(at 165.735 43.18 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 166.0652 44.45 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 165.1 40.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 165.1 40.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a0366cb7-3207-5eea-871d-7415bf413569"))
+		(pin "2" (uuid "3c1cfcbf-d8d9-5c7f-8245-3d87f418e881"))
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "C11") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 165.1 44.45) (xy 165.1 46.99))
+		(stroke (width 0) (type default))
+		(uuid "66017b48-7e2a-5fa4-997a-58fa99325afd")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 165.1 46.99 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "bd2bdb80-fc3b-5a5e-82f5-1be20718e8e3")
+		(property "Reference" "#PWR050"
+			(at 165.1 53.34 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 165.1 53.065 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 46.99 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 165.1 46.99 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 165.1 46.99 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a8d78891-5caf-55f9-8f94-6654a359fbb1"))
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR050") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 165.1 36.83) (xy 165.1 34.29))
+		(stroke (width 0) (type default))
+		(uuid "a0d3d8db-4ecd-5dee-abd4-e14aa11a62b5")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 165.1 34.29 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "fccc4f14-502a-5e5b-bd4c-da008c7e9b28")
+		(property "Reference" "#PWR051"
+			(at 165.1 38.1 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 165.1 27.69 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 34.29 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 165.1 34.29 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 165.1 34.29 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "75632fa5-bdbf-5386-a932-4675c0ebdf8e"))
 		(instances
 			(project "dcm"
 				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR051") (unit 1))
@@ -2010,126 +2334,126 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 147.32 43.18 0)
+		(at 177.8 43.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "31dba155-aa73-53a9-a432-f17c69e57994")
-		(property "Reference" "R4"
-			(at 149.352 43.18 90)
+		(uuid "05cdbde7-c3c1-5bf0-8eb5-b768f0d9e173")
+		(property "Reference" "R3"
+			(at 179.832 43.18 90)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
 		(property "Value" "120R"
-			(at 147.32 43.18 90)
+			(at 177.8 43.18 90)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 145.542 43.18 90)
+			(at 176.022 43.18 90)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
 		(property "Datasheet" "~"
-			(at 147.32 43.18 0)
+			(at 177.8 43.18 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
 		(property "Description" "Resistor"
-			(at 147.32 43.18 0)
+			(at 177.8 43.18 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "a77d0dba-95ea-530e-81b0-08f5b2e2d534"))
-		(pin "2" (uuid "2f75defe-5b94-59e2-bb80-6f64196509af"))
+		(pin "1" (uuid "37d0dbd9-69e8-5dd6-8f8f-ab88cc8ac465"))
+		(pin "2" (uuid "6300e636-8dfd-506f-b964-3cde5563fbd7"))
 		(instances
 			(project "dcm"
-				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "R4") (unit 1))
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "R3") (unit 1))
 			)
 		)
 	)
 	(wire
-		(pts (xy 147.32 46.99) (xy 147.32 49.53))
+		(pts (xy 177.8 46.99) (xy 177.8 49.53))
 		(stroke (width 0) (type default))
-		(uuid "856e7ace-584c-51cd-a19c-6b752058e359")
+		(uuid "7bd94f9c-623a-5568-9d7c-bf397338ab14")
 	)
 	(label "BUS_TERM"
-		(at 147.32 49.53 270)
+		(at 177.8 49.53 270)
 		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "bc6e30b7-f3a7-5e70-8579-bde3467774cf")
+		(uuid "22065961-1be7-5aca-99db-663fd35109ee")
 	)
 	(wire
-		(pts (xy 147.32 39.37) (xy 147.32 36.83))
+		(pts (xy 177.8 39.37) (xy 177.8 36.83))
 		(stroke (width 0) (type default))
-		(uuid "66cbfa2d-a18f-5bc5-8418-e03ff462e48c")
+		(uuid "15fbabe7-112f-5161-a857-4cd9546a5a81")
 	)
 	(label "BUS_A"
-		(at 147.32 36.83 90)
+		(at 177.8 36.83 90)
 		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "4aee67f7-3c9f-5843-8d60-932f8e1e6e60")
+		(uuid "935800d7-56bc-59fb-9f05-8e3a03560a7e")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 177.8 33.02 0)
+		(at 208.28 33.02 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "90038a99-57f4-54cf-98e1-3d6a68d8bc27")
+		(uuid "65b47ea2-687e-5fcb-884c-bfa6c89ac26d")
 		(property "Reference" "JP1"
-			(at 177.8 30.48 0)
+			(at 208.28 30.48 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
 		(property "Value" "TERM"
-			(at 177.8 38.1 0)
+			(at 208.28 38.1 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 177.8 33.02 0)
+			(at 208.28 33.02 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
 		(property "Datasheet" "~"
-			(at 177.8 33.02 0)
+			(at 208.28 33.02 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 177.8 33.02 0)
+			(at 208.28 33.02 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "2ee13dc4-755b-5672-93b0-2f81c5f5eb9f"))
-		(pin "2" (uuid "c101bef3-0f10-5eb0-86f2-9abc48b508ad"))
+		(pin "1" (uuid "4173c304-d038-53cd-9b10-913feb508f0b"))
+		(pin "2" (uuid "0383a032-6b06-56a3-be65-70d51946c708"))
 		(instances
 			(project "dcm"
 				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "JP1") (unit 1))
@@ -2137,12 +2461,12 @@
 		)
 	)
 	(wire
-		(pts (xy 172.72 35.56) (xy 170.18 35.56))
+		(pts (xy 203.2 35.56) (xy 200.66 35.56))
 		(stroke (width 0) (type default))
 		(uuid "571a9eb8-d0e5-54c8-b542-a99b98f27bd8")
 	)
 	(label "BUS_B"
-		(at 170.18 35.56 180)
+		(at 200.66 35.56 180)
 		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
@@ -2151,12 +2475,12 @@
 		(uuid "c6369498-b2e3-5870-9f3d-da4e25919658")
 	)
 	(wire
-		(pts (xy 172.72 33.02) (xy 170.18 33.02))
+		(pts (xy 203.2 33.02) (xy 200.66 33.02))
 		(stroke (width 0) (type default))
 		(uuid "2ccaa450-5574-522c-8aff-5dd0991397cf")
 	)
 	(label "BUS_TERM"
-		(at 170.18 33.02 180)
+		(at 200.66 33.02 180)
 		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))

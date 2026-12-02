@@ -23,9 +23,9 @@
 | Block | Parts |
 |-------|-------|
 | Input protection | Polyfuse, SM15T36A TVS, STPS3L60U reverse-polarity Schottky |
-| 5 V | L7983PU50R, 500 kHz, 100 µH, 300 mA max |
+| 5 V | L7983PU50R per DS13354 Fig. 1 (VBIAS = GND, EN = VIN), 500 kHz, 100 µH, 300 mA max |
 | 3.3 V | LD1117S33TR, ferrite-filtered +3V3A for VDDA/VREF+ |
-| MCU | STM32G474, 8 MHz HSE, SWD + VCP on STDC14 |
+| MCU | STM32G474 per AN5093 Fig. 8, 24 MHz HSE, SWD + VCP on STDC14 |
 | Bus | STR485, SLR tied high (250 kbps), 120 Ω termination jumper |
 
 ## Power budget (+5 V rail, L7983 limit 300 mA)
@@ -48,12 +48,12 @@ Field loads (IPS4260L outputs, VNH5019A-E bridges, ACM op-amps) are fed from
 
 ## Open items — TODO(verify)
 
-1. ST3232 SO-16 pinout: taken from the ST202E/MAX232 family. Check it against
-   the current ST3232 datasheet (the old st.com PDF link returns 404).
-2. TSB572 SO-8 pinout: standard dual op-amp pinout. Check it against the datasheet.
-3. ACM AOI2: DAC3_CH2 → OPAMP3 follower → PB1 (RM0440 internal routing).
-4. DCM: VNH5019A-E reverse-battery MOSFET on CP is not fitted. VMOT needs
-   external polarity protection and fusing.
-5. IPS4260L footprint: KiCad `EP2.85x4mm` against the package EP of 3.0 × 4.2 mm
+See [datasheet_audit.md](datasheet_audit.md) for the full per-IC audit against ST
+application circuits. Remaining items:
+
+1. ACM AOI2: DAC3_CH2 → OPAMP3 follower → PB1 (RM0440 internal routing).
+2. IPS4260L footprint: KiCad `EP2.85x4mm` against the package EP of 3.0 × 4.2 mm
    (DS12305 Table 10). Check the land pattern.
-6. Crystal load capacitors (12 pF / 6.8 pF) depend on the chosen crystals.
+3. VNH5019A-E blocking capacitor (470 µF per bridge) is sized for about 10 A.
+4. HSE crystal: 24 MHz with 20 pF per AN5093 Fig. 8; confirm against the
+   chosen crystal's load capacitance. LSE 6.8 pF per the same figure.

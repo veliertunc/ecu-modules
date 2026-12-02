@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Master Controller Module - Overview")
-		(date "2026-12-01")
+		(date "2026-12-02")
 		(rev "A")
 		(company "ecu_modules")
 		(comment 1 "STM32G474VET6, 2 system bus segments (STR485), RS-232 service (ST3232), USB FS device")

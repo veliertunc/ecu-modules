@@ -53,6 +53,7 @@ def build(symlib):
     sv.add("Power_Protection:USBLC6-2SC6", "U", "USBLC6-2SC6", {"I/O1": "USB_DP", "I/O2": "USB_DM",
                                                                  "VBUS": "USB_VBUS", "GND": "GND"},
            fields=B.st("USBLC6-2SC6"))
+    B.C(sv, "100nF", "USB_VBUS")    # DS4260 Figure 13: VBUS capacitor, device side
     sv.group("Configuration EEPROM (M24C02)")
     sv.add("Memory_EEPROM:M24C02-WMN", "U", "M24C02-WMN6TP", {"E0": "GND", "E1": "GND", "E2": "GND",
                                                                "VSS": "GND", "VCC": "+3V3", "SDA": "I2C_SDA",

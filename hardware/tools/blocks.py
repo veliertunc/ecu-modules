@@ -59,29 +59,34 @@ def power_supply(sh, vin="VIN", fuse="1.1A"):
     sh.add("Diode:SM15T36A", "D", "SM15T36A", {"1": "VIN_F", "2": "GND"}, fields=st("SM15T36A"))
     sh.add("Device:D_Schottky", "D", "STPS3L60U", {"1": "VIN_PROT", "2": "VIN_F"}, SMB, fields=st("STPS3L60U"))
     sh.add("Device:C_Polarized", "C", "47uF/63V", {"1": "VIN_PROT", "2": "GND"}, CP8x10)
-    C(sh, "2.2uF/100V", "VIN_PROT", fp=C1210)
-    C(sh, "100nF/100V", "VIN_PROT", fp=C0805)
 
-    sh.group("5 V buck (L7983PU50R, 500 kHz, DS13354 Table 7/8)")
+    # DS13354 Figure 1 (typical application circuit): EN/UVLO tied to VIN,
+    # VBIAS tied to GND, CIN and COUT only. Values from Table 8 (5 V, 500 kHz):
+    # CIN 1 uF, CVCC 470 nF, L 100 uH, COUT 3.3 uF, RFSW 5.6 k to GND (Table 7).
+    # LNM/LCM high = low-noise mode (pin table option).
+    sh.group("5 V buck (L7983PU50R, DS13354 Fig. 1, Table 7/8)")
     sh.add("Regulator_Switching:L7983PU50R", "U", "L7983PU50R",
-           {"8": "VIN_PROT", "7": "BUCK_EN", "3": "BUCK_VCC", "5": "BUCK_VCC", "4": "BUCK_FSW",
-            "10": "GND", "6": "PG_5V", "9": "BUCK_LX", "1": "+5V", "2": "+5V"}, fields=st("L7983PU50R"))
-    R(sh, "100k", "VIN_PROT", "BUCK_EN")
+           {"8": "VIN_PROT", "7": "VIN_PROT", "3": "BUCK_VCC", "5": "BUCK_VCC", "4": "BUCK_FSW",
+            "10": "GND", "6": "PG_5V", "9": "BUCK_LX", "1": "+5V", "2": "GND"}, fields=st("L7983PU50R"))
+    C(sh, "1uF/100V", "VIN_PROT", fp=C1206)
     C(sh, "470nF", "BUCK_VCC")
     R(sh, "5.6k", "BUCK_FSW", "GND")
     R(sh, "100k", "+5V", "PG_5V")
     sh.add("Device:L", "L", "100uH", {"1": "BUCK_LX", "2": "+5V"}, L6045)
-    C(sh, "10uF/16V", "+5V", fp=C1206)
-    C(sh, "100nF", "+5V")
+    C(sh, "3.3uF/16V", "+5V", fp=C0805)
 
-    sh.group("3.3 V LDO (LD1117S33TR) and analog supply")
+    # LD1117 DocID2572 Figure 4: CIN 100 nF, COUT 10 uF.
+    sh.group("3.3 V LDO (LD1117S33TR, DocID2572 Fig. 4)")
     sh.add("Regulator_Linear:LD1117S33TR_SOT223", "U", "LD1117S33TR",
            {"VI": "+5V", "VO": "+3V3", "GND": "GND"}, fields=st("LD1117S33TR"))
+    C(sh, "100nF", "+5V")
     C(sh, "10uF/10V", "+3V3", fp=C0805)
-    C(sh, "100nF", "+3V3")
+
+    # AN5093 Figure 8: VDDA from VDD through a bead, 1 uF + 100 nF.
+    sh.group("Analog supply VDDA (AN5093 Fig. 8)")
     sh.add("Device:FerriteBead", "FB", "600R@100MHz", {"1": "+3V3", "2": "+3V3A"}, FB0603)
     C(sh, "1uF", "+3V3A")
-    C(sh, "10nF", "+3V3A")
+    C(sh, "100nF", "+3V3A")
 
 
 def avdd_supply(sh):
@@ -126,22 +131,27 @@ def mcu(sh, board, lib_id, value, assign, lse=False, vcp=None, leds=None, dip=No
     ref = sh.add(lib_id, "U", value, conns, afcheck=True, fields=st(value.replace("x", "6")))
     nvdd = len([p for p in info.pins(1) if p["name"] == "VDD"])
 
-    sh.group("MCU decoupling (one 100 nF per VDD pin)")
+    # AN5093 Figure 8 reference design: 100 nF per VDD pin + 10 uF, VBAT tied
+    # to VDD (no own capacitor), VREF+ tied to VDDA with 1 uF + 100 nF.
+    sh.group("MCU decoupling (AN5093 Fig. 8)")
     for _ in range(nvdd):
         C(sh, "100nF", "+3V3")
-    C(sh, "4.7uF", "+3V3", fp=C0805)
-    C(sh, "100nF", "+3V3")          # VBAT
-    C(sh, "1uF", "+3V3A")           # VDDA
-    C(sh, "10nF", "+3V3A")
+    C(sh, "10uF", "+3V3", fp=C0805)
     C(sh, "1uF", "+3V3A")           # VREF+
     C(sh, "100nF", "+3V3A")
 
-    sh.group("Reset, boot, clock")
+    # AN5093 Figure 8: NRST 100 nF + reset button; BOOT0 10 k to a VDD/GND
+    # selector; HSE 24 MHz, 20 pF load caps, 390 R in series with OSC_OUT.
+    sh.group("Reset, boot, clock (AN5093 Fig. 8)")
     C(sh, "100nF", "NRST")
-    R(sh, "10k", "BOOT0", "GND")
-    sh.add("Device:Crystal_GND24", "Y", "8MHz", {"1": "HSE_IN", "3": "HSE_OUT", "2": "GND"}, XTAL)
-    C(sh, "12pF", "HSE_IN")
-    C(sh, "12pF", "HSE_OUT")
+    sh.add("Switch:SW_Push", "SW", "RESET", {"1": "NRST", "2": "GND"}, "Button_Switch_SMD:SW_SPST_TL3342")
+    R(sh, "10k", "BOOT0", "BOOT0_SEL")
+    sh.add("Connector_Generic:Conn_01x03", "JP", "BOOT0 (2-3 = flash)", {"1": "+3V3", "2": "BOOT0_SEL", "3": "GND"},
+           "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+    sh.add("Device:Crystal_GND24", "Y", "24MHz", {"1": "HSE_IN", "3": "HSE_XO", "2": "GND"}, XTAL)
+    R(sh, "390R", "HSE_OUT", "HSE_XO")
+    C(sh, "20pF", "HSE_IN")
+    C(sh, "20pF", "HSE_XO")
     if lse:
         sh.add("Device:Crystal", "Y", "32.768kHz", {"1": "LSE_IN", "2": "LSE_OUT"},
                "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm")
@@ -169,7 +179,10 @@ def str485(sh, a, b, ro, di, de, re, slr, value="STR485"):
     ref = sh.add("Interface_UART:STR485", "U", value,
                  {"VCC": "+3V3", "VL": "+3V3", "GND": "GND", "R": ro, "D": di, "DE": de, "~{RE}": re,
                   "SLR": slr, "A": a, "B": b}, fields=st("STR485"))
+    # DS12713 section 3: 0.1 uF at each supply pin (VCC, VL) + >= 1 uF nearby.
     C(sh, "100nF", "+3V3")
+    C(sh, "100nF", "+3V3")
+    C(sh, "1uF", "+3V3")
     return ref
 
 
@@ -215,9 +228,10 @@ def ips4260l(sh, prefix, ins, outs, ol, flt, vdd):
         R(sh, "2.2k", ins[k], "%s%d_IN" % (prefix, k + 1))
     R(sh, "60.4k", prefix + "_ILIM", "GND")
     R(sh, "120k", prefix + "_COD", "GND")
+    # DS12305 Fig. 7 / section 2: VZ to supply rail, RILIM and RCoD to SGND,
+    # INx through a series resistor; OL/FLT are open drain (pull-up needed).
     R(sh, "10k", "+3V3", ol)
     R(sh, "10k", "+3V3", flt)
-    C(sh, "100nF/100V", vdd, fp=C0805)
     return ref
 
 
@@ -240,7 +254,7 @@ def rs232_port(sh, p):
         "VS+": p + "_VP", "VS-": p + "_VN",
         "T1IN": p + "_TX", "T1OUT": p + "_TXD", "R1IN": p + "_RXD", "R1OUT": p + "_RX",
         "T2IN": p + "_RTS", "T2OUT": p + "_RTSO", "R2IN": p + "_CTSI", "R2OUT": p + "_CTS"},
-        fields=st("ST3232ECDR"))
+        fields=st("ST3232BDR"))
     C(sh, "100nF", p + "_C1P", p + "_C1N")
     C(sh, "100nF", p + "_C2P", p + "_C2N")
     C(sh, "100nF", p + "_VP")

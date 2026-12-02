@@ -14,8 +14,8 @@ def build(symlib):
     b.root_notes.append("DCM - Digital Control Module\n"
                         "MCU STM32G474RET6. H-bridge PWM on TIM1 CH1/CH2 (20 kHz), current sense on ADC1.\n"
                         "Encoders on TIM2 and TIM3 in encoder mode. System bus on USART1, debug VCP on USART3.\n"
-                        "TODO(verify): VNH5019A-E reverse-battery MOSFET (CP pin) is not fitted; VMOT must be\n"
-                        "externally fused and polarity protected.")
+                        "VNH5019A-E wired per DocID15701 Figure 4 (option A): STD140N6F7 reverse-battery MOSFET\n"
+                        "driven by CP. VMOT must still be externally fused.")
 
     B.power_supply(b.sheet("power", "Power supply"))
     B.bus_node(b.sheet("bus", "System bus"))
@@ -42,24 +42,35 @@ def build(symlib):
           leds={"LED_RUN": "green", "LED_FAULT": "red"}, dip=["ADDR0", "ADDR1", "ADDR2", "ADDR3"])
 
     hb = b.sheet("hbridge", "H-bridges")
-    hb.group("Motor supply VMOT and outputs")
+    hb.group("Motor supply VMOT (battery side) and outputs")
     B.conn(hb, ["VMOT", "GND"], "VMOT_IN", MOT_IN)
     hb.add("Diode:SM15T36A", "D", "SM15T36A", {"1": "VMOT", "2": "GND"}, fields=B.st("SM15T36A"))
-    hb.add("Device:C_Polarized", "C", "470uF/50V", {"1": "VMOT", "2": "GND"}, "Capacitor_SMD:CP_Elec_10x10.5")
     B.conn(hb, ["HB1_OUTA", "HB1_OUTB", "HB2_OUTA", "HB2_OUTB"], "MOTORS", MOT)
     for n in (1, 2):
         p = "HB%d" % n
-        hb.group("H-bridge %d (VNH5019A-E)" % n)
+        # VNH5019A-E DocID15701 Figure 4 (option A): reverse-battery N-MOSFET
+        # S = VBAT, D = VCC, G = CP; 1 k series on INA/INB/PWM/DIAG; 3.3 k
+        # DIAG pull-ups to +5 V (MCU pins PC10/PC11/PC12/PD2 are FT);
+        # CS: 1.5 k to GND, 10 k series, 33 nF at the MCU; blocking capacitor C
+        # on VCC (note: about 500 uF per 10 A). CS_DIS via 10 k to GND (Table 1).
+        hb.group("H-bridge %d (VNH5019A-E, DocID15701 Fig. 4)" % n)
         hb.add("Driver_Motor:VNH5019A-E", "U", "VNH5019A-E", {
-            "INA": p + "_INA", "INB": p + "_INB", "PWM": p + "_PWM", "CS_DIS": "GND",
-            "VBAT": "VMOT", "VCC": "VMOT", "GNDA": "GND", "GNDB": "GND", "CP": "NC",
-            "OUTA": p + "_OUTA", "OUTB": p + "_OUTB", "EN/DIAGA": p + "_DIAGA", "EN/DIAGB": p + "_DIAGB",
-            "CS": p + "_CS"}, fields=B.st("VNH5019A-E"))
-        B.R(hb, "4.7k", "+3V3", p + "_DIAGA")
-        B.R(hb, "4.7k", "+3V3", p + "_DIAGB")
-        B.R(hb, "1.5k", p + "_CS", "GND")
-        B.C(hb, "10nF", p + "_CS")
-        B.C(hb, "100nF/50V", "VMOT", fp=B.C0805)
+            "INA": p + "_INA_R", "INB": p + "_INB_R", "PWM": p + "_PWM_R", "CS_DIS": p + "_CSDIS",
+            "VBAT": "VMOT", "VCC": p + "_VCC", "GNDA": "GND", "GNDB": "GND", "CP": p + "_CP",
+            "OUTA": p + "_OUTA", "OUTB": p + "_OUTB", "EN/DIAGA": p + "_DIAGA_R", "EN/DIAGB": p + "_DIAGB_R",
+            "CS": p + "_ISNS"}, fields=B.st("VNH5019A-E"))
+        hb.add("ecu_st:STD140N6F7", "Q", "STD140N6F7", {"G": p + "_CP", "S": "VMOT", "D": p + "_VCC"},
+               fields=B.st("STD140N6F7"))
+        hb.add("Device:C_Polarized", "C", "470uF/50V", {"1": p + "_VCC", "2": "GND"},
+               "Capacitor_SMD:CP_Elec_10x10.5")
+        for sig in ("INA", "INB", "PWM", "DIAGA", "DIAGB"):
+            B.R(hb, "1k", "%s_%s" % (p, sig), "%s_%s_R" % (p, sig))
+        B.R(hb, "3.3k", "+5V", p + "_DIAGA_R")
+        B.R(hb, "3.3k", "+5V", p + "_DIAGB_R")
+        B.R(hb, "10k", p + "_CSDIS", "GND")
+        B.R(hb, "1.5k", p + "_ISNS", "GND")
+        B.R(hb, "10k", p + "_ISNS", p + "_CS")
+        B.C(hb, "33nF", p + "_CS")
 
     io = b.sheet("io", "Encoders and outputs")
     io.group("Encoder terminals and supply")

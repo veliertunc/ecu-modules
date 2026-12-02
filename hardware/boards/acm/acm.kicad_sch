@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Analog Control Module - Overview")
-		(date "2026-12-01")
+		(date "2026-12-02")
 		(rev "A")
 		(company "ecu_modules")
 		(comment 1 "8x AI 0-10 V / 4-20 mA (jumper), 2x AO 0-10 V, 2x AO 4-20 mA source")

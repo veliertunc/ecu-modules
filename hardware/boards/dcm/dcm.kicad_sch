@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Digital Control Module - Overview")
-		(date "2026-12-01")
+		(date "2026-12-02")
 		(rev "A")
 		(company "ecu_modules")
 		(comment 1 "2x VNH5019A-E H-bridge (DC motor / proportional valve), 2x quadrature encoder")
@@ -168,7 +168,7 @@
 			)
 		)
 	)
-	(text "DCM - Digital Control Module\nMCU STM32G474RET6. H-bridge PWM on TIM1 CH1/CH2 (20 kHz), current sense on ADC1.\nEncoders on TIM2 and TIM3 in encoder mode. System bus on USART1, debug VCP on USART3.\nTODO(verify): VNH5019A-E reverse-battery MOSFET (CP pin) is not fitted; VMOT must be\nexternally fused and polarity protected."
+	(text "DCM - Digital Control Module\nMCU STM32G474RET6. H-bridge PWM on TIM1 CH1/CH2 (20 kHz), current sense on ADC1.\nEncoders on TIM2 and TIM3 in encoder mode. System bus on USART1, debug VCP on USART3.\nVNH5019A-E wired per DocID15701 Figure 4 (option A): STD140N6F7 reverse-battery MOSFET\ndriven by CP. VMOT must still be externally fused."
 		(exclude_from_sim no)
 		(at 20 130 0)
 		(effects
