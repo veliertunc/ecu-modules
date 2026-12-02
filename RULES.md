@@ -14,17 +14,21 @@ change it here first, in its own commit, with the reason.
 
 | Code | Module                       | MCU             | Key function                                          |
 |------|------------------------------|-----------------|-------------------------------------------------------|
-| MCM  | Master Controller Module     | STM32G474VETx   | System bus master (2 segments), 3× CAN, RS-232 service, USB |
-| CCM  | Communication Module         | STM32G474RETx   | All-in-one gateway: 2× RS-232, 2× RS-485/RS-422, 3× CAN |
+| MCM  | Master Controller Module     | STM32G474VETx   | CAN system bus master (CAN1, CAN2 = 2 segments), field CAN3, RS-232 service, USB |
+| CCM  | Communication Module         | STM32G474RETx   | All-in-one gateway: 2× RS-232, 2× RS-485/RS-422, 3× CAN (CAN1 = system bus) |
 | ACM  | Analog Control Module        | STM32G474RETx   | 8× AI (0–10 V / 4–20 mA), 2× AO 0–10 V, 2× AO 4–20 mA, 1× CAN |
 | DCM  | Digital Control Module       | STM32G474RETx   | 2× H-bridge (VNH5019A-E), 4× encoder/frequency in, 4× low-side out, 1× CAN |
 | IOM  | IO Module                    | STM32G474RETx   | 16× digital in, 8× protected low-side out (IPS4260L), 1× CAN |
 
 All modules share:
 
-* **System bus**: RS-485 half duplex (STR485), Modbus-RTU, daisy-chained
-  4-pin connector `VIN, GND, BUS_A, BUS_B` (IN and OUT connectors on every module,
-  120 Ω termination by jumper). Node address from a 4-position DIP switch.
+* **System bus**: CAN (L9616, classic CAN, default 500 kbit/s) with a
+  CANopen-style protocol (heartbeat, PDOs, expedited SDOs). Daisy-chained
+  4-pin connector `VIN, GND, CAN1_H, CAN1_L` (IN and OUT connectors on every
+  slave, OUT only on the MCM segments, 120 Ω termination by jumper). CAN1 is the
+  system bus port on every module. Node id from a 4-position DIP switch or the
+  `node.addr` parameter. RS-485 is not used for node communication; it remains
+  a field interface of the CCM only.
 * **Power input**: 9–30 V DC nominal (12 V and 24 V systems), reverse-polarity
   protected, TVS clamped, L7983 buck to +5 V, LDO to +3V3.
 * **CAN**: every module has at least one CAN port; MCM and CCM have three
@@ -99,7 +103,7 @@ hardware/
   boards/<code>/         one KiCad 9 project per module (GENERATED)
 firmware/
   platform/              linker script, HAL/FreeRTOS config, clocks, faults
-  core/                  shared services: params, Modbus, CAN, UART, CLI, supervisor
+  core/                  shared services: params, CAN protocol, Modbus, UART, CLI, supervisor
   boards/<code>/         board.c (application) + board_pins.h (GENERATED)
   lib/                   git submodules: never edit
     stm32g4xx_hal_driver STMicroelectronics/stm32g4xx-hal-driver
@@ -194,8 +198,7 @@ firmware/
 * Every bus pair has a 120 Ω termination on a jumper. No external fail-safe
   bias is fitted: the STR485 receiver is fail-safe for open, idle and shorted
   buses (DS12713). Add bias only if a non-ST transceiver shares the bus.
-* STR485 SLR: system bus slaves tie SLR to VL (250 kbps, best EMC on long
-  cables); CCM ports and MCM segments drive SLR from a GPIO.
+* STR485 SLR: CCM ports drive SLR from a GPIO.
 * MCU UART pins must use the hardware `USARTx_DE` alternate function for RS-485
   driver enable wherever the pin map allows it.
 
@@ -209,6 +212,11 @@ firmware/
     a second L7983PU50R for `+5V_CAN`; single-port boards use `+5V`.
   * ST offers no standalone CAN FD transceiver, so the FDCAN peripherals run
     in classic CAN mode (≤ 1 Mbaud).
+  * **System bus port**: CAN1 of every module uses `can_port(..., bus=...)`:
+    4-pin connectors `VIN, GND, CAN1_H, CAN1_L`, IN and OUT on slaves (the
+    module is powered from `VIN` of the bus), OUT on each MCM segment (CAN1,
+    CAN2). Field CAN ports use a 3-pin `H, L, GND` connector. Fit the TERM
+    jumper only on the two physical ends of each segment.
 
 ### 4.6 MCU pin rules (STM32G474)
 
@@ -240,11 +248,16 @@ firmware/
    compiled into each executable, not the library archive: otherwise HAL's weak
    `HAL_InitTick` wins and `HAL_GetTick()` never advances.
 5. No dynamic allocation after the scheduler starts. No blocking calls in ISRs.
-6. The system bus protocol is Modbus-RTU (master = MCM). `docs/modbus_map.md`
-   is the single source of truth for registers, CAN ids and parameter ids. Any
-   change to an image layout or parameter must update it in the same commit.
-7. Safety: every output module has a bus-timeout watchdog. If no valid master
-   frame (or CAN RPDO) arrives for `bus.timeout_ms` (default 500 ms), all
+6. The system bus is CAN (port 0 = CAN1) with the CANopen-style protocol in
+   `core/can_proto.h`: heartbeat, TPDO/RPDO process data and expedited SDOs for
+   parameters, commands and image access. The MCM is the master (node 127).
+   Modbus RTU is used only on the MCM RS-232 service port. `docs/bus_map.md`
+   is the single source of truth for CAN ids, SDO objects, registers and
+   parameter ids. Any change to an image layout or parameter must update it in
+   the same commit.
+7. Safety: every output module has a bus-timeout watchdog. If no RPDO or SDO
+   request for the node and no master heartbeat (`bus.master`) arrives for
+   `bus.timeout_ms` (default 500 ms), all
    outputs go to their safe state (off / 0 V / 4 mA, configurable), and the
    FAULT LED is lit. Output modules also start in the safe state until the first
    master command. The IWDG is on by default (`wdg.enable`) and is refreshed only
@@ -262,8 +275,8 @@ firmware/
    * Board code reads parameters through `param_get()` at use time, so runtime
      changes apply without a restart wherever the hardware allows it.
 10. Every board implements the `core/board.h` contract and exposes its I/O only
-    through the input/output image. Modbus, CAN and the CLI then work for it
-    with no extra code.
+    through the input/output image. CAN (PDO/SDO), the CLI and Modbus then
+    work for it with no extra code.
 11. Build all boards (`cmake --build --preset release`) with zero compiler
     warnings before committing firmware changes.
 

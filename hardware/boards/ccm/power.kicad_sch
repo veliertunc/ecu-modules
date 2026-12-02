@@ -10,7 +10,7 @@
 		(rev "A")
 		(company "ecu_modules")
 		(comment 1 "2x RS-232 (ST3232), 2x RS-485/RS-422 (STR485 pair), 3x CAN (L9616)")
-		(comment 2 "System bus RS-485 on UART5, debug VCP on LPUART1")
+		(comment 2 "System bus on CAN1, debug VCP on LPUART1")
 	)
 	(lib_symbols
 		(symbol "Device:C"

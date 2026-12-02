@@ -7,8 +7,10 @@
  *
  * Access paths:
  *   CLI:    list | get <name> | set <name> <value> | save | defaults
- *   Modbus: holding registers 0x1000 + 2*id (high word) and +1 (low word)
- *           command register 0x0F00: 0xA55A save, 0x5AA5 load defaults, 0xDEAD reboot
+ *   CAN:    SDO object 0x2000 + id, sub 0 (int32); command object 0x2F00:
+ *           0xA55A save, 0x5AA5 load defaults, 0xDEAD reboot (core/can_proto.h)
+ *   Modbus: (MCM service port) holding registers 0x1000 + 2*id (high word) and
+ *           +1 (low word), command register 0x0F00 with the same command codes
  */
 #ifndef PARAM_H
 #define PARAM_H
@@ -34,13 +36,14 @@ typedef struct {
 
 /* ---- common parameter ids (1..99). Board parameters use ids >= 100. */
 enum {
-    PID_NODE_ADDR = 1,     /* 0 = from DIP switch */
-    PID_BUS_BAUD = 2,
+    PID_NODE_ADDR = 1,     /* CAN node id 1..127; 0 = board default or DIP switch */
+    PID_BUS_BAUD = 2,      /* Modbus RTU slave port (MCM service port only) */
     PID_BUS_PARITY = 3,    /* 0 none, 1 odd, 2 even */
     PID_BUS_STOP = 4,      /* 1 or 2 */
-    PID_BUS_TIMEOUT = 5,   /* ms without valid master frame -> safe state; 0 off */
+    PID_BUS_TIMEOUT = 5,   /* ms without master frame on the CAN system bus -> safe state; 0 off */
     PID_WATCHDOG = 6,      /* 1 = IWDG on */
     PID_CLI_BAUD = 7,
+    PID_BUS_MASTER = 8,    /* CAN node id of the master (MCM) whose heartbeat counts as activity */
 };
 /* CAN port n (0..2): base 10 + 10*n */
 #define PID_CAN_EN(n)      (10 + 10 * (n) + 0)

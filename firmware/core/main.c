@@ -41,8 +41,36 @@ uint8_t ecu_node_address(void)
     if (a > 0) {
         return (uint8_t)a;
     }
+    if (board.default_node) {
+        return board.default_node;
+    }
     uint8_t dip = ecu_dip_value();
-    return dip ? dip : 247;
+    return dip ? dip : 126;           /* unconfigured slave */
+}
+
+uint16_t ecu_info_word(uint8_t n)
+{
+    uint32_t up = platform_millis() / 1000U;
+    switch (n) {
+    case 0: return board.board_id;
+    case 1: return (uint16_t)((ECU_FW_MAJOR << 8) | ECU_FW_MINOR);
+    case 2: return ecu_node_address();
+    case 3: return (uint16_t)(up >> 16);
+    case 4: return (uint16_t)up;
+    case 5: return board_faults();
+    case 6: return ecu_in_safe_state() ? 1U : 0U;
+    default: return (uint16_t)param_count();
+    }
+}
+
+int ecu_command(uint16_t cmd)
+{
+    switch (cmd) {
+    case 0xA55A: return param_save() ? 0 : -2;
+    case 0x5AA5: param_defaults(); return 0;
+    case 0xDEAD: ecu_request_reboot(); return 0;
+    default: return -1;
+    }
 }
 
 bool ecu_in_safe_state(void) { return s_safe; }
@@ -136,7 +164,7 @@ static void supervisor_task(void *arg)
             taskEXIT_CRITICAL();
         }
         if (s_reboot) {
-            vTaskDelay(pdMS_TO_TICKS(100));   /* let the Modbus reply go out */
+            vTaskDelay(pdMS_TO_TICKS(100));   /* let the SDO / Modbus reply go out */
             platform_reboot();
         }
     }

@@ -10,7 +10,7 @@
 		(rev "A")
 		(company "ecu_modules")
 		(comment 1 "16x DI 12/24 V (sinking, PNP sensors), 8x DO low-side 0.5 A (IPS4260L)")
-		(comment 2 "Supply 9-30 V from system bus; DO field supply VDO 8-30 V on its own terminal")
+		(comment 2 "Supply 9-30 V from the CAN system bus connector; DO field supply VDO 8-30 V on its own terminal")
 	)
 	(lib_symbols
 		(symbol "Device:C"

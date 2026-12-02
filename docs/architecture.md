@@ -3,20 +3,29 @@
 ```
                  9-30 V
                    |
-            +------+------+  BUS1 (RS-485, Modbus-RTU)   +-----+   +-----+   +-----+
- PC/HMI --- |     MCM     |=============================| ACM |===| IOM |===| ... |
- RS-232/USB | STM32G474VE |                             +-----+   +-----+   +-----+
-            |             |  BUS2 (RS-485, Modbus-RTU)   +-----+   +-----+
-            +-------------+=============================| DCM |===| CCM |--- RS-232 x2
-                                                        +-----+   +-----+--- RS-485/422 x2
+            +------+------+  CAN1 = segment 1 (CAN system bus)  +-----+   +-----+   +-----+
+ PC/HMI --- |     MCM     |====================================| ACM |===| IOM |===| ... |
+ RS-232/USB | STM32G474VE |                                    +-----+   +-----+   +-----+
+            |  node 127   |  CAN2 = segment 2 (CAN system bus)  +-----+   +-----+
+            |             |====================================| DCM |===| CCM |--- RS-232 x2
+            +------+------+                                    +-----+   +-----+--- RS-485/422 x2
+                   |                                                        +------ CAN2, CAN3 (field)
+                   +--- CAN3 (field CAN, e.g. vehicle / J1939 side)
 ```
 
-* Bus cable: 4 wires `VIN, GND, BUS_A, BUS_B`. Every slave has an IN and an OUT
-  connector, so modules daisy-chain. Fit the TERM jumper on the last module of
-  each segment (the MCM end is terminated by its own jumper).
-* Node address: 4-position DIP switch on each slave (0 = unconfigured).
+* Bus cable: 4 wires `VIN, GND, CAN_H, CAN_L` (twisted pair for CAN_H/CAN_L).
+  Every slave has an IN and an OUT connector on its CAN1 port, so modules
+  daisy-chain. Fit the TERM jumper (120 Ω) on the MCM and on the last module of
+  each segment, nowhere else.
+* Bit rate `canN.bitrate`, default 500 kbit/s (about 100 m per segment);
+  125 kbit/s allows about 500 m.
+* Protocol: CANopen-style heartbeat, TPDO/RPDO process data and expedited SDOs
+  (see [bus_map.md](bus_map.md)). The MCM is node 127; slave node ids come from
+  the DIP switch (1–15) or `node.addr` (1–127).
 * The MCM passes its `VIN` to both bus connectors. Size the upstream fuse and the
   cable for the whole segment.
+* The CCM's CAN1 is its system bus port; CAN2 and CAN3 are field ports for the
+  gateway routes.
 
 ## Common circuits (every board)
 
@@ -26,8 +35,7 @@
 | 5 V | L7983PU50R per DS13354 Fig. 1 (VBIAS = GND, EN = VIN), 500 kHz, 100 µH, 300 mA max |
 | 3.3 V | LD1117S33TR, ferrite-filtered +3V3A for VDDA/VREF+ |
 | MCU | STM32G474 per AN5093 Fig. 8, 24 MHz HSE, SWD + VCP on STDC14 |
-| Bus | STR485, SLR tied high (250 kbps), 120 Ω termination jumper |
-| CAN | L9616 per DocID7425 Fig. 3, 120 Ω termination jumper, FDCAN TX open-drain + 2.2 kΩ to 5 V. MCM/CCM: 3 ports on a dedicated +5V_CAN L7983 |
+| System bus / CAN | L9616 per DocID7425 Fig. 3, 120 Ω termination jumper, FDCAN TX open-drain + 2.2 kΩ to 5 V. CAN1 = system bus with 4-pin IN/OUT connectors. MCM/CCM: 3 ports on a dedicated +5V_CAN L7983 |
 
 ## Power budget (+5 V rail, L7983 limit 300 mA)
 
@@ -37,14 +45,14 @@ The LDO passes its load current straight through, so the +3V3 load equals the
 | Load | mA | MCM | CCM | ACM | DCM | IOM |
 |------|---:|:---:|:---:|:---:|:---:|:---:|
 | STM32G474 at 170 MHz | 50 | 1 | 1 | 1 | 1 | 1 |
-| STR485 driving 54 Ω | 40 | 2 | 3 | 1 | 1 | 1 |
+| STR485 driving 54 Ω (CCM P1/P2) | 40 | – | 2 | – | – | – |
 | ST3232 with 2 loaded drivers | 6 | 1 | 2 | – | – | – |
 | LED | 2 | 4 | 2 | 2 | 2 | 2 |
 | TSV912 (dual) | 1 | – | – | 4 | – | – |
 | EEPROM, misc. | 5 | 1 | 1 | 1 | 1 | 1 |
 | L9616 dominant (on +5V) | 80 | – | – | 1 | 1 | 1 |
 | VNH5019A-E DIAG pull-ups | 6 | – | – | – | 1 | – |
-| **Total +5V (mA)** | | **149** | **191** | **183** | **185** | **179** |
+| **Total +5V (mA)** | | **69** | **151** | **143** | **145** | **139** |
 | L9616 dominant on separate +5V_CAN (mA) | 80 | 3 → **240** | 3 → **240** | – | – | – |
 
 Field loads (IPS4260L outputs, VNH5019A-E bridges, ACM op-amps) are fed from

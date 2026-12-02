@@ -8,18 +8,19 @@
 #define PARAM_MAX 256
 
 static const param_desc_t s_common[] = {
-    {PID_NODE_ADDR, "node.addr", 0, 0, 247, PF_REBOOT, 0, "Modbus/CAN node address, 0 = DIP switch"},
-    {PID_BUS_BAUD, "bus.baud", 115200, 1200, 1000000, PF_REBOOT, 0, "Modbus RTU baud rate"},
+    {PID_NODE_ADDR, "node.addr", 0, 0, 127, PF_REBOOT, 0, "CAN node id, 0 = board default / DIP switch"},
+    {PID_BUS_BAUD, "bus.baud", 115200, 1200, 1000000, PF_REBOOT, 0, "Modbus RTU service port baud rate (MCM)"},
     {PID_BUS_PARITY, "bus.parity", 2, 0, 2, PF_REBOOT, 0, "0 none, 1 odd, 2 even"},
     {PID_BUS_STOP, "bus.stop", 1, 1, 2, PF_REBOOT, 0, "stop bits"},
-    {PID_BUS_TIMEOUT, "bus.timeout_ms", 500, 0, 60000, PF_RW, 0, "safe state after this silence, 0 = off"},
+    {PID_BUS_TIMEOUT, "bus.timeout_ms", 500, 0, 60000, PF_RW, 0, "safe state after this CAN master silence, 0 = off"},
+    {PID_BUS_MASTER, "bus.master", 127, 1, 127, PF_RW, 0, "master (MCM) CAN node id"},
     {PID_WATCHDOG, "wdg.enable", 1, 0, 1, PF_REBOOT, 0, "independent watchdog"},
     {PID_CLI_BAUD, "cli.baud", 115200, 9600, 1000000, PF_REBOOT, 0, "debug console baud rate"},
 #define CAN_PARAMS(n, name)                                                                              \
     {PID_CAN_EN(n), name ".enable", 1, 0, 1, PF_REBOOT, (n) + 1, "port on"},                             \
     {PID_CAN_BITRATE(n), name ".bitrate", 500000, 20000, 1000000, PF_REBOOT, (n) + 1,                     \
      "20k/50k/100k/125k/250k/500k/1M"},                                                                   \
-    {PID_CAN_HB_MS(n), name ".heartbeat_ms", 1000, 0, 60000, PF_RW, (n) + 1, "heartbeat 0x700+node, 0 off"}, \
+    {PID_CAN_HB_MS(n), name ".heartbeat_ms", 200, 0, 60000, PF_RW, (n) + 1, "heartbeat 0x700+node, 0 off"}, \
     {PID_CAN_TPDO_MS(n), name ".tpdo_ms", 100, 0, 60000, PF_RW, (n) + 1, "input image TPDO period, 0 off"},  \
     {PID_CAN_TPDO_N(n), name ".tpdo_count", 4, 0, 4, PF_RW, (n) + 1, "TPDOs sent (4 words each)"},         \
     {PID_CAN_RPDO_EN(n), name ".rpdo", 1, 0, 1, PF_RW, (n) + 1, "accept RPDOs into the output image"},       \

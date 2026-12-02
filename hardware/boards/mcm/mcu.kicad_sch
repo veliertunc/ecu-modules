@@ -9,7 +9,7 @@
 		(date "2026-12-02")
 		(rev "A")
 		(company "ecu_modules")
-		(comment 1 "STM32G474VET6, 2 system bus segments (STR485), 3x CAN (L9616), RS-232 service (ST3232), USB")
+		(comment 1 "STM32G474VET6, 3x CAN (L9616): 2 system bus segments + 1 field port, RS-232 service (ST3232), USB")
 		(comment 2 "Configuration EEPROM M24C02, 32.768 kHz RTC crystal")
 	)
 	(lib_symbols
@@ -4244,49 +4244,13 @@
 		(at 33.02 99.06)
 		(uuid "ea60ed34-232f-57b9-bab3-c35f6fb4bf15")
 	)
-	(wire
-		(pts (xy 33.02 96.52) (xy 30.48 96.52))
-		(stroke (width 0) (type default))
-		(uuid "46bc3797-f2d9-5c02-ac97-f64afcca0555")
+	(no_connect
+		(at 33.02 96.52)
+		(uuid "ae0ad8c1-f40f-5784-a853-2eb252581401")
 	)
-	(global_label "BUS2_SLR"
-		(shape bidirectional)
-		(at 30.48 96.52 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right)
-		)
-		(uuid "70193f1f-89c6-5706-9546-a72528527d66")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 30.48 96.52 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts (xy 33.02 93.98) (xy 30.48 93.98))
-		(stroke (width 0) (type default))
-		(uuid "8576d489-2f24-5766-9760-4c838e7fb569")
-	)
-	(global_label "BUS1_SLR"
-		(shape bidirectional)
-		(at 30.48 93.98 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right)
-		)
-		(uuid "70caf1dc-e20e-5df0-8191-baab7bf001a3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 30.48 93.98 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 33.02 93.98)
+		(uuid "bceb1c97-4730-5990-b2b8-464e2f91b48f")
 	)
 	(wire
 		(pts (xy 33.02 91.44) (xy 30.48 91.44))
@@ -5184,28 +5148,7 @@
 		(at 78.74 129.54)
 		(uuid "da661346-a00b-541e-b8ee-7d60ee76cbce")
 	)
-	(wire
-		(pts (xy 78.74 127) (xy 81.28 127))
-		(stroke (width 0) (type default))
-		(uuid "58290620-10c7-5c82-affc-1c75b94d4f3d")
-	)
-	(global_label "BUS2_DE"
-		(shape bidirectional)
-		(at 81.28 127 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left)
-		)
-		(uuid "35b48bba-923b-57fa-9d55-50fbdf085a20")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.28 127 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-	)
+	(no_connect (at 78.74 127) (uuid "4a543387-0d35-5db9-b5e9-5031421df870"))
 	(no_connect
 		(at 78.74 124.46)
 		(uuid "a0262d5f-5202-5112-b8ac-e9591b8feaee")
@@ -5214,49 +5157,13 @@
 		(at 78.74 121.92)
 		(uuid "b1bf29fc-49f9-594b-9ed9-91e830980f5f")
 	)
-	(wire
-		(pts (xy 78.74 119.38) (xy 81.28 119.38))
-		(stroke (width 0) (type default))
-		(uuid "f09fb21f-f961-5377-89c8-6e6e758df38f")
+	(no_connect
+		(at 78.74 119.38)
+		(uuid "87235012-ed3e-5d81-963c-7c2cf1233a03")
 	)
-	(global_label "BUS2_RX"
-		(shape bidirectional)
-		(at 81.28 119.38 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left)
-		)
-		(uuid "f9a81461-84e6-593c-8315-c5a58406f173")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.28 119.38 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts (xy 78.74 116.84) (xy 81.28 116.84))
-		(stroke (width 0) (type default))
-		(uuid "2983b223-73c7-5ced-93da-706bfd0ad341")
-	)
-	(global_label "BUS2_TX"
-		(shape bidirectional)
-		(at 81.28 116.84 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left)
-		)
-		(uuid "c2910132-72bf-505c-bd05-0b7ff1bbe928")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.28 116.84 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 78.74 116.84)
+		(uuid "555ab27d-e420-5106-9d67-2bc1bf4829ab")
 	)
 	(no_connect
 		(at 78.74 114.3)
@@ -5530,71 +5437,17 @@
 		(at 78.74 58.42)
 		(uuid "6acc906c-bd51-5b41-ba55-b76d4483e132")
 	)
-	(wire
-		(pts (xy 78.74 55.88) (xy 81.28 55.88))
-		(stroke (width 0) (type default))
-		(uuid "0c752e01-c275-5f0c-a45a-20522468ed8a")
+	(no_connect
+		(at 78.74 55.88)
+		(uuid "5806741c-9625-5697-8ecd-d8dc20269016")
 	)
-	(global_label "BUS1_RX"
-		(shape bidirectional)
-		(at 81.28 55.88 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left)
-		)
-		(uuid "88a7c180-913c-5a2f-8977-e90e0be83b31")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.28 55.88 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 78.74 53.34)
+		(uuid "97b623b4-1b1b-5eac-bdf7-4cd69a79141d")
 	)
-	(wire
-		(pts (xy 78.74 53.34) (xy 81.28 53.34))
-		(stroke (width 0) (type default))
-		(uuid "d127cc99-98c8-57a0-b883-c9416e014ec1")
-	)
-	(global_label "BUS1_TX"
-		(shape bidirectional)
-		(at 81.28 53.34 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left)
-		)
-		(uuid "a024edd0-3557-5458-beb0-f16baffd5a1b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.28 53.34 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts (xy 78.74 50.8) (xy 81.28 50.8))
-		(stroke (width 0) (type default))
-		(uuid "fb1e513a-ff99-5f2a-a146-98010918c9ca")
-	)
-	(global_label "BUS1_DE"
-		(shape bidirectional)
-		(at 81.28 50.8 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left)
-		)
-		(uuid "04a440b1-2a05-5223-ae3c-37c98903e3ae")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.28 50.8 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 78.74 50.8)
+		(uuid "1ed3d81f-3499-59f8-a88d-928d03592d80")
 	)
 	(no_connect
 		(at 78.74 48.26)

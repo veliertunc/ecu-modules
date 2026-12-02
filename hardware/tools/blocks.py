@@ -198,16 +198,6 @@ def termination(sh, a, b, tag):
     jumper(sh, tag, b, "TERM")
 
 
-def bus_node(sh, prefix="BUS", connectors=("IN", "OUT"), slr="+3V3"):
-    """System bus: STR485 + daisy-chain connectors (VIN, GND, A, B) + termination."""
-    sh.group("System bus RS-485 (Modbus-RTU) %s" % prefix)
-    a, b = prefix + "_A", prefix + "_B"
-    for c in connectors:
-        conn(sh, ["VIN", "GND", a, b], "%s_%s" % (prefix, c))
-    str485(sh, a, b, prefix + "_RX", prefix + "_TX", prefix + "_DE", "GND", slr)
-    termination(sh, a, b, prefix + "_TERM")
-
-
 # ---------------------------------------------------------------- IO stages
 def digital_input(sh, n, field, mcu_net, fast=False):
     """RULES.md 4.4 digital input. fast=True: encoder/frequency input."""
@@ -273,7 +263,7 @@ def rs232_port(sh, p):
 
 
 # ---------------------------------------------------------------- CAN
-def can_port(sh, name, tx, rx, vs="+5V"):
+def can_port(sh, name, tx, rx, vs="+5V", bus=None):
     """L9616 high-speed CAN port (DocID7425 Rev 3).
 
     Figure 3: controller TXO/RXO direct, RA = 120 ohm at each bus end (jumper).
@@ -281,9 +271,19 @@ def can_port(sh, name, tx, rx, vs="+5V"):
     Table 4: TXO high level >= 0.7 x VS, so the 3.3 V MCU drives TXO with the
     FDCAN TX pin in open-drain mode and a 2.2 k pull-up to VS. RXO swings to VS:
     both MCU pins must be 5 V tolerant (FT), which the board pin maps ensure.
+
+    bus: None for a field port (3-pin H/L/GND), or a tuple of connector tags,
+    e.g. ("IN", "OUT"), for a system-bus port (4-pin VIN/GND/H/L daisy chain).
     """
-    sh.group("%s (L9616, DocID7425 Fig. 3)" % name)
-    conn(sh, [name + "_H", name + "_L", "GND"], name)
+    sh.group("%s (L9616, DocID7425 Fig. 3)%s" % (name, " - system bus" if bus else ""))
+    if bus:
+        # System bus (RULES.md 4.3): daisy chain VIN, GND, CAN_H, CAN_L. The
+        # module is supplied from VIN of the bus; the 120R jumper is fitted only
+        # on the two physical ends of the segment.
+        for c in bus:
+            conn(sh, ["VIN", "GND", name + "_H", name + "_L"], "%s_%s" % (name, c))
+    else:
+        conn(sh, [name + "_H", name + "_L", "GND"], name)
     sh.add("ecu_st:L9616", "U", "L9616", {"TXO": tx, "RXO": rx, "ASC": "GND", "RX1": "NC",
                                          "C_H": name + "_H", "C_L": name + "_L", "VS": vs, "GND": "GND"},
            fields=st("L9616"))

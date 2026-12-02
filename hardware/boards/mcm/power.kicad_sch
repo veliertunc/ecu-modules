@@ -9,7 +9,7 @@
 		(date "2026-12-02")
 		(rev "A")
 		(company "ecu_modules")
-		(comment 1 "STM32G474VET6, 2 system bus segments (STR485), 3x CAN (L9616), RS-232 service (ST3232), USB")
+		(comment 1 "STM32G474VET6, 3x CAN (L9616): 2 system bus segments + 1 field port, RS-232 service (ST3232), USB")
 		(comment 2 "Configuration EEPROM M24C02, 32.768 kHz RTC crystal")
 	)
 	(lib_symbols

@@ -1,6 +1,8 @@
 /* CCM - Communication Module: configurable gateway between 2x RS-232, 2x RS-485/422
- * and 3x CAN. The system bus (UART5) is the Modbus slave for configuration and
- * statistics; the VCP (LPUART1) carries the CLI.
+ * and 3x CAN. CAN1 is also the system bus: configuration (SDO) and statistics
+ * (TPDO) go over it like on every module; the VCP (LPUART1) carries the CLI.
+ * Routes that use CAN1 share the bus with the system traffic: keep their ids
+ * clear of the CANopen-style ids 0x080-0x7FF used by the modules (use extended ids).
  *
  * Ports: 1 RS232_1, 2 RS232_2, 3 P1 (RS-485/422), 4 P2 (RS-485/422), 5 CAN1, 6 CAN2, 7 CAN3.
  *
@@ -79,8 +81,8 @@ const board_desc_t board = {
     .out_words = OUT_WORDS,
     .in_names = s_in_names,
     .out_names = s_out_names,
-    .slave_port = {UART5, BPIN_AF(BUS_TX), BPIN_AF(BUS_RX), BPIN_AF(BUS_DE)},
-    .slave_half_duplex = true,
+    .slave_port = {NULL, BPIN_NONE, BPIN_NONE, BPIN_NONE},   /* system bus is CAN1 */
+    .slave_half_duplex = false,
     .cli_port = {LPUART1, BPIN_AF(VCP_TX), BPIN_AF(VCP_RX), BPIN_NONE},
     .can_count = 3,
     .can = {{FDCAN1, BPIN_AF(CAN1_TXD), BPIN_AF(CAN1_RXD)},

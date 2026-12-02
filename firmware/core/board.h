@@ -4,8 +4,11 @@
  *   - an input image  (uint16 words the board produces: measurements, status)
  *   - an output image (uint16 words the board consumes: setpoints, commands)
  *   - a parameter table (persistent configuration, see core/param.h)
- * The core maps these onto Modbus registers, CAN PDOs and the CLI, so the
- * register map in docs/modbus_map.md applies to every interface. */
+ * The core maps these onto CAN PDOs/SDOs (system bus), the CLI and, where a
+ * board has a Modbus slave port (MCM service port), Modbus registers. The map in
+ * docs/bus_map.md applies to every interface.
+ *
+ * CAN port 0 (net CAN1) is the system bus on every board. */
 #ifndef BOARD_H
 #define BOARD_H
 
@@ -49,8 +52,9 @@ typedef struct {
     const char *const *in_names;      /* for CLI "status", may be NULL */
     const char *const *out_names;
 
-    board_uart_t slave_port;          /* Modbus RTU slave: system bus (or MCM service port) */
+    board_uart_t slave_port;          /* Modbus RTU slave port (MCM service port), uart NULL if none */
     bool slave_half_duplex;           /* suppress own echo (RS-485 with /RE tied low) */
+    uint8_t default_node;             /* CAN node id if node.addr = 0; 0 = use the DIP switch */
     board_uart_t cli_port;            /* VCP on STDC14, uart NULL if not routed */
 
     uint8_t can_count;

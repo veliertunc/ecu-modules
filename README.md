@@ -5,8 +5,8 @@ only from STMicroelectronics ICs. Read [RULES.md](RULES.md) before changing anyt
 
 | Module | Project | Function |
 |--------|---------|----------|
-| MCM — Master Controller | [hardware/boards/mcm](hardware/boards/mcm) | STM32G474VET6, 2 system bus segments, 3× CAN, RS-232 service, USB |
-| CCM — Communication | [hardware/boards/ccm](hardware/boards/ccm) | 2× RS-232, 2× RS-485/RS-422, 3× CAN, gateway |
+| MCM — Master Controller | [hardware/boards/mcm](hardware/boards/mcm) | STM32G474VET6, CAN system bus master (2 segments) + field CAN, RS-232 service, USB |
+| CCM — Communication | [hardware/boards/ccm](hardware/boards/ccm) | 2× RS-232, 2× RS-485/RS-422, 3× CAN (CAN1 = system bus), gateway |
 | ACM — Analog Control | [hardware/boards/acm](hardware/boards/acm) | 8× AI, 2× AO 0–10 V, 2× AO 4–20 mA, 1× CAN |
 | DCM — Digital Control | [hardware/boards/dcm](hardware/boards/dcm) | 2× H-bridge, 2× encoder, 4× DO, 1× CAN |
 | IOM — IO | [hardware/boards/iom](hardware/boards/iom) | 16× DI, 8× DO, 1× CAN |

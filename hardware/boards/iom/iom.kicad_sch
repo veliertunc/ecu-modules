@@ -10,7 +10,7 @@
 		(rev "A")
 		(company "ecu_modules")
 		(comment 1 "16x DI 12/24 V (sinking, PNP sensors), 8x DO low-side 0.5 A (IPS4260L)")
-		(comment 2 "Supply 9-30 V from system bus; DO field supply VDO 8-30 V on its own terminal")
+		(comment 2 "Supply 9-30 V from the CAN system bus connector; DO field supply VDO 8-30 V on its own terminal")
 	)
 	(lib_symbols)
 	(sheet
@@ -54,15 +54,15 @@
 		(fields_autoplaced yes)
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
-		(uuid "ab904aaa-8f41-5f33-8fbf-8f4bcbd0c32d")
-		(property "Sheetname" "System bus and CAN"
+		(uuid "427267f3-351a-544d-b7a4-c2c8904ad782")
+		(property "Sheetname" "CAN system bus"
 			(at 115 29.2884 0)
 			(effects
 				(font (size 1.27 1.27))
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "bus.kicad_sch"
+		(property "Sheetfile" "can.kicad_sch"
 			(at 115 60.5884 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -168,7 +168,7 @@
 			)
 		)
 	)
-	(text "IOM - IO Module\nMCU STM32G474RET6. System bus RS-485 (STR485) on USART1 with hardware DE.\nDI: 10k wetting + 47k/10k divider + BAT54S clamp (RULES.md 4.4).\nDO: 2x IPS4260L, ILIM 1.0 A, cut-off 1 ms. Loads connect between DOx and VDO.\nCAN1: FDCAN3 PA8/PA15. CAN: L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V; FDCAN pins are 5 V tolerant (FT)."
+	(text "IOM - IO Module\nMCU STM32G474RET6. System bus: CAN1 (FDCAN3 PA8/PA15), VIN/GND/CAN_H/CAN_L daisy chain. VCP on USART1 PB6/PB7.\nDI: 10k wetting + 47k/10k divider + BAT54S clamp (RULES.md 4.4).\nDO: 2x IPS4260L, ILIM 1.0 A, cut-off 1 ms. Loads connect between DOx and VDO.\nCAN: L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V; FDCAN pins are 5 V tolerant (FT)."
 		(exclude_from_sim no)
 		(at 20 130 0)
 		(effects

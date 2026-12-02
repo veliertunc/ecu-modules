@@ -54,15 +54,15 @@
 		(fields_autoplaced yes)
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
-		(uuid "0f9405a5-1566-5f4b-ae70-079cf6f64f3f")
-		(property "Sheetname" "System bus and CAN"
+		(uuid "6baac18e-f22e-5ad6-a275-7783ae147bb1")
+		(property "Sheetname" "CAN system bus"
 			(at 115 29.2884 0)
 			(effects
 				(font (size 1.27 1.27))
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "bus.kicad_sch"
+		(property "Sheetfile" "can.kicad_sch"
 			(at 115 60.5884 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -168,7 +168,7 @@
 			)
 		)
 	)
-	(text "ACM - Analog Control Module\nMCU STM32G474RET6, ADC1 IN1-4/IN6-9, DAC1 OUT1/OUT2, DAC2 OUT1, OPAMP3 follower on PB1.\nTODO(verify RM0440): AOI2 uses DAC3_CH2 routed internally to OPAMP3_VINP, output PB1.\nAI: 150R burden by jumper (4-20 mA), 22k/10k divider (0-10 V), TSV912 buffers.\nAO V: TSB572 gain 3.2. AO I: TSB572 + BD139/BD140, 8.05 mA/V (RULES.md 4.4).\nCAN1: FDCAN3 PA8/PA15. CAN: L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V; FDCAN pins are 5 V tolerant (FT)."
+	(text "ACM - Analog Control Module\nMCU STM32G474RET6, ADC1 IN1-4/IN6-9, DAC1 OUT1/OUT2, DAC2 OUT1, OPAMP3 follower on PB1.\nTODO(verify RM0440): AOI2 uses DAC3_CH2 routed internally to OPAMP3_VINP, output PB1.\nAI: 150R burden by jumper (4-20 mA), 22k/10k divider (0-10 V), TSV912 buffers.\nAO V: TSB572 gain 3.2. AO I: TSB572 + BD139/BD140, 8.05 mA/V (RULES.md 4.4).\nSystem bus: CAN1 (FDCAN3 PA8/PA15), VIN/GND/CAN_H/CAN_L daisy chain. L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V; FDCAN pins are 5 V tolerant (FT)."
 		(exclude_from_sim no)
 		(at 20 130 0)
 		(effects

@@ -1,6 +1,7 @@
-/* Modbus RTU: common register map, slave and master.
+/* Modbus RTU: common register map, slave and master (MCM RS-232 service port).
+ * The system bus is CAN (core/can_proto.h); Modbus mirrors the same data model.
  *
- * Register map (identical on every board, see docs/modbus_map.md):
+ * Register map (identical on every board, see docs/bus_map.md):
  *   Discrete inputs  (FC02)        bit n  = input image word 0, bit n
  *   Coils            (FC01/05/15)  bit n  = output image word 0, bit n
  *   Input registers  (FC04)  0x0000+    input image

@@ -1,101 +1,95 @@
-+3V3               C6.1 C9.1 C10.1 C11.1 C13.1 C14.1 C15.1 C16.1 C17.1 D6.2 D7.2 D8.2 D9.2 FB1.1 J4.3 JP3.1 R8.1 R9.1 R44.1 R45.1 U2.2 U3.1 U3.10 U3.7 U5.1 U5.16 U5.32 U5.48 U5.64
-+3V3A              C7.1 C8.1 C18.1 C19.1 FB1.2 U5.28 U5.29
-+5V                C4.1 C5.1 C12.1 L1.2 R2.1 R4.1 R15.1 R16.1 R25.1 R26.1 U1.1 U2.3 U4.3
-ADDR0              SW2.8 U5.8
-ADDR1              SW2.7 U5.9
-ADDR2              SW2.6 U5.10
-ADDR3              SW2.5 U5.11
-BOOT0              R6.1 U5.61
-BOOT0_SEL          JP3.2 R6.2
++3V3               C6.1 C10.1 C11.1 C12.1 C13.1 C14.1 D6.2 D7.2 D8.2 D9.2 FB1.1 J3.3 JP2.1 R7.1 R8.1 R43.1 R44.1 U2.2 U4.1 U4.16 U4.32 U4.48 U4.64
++3V3A              C7.1 C8.1 C15.1 C16.1 FB1.2 U4.28 U4.29
++5V                C4.1 C5.1 C9.1 L1.2 R2.1 R3.1 R14.1 R15.1 R24.1 R25.1 U1.1 U2.3 U3.3
+ADDR0              SW2.8 U4.8
+ADDR1              SW2.7 U4.9
+ADDR2              SW2.6 U4.10
+ADDR3              SW2.5 U4.11
+BOOT0              R5.1 U4.61
+BOOT0_SEL          JP2.2 R5.2
 BUCK_FSW           R1.1 U1.4
 BUCK_LX            L1.1 U1.9
 BUCK_PG            R2.2 U1.6
 BUCK_VCC           C3.1 U1.3 U1.5
-BUS_A              J1.3 J2.3 R3.1 U3.8
-BUS_B              J1.4 J2.4 JP1.2 U3.9
-BUS_DE             U3.3 U5.46
-BUS_RX             U3.2 U5.23
-BUS_TERM           JP1.1 R3.2
-BUS_TX             U3.5 U5.22
-CAN1_H             J3.1 R5.1 U4.7
-CAN1_L             J3.2 JP2.2 U4.6
-CAN1_RXD           U4.4 U5.58
-CAN1_TERM          JP2.1 R5.2
-CAN1_TXD           R4.2 U4.1 U5.59
-DO1                J8.1 U8.17
-DO1_CTL            R38.1 U5.34
-DO2                J8.2 U8.16
-DO2_CTL            R39.1 U5.35
-DO3                J8.3 U8.15
-DO3_CTL            R40.1 U5.36
-DO4                J8.4 U8.14
-DO4_CTL            R41.1 U5.37
-DOA1_IN            R38.2 U8.4
-DOA2_IN            R39.2 U8.5
-DOA3_IN            R40.2 U8.6
-DOA4_IN            R41.2 U8.7
-DOA_COD            R43.1 U8.11
-DOA_ILIM           R42.1 U8.12
-DO_FLT             R45.2 U5.44 U8.10
-DO_OL              R44.2 U5.57 U8.9
-ENC1_A             J7.1 R30.1
-ENC1_A_MCU         C28.1 D6.3 R30.2 R31.1 U5.12
-ENC1_B             J7.2 R32.1
-ENC1_B_MCU         C29.1 D7.3 R32.2 R33.1 U5.13
-ENC2_A             J7.3 R34.1
-ENC2_A_MCU         C30.1 D8.3 R34.2 R35.1 U5.20
-ENC2_B             J7.4 R36.1
-ENC2_B_MCU         C31.1 D9.3 R36.2 R37.1 U5.21
-GND                C1.2 C2.2 C3.2 C4.2 C5.2 C6.2 C7.2 C8.2 C9.2 C10.2 C11.2 C12.2 C13.2 C14.2 C15.2 C16.2 C17.2 C18.2 C19.2 C20.2 C21.2 C22.2 C23.2 C24.2 C25.2 C26.2 C27.2 C28.2 C29.2 C30.2 C31.2 C32.2 D1.2 D5.2 D6.1 D7.1 D8.1 D9.1 J1.2 J2.2 J3.3 J4.11 J4.5/7 J5.2 J7.6 JP3.3 R1.2 R17.2 R18.2 R27.2 R28.2 R31.2 R33.2 R35.2 R37.2 R42.2 R43.2 SW1.2 SW2.1 SW2.2 SW2.3 SW2.4 U1.10/11 U1.2 U2.1 U3.11/6 U3.4 U4.2 U4.8 U5.15/31/47/63 U5.27 U6.18/19/20 U6.26/27/28 U7.18/19/20 U7.26/27/28 U8.1/2/19/20 U8.8/21 Y1.2/4
-HB1_CP             Q1.1 U6.11
-HB1_CS             C24.1 R19.2 U5.14
-HB1_CSDIS          R17.1 U6.6
-HB1_DIAGA          R13.1 U5.52
-HB1_DIAGA_R        R13.2 R15.2 U6.5
-HB1_DIAGB          R14.1 U5.53
-HB1_DIAGB_R        R14.2 R16.2 U6.9
-HB1_INA            R10.1 U5.38
-HB1_INA_R          R10.2 U6.4
-HB1_INB            R11.1 U5.39
-HB1_INB_R          R11.2 U6.10
-HB1_ISNS           R18.1 R19.1 U6.8
-HB1_OUTA           J6.1 U6.1/25/30/33
-HB1_OUTB           J6.2 U6.15/16/21/32
-HB1_PWM            R12.1 U5.42
-HB1_PWM_R          R12.2 U6.7
-HB1_VCC            C23.1 Q1.2 U6.13/23/3/31
-HB2_CP             Q2.1 U7.11
-HB2_CS             C26.1 R29.2 U5.17
-HB2_CSDIS          R27.1 U7.6
-HB2_DIAGA          R23.1 U5.54
-HB2_DIAGA_R        R23.2 R25.2 U7.5
-HB2_DIAGB          R24.1 U5.55
-HB2_DIAGB_R        R24.2 R26.2 U7.9
-HB2_INA            R20.1 U5.40
-HB2_INA_R          R20.2 U7.4
-HB2_INB            R21.1 U5.41
-HB2_INB_R          R21.2 U7.10
-HB2_ISNS           R28.1 R29.1 U7.8
-HB2_OUTA           J6.3 U7.1/25/30/33
-HB2_OUTB           J6.4 U7.15/16/21/32
-HB2_PWM            R22.1 U5.43
-HB2_PWM_R          R22.2 U7.7
-HB2_VCC            C25.1 Q2.2 U7.13/23/3/31
-HSE_IN             C21.1 U5.5 Y1.1
-HSE_OUT            R7.1 U5.6
-HSE_XO             C22.1 R7.2 Y1.3
-LED_FAULT          D4.1 U5.19
-LED_FAULT_A        D4.2 R9.2
-LED_RUN            D3.1 U5.18
-LED_RUN_A          D3.2 R8.2
-NRST               C20.1 J4.12 SW1.1 U5.7
-SWCLK              J4.6 U5.50
-SWDIO              J4.4 U5.49
-SWO                J4.8 U5.56
-VCP_RX             J4.14 U5.33
-VCP_TX             J4.13 U5.30
+CAN1_H             J1.3 J2.3 R4.1 U3.7
+CAN1_L             J1.4 J2.4 JP1.2 U3.6
+CAN1_RXD           U3.4 U4.58
+CAN1_TERM          JP1.1 R4.2
+CAN1_TXD           R3.2 U3.1 U4.59
+DO1                J7.1 U7.17
+DO1_CTL            R37.1 U4.34
+DO2                J7.2 U7.16
+DO2_CTL            R38.1 U4.35
+DO3                J7.3 U7.15
+DO3_CTL            R39.1 U4.36
+DO4                J7.4 U7.14
+DO4_CTL            R40.1 U4.37
+DOA1_IN            R37.2 U7.4
+DOA2_IN            R38.2 U7.5
+DOA3_IN            R39.2 U7.6
+DOA4_IN            R40.2 U7.7
+DOA_COD            R42.1 U7.11
+DOA_ILIM           R41.1 U7.12
+DO_FLT             R44.2 U4.44 U7.10
+DO_OL              R43.2 U4.57 U7.9
+ENC1_A             J6.1 R29.1
+ENC1_A_MCU         C25.1 D6.3 R29.2 R30.1 U4.12
+ENC1_B             J6.2 R31.1
+ENC1_B_MCU         C26.1 D7.3 R31.2 R32.1 U4.13
+ENC2_A             J6.3 R33.1
+ENC2_A_MCU         C27.1 D8.3 R33.2 R34.1 U4.20
+ENC2_B             J6.4 R35.1
+ENC2_B_MCU         C28.1 D9.3 R35.2 R36.1 U4.21
+GND                C1.2 C2.2 C3.2 C4.2 C5.2 C6.2 C7.2 C8.2 C9.2 C10.2 C11.2 C12.2 C13.2 C14.2 C15.2 C16.2 C17.2 C18.2 C19.2 C20.2 C21.2 C22.2 C23.2 C24.2 C25.2 C26.2 C27.2 C28.2 C29.2 D1.2 D5.2 D6.1 D7.1 D8.1 D9.1 J1.2 J2.2 J3.11 J3.5/7 J4.2 J6.6 JP2.3 R1.2 R16.2 R17.2 R26.2 R27.2 R30.2 R32.2 R34.2 R36.2 R41.2 R42.2 SW1.2 SW2.1 SW2.2 SW2.3 SW2.4 U1.10/11 U1.2 U2.1 U3.2 U3.8 U4.15/31/47/63 U4.27 U5.18/19/20 U5.26/27/28 U6.18/19/20 U6.26/27/28 U7.1/2/19/20 U7.8/21 Y1.2/4
+HB1_CP             Q1.1 U5.11
+HB1_CS             C21.1 R18.2 U4.14
+HB1_CSDIS          R16.1 U5.6
+HB1_DIAGA          R12.1 U4.52
+HB1_DIAGA_R        R12.2 R14.2 U5.5
+HB1_DIAGB          R13.1 U4.53
+HB1_DIAGB_R        R13.2 R15.2 U5.9
+HB1_INA            R9.1 U4.38
+HB1_INA_R          R9.2 U5.4
+HB1_INB            R10.1 U4.39
+HB1_INB_R          R10.2 U5.10
+HB1_ISNS           R17.1 R18.1 U5.8
+HB1_OUTA           J5.1 U5.1/25/30/33
+HB1_OUTB           J5.2 U5.15/16/21/32
+HB1_PWM            R11.1 U4.42
+HB1_PWM_R          R11.2 U5.7
+HB1_VCC            C20.1 Q1.2 U5.13/23/3/31
+HB2_CP             Q2.1 U6.11
+HB2_CS             C23.1 R28.2 U4.17
+HB2_CSDIS          R26.1 U6.6
+HB2_DIAGA          R22.1 U4.54
+HB2_DIAGA_R        R22.2 R24.2 U6.5
+HB2_DIAGB          R23.1 U4.55
+HB2_DIAGB_R        R23.2 R25.2 U6.9
+HB2_INA            R19.1 U4.40
+HB2_INA_R          R19.2 U6.4
+HB2_INB            R20.1 U4.41
+HB2_INB_R          R20.2 U6.10
+HB2_ISNS           R27.1 R28.1 U6.8
+HB2_OUTA           J5.3 U6.1/25/30/33
+HB2_OUTB           J5.4 U6.15/16/21/32
+HB2_PWM            R21.1 U4.43
+HB2_PWM_R          R21.2 U6.7
+HB2_VCC            C22.1 Q2.2 U6.13/23/3/31
+HSE_IN             C18.1 U4.5 Y1.1
+HSE_OUT            R6.1 U4.6
+HSE_XO             C19.1 R6.2 Y1.3
+LED_FAULT          D4.1 U4.19
+LED_FAULT_A        D4.2 R8.2
+LED_RUN            D3.1 U4.18
+LED_RUN_A          D3.2 R7.2
+NRST               C17.1 J3.12 SW1.1 U4.7
+SWCLK              J3.6 U4.50
+SWDIO              J3.4 U4.49
+SWO                J3.8 U4.56
+VCP_RX             J3.14 U4.33
+VCP_TX             J3.13 U4.30
 VIN                F1.1 J1.1 J2.1
 VIN_F              D1.1 D2.2 F1.2
 VIN_PROT           C1.1 C2.1 D2.1 F2.1 U1.7 U1.8
-VMOT               C32.1 D5.1 J5.1 Q1.3 Q2.3 U6.12 U7.12 U8.13 U8.3/18
-VSENS              C27.1 F2.2 J7.5
+VMOT               C29.1 D5.1 J4.1 Q1.3 Q2.3 U5.12 U6.12 U7.13 U7.3/18
+VSENS              C24.1 F2.2 J6.5

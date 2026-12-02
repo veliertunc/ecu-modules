@@ -18,18 +18,15 @@ def build(symlib):
                         "TODO(verify RM0440): AOI2 uses DAC3_CH2 routed internally to OPAMP3_VINP, output PB1.\n"
                         "AI: 150R burden by jumper (4-20 mA), 22k/10k divider (0-10 V), TSV912 buffers.\n"
                         "AO V: TSB572 gain 3.2. AO I: TSB572 + BD139/BD140, 8.05 mA/V (RULES.md 4.4).\n"
-                        "CAN1: FDCAN3 PA8/PA15. CAN: L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V; FDCAN pins are 5 V tolerant (FT).")
+                        "System bus: CAN1 (FDCAN3 PA8/PA15), VIN/GND/CAN_H/CAN_L daisy chain. L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V; FDCAN pins are 5 V tolerant (FT).")
 
     pw = b.sheet("power", "Power supply")
     B.power_supply(pw)
     B.avdd_supply(pw)
-    bus = b.sheet("bus", "System bus and CAN")
-    B.bus_node(bus)
-    B.can_port(bus, "CAN1", "CAN1_TXD", "CAN1_RXD")
+    B.can_port(b.sheet("can", "CAN system bus"), "CAN1", "CAN1_TXD", "CAN1_RXD", bus=("IN", "OUT"))
 
     m = b.sheet("mcu", "MCU")
-    assign = {"PB6": ("BUS_TX", "USART1_TX"), "PB7": ("BUS_RX", "USART1_RX"), "PA12": ("BUS_DE", "USART1_DE"),
-              "PB10": ("VCP_TX", "USART3_TX"), "PB11": ("VCP_RX", "USART3_RX"),
+    assign = {"PB10": ("VCP_TX", "USART3_TX"), "PB11": ("VCP_RX", "USART3_RX"),
               "PA4": ("AOV1_SET", "DAC1_OUT1"), "PA5": ("AOV2_SET", "DAC1_OUT2"),
               "PA6": ("AOI1_SET", "DAC2_OUT1"), "PB1": ("AOI2_SET", "OPAMP3_VOUT"),
               "PC6": ("ADDR0", "GPIO_Input"), "PC7": ("ADDR1", "GPIO_Input"),

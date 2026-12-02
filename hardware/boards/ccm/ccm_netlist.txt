@@ -1,13 +1,13 @@
-+3V3               C6.1 C12.1 C13.1 C14.1 C15.1 C16.1 C17.1 C18.1 C19.1 C29.1 C34.1 C38.1 C39.1 C40.1 C41.1 C42.1 C43.1 C44.1 C45.1 C46.1 C47.1 C48.1 C49.1 FB1.1 J3.3 JP2.1 R8.1 R9.1 U2.2 U4.1 U4.10 U4.7 U5.1 U5.16 U5.32 U5.48 U5.64 U6.16 U7.16 U11.1 U11.10 U11.4 U12.1 U12.10 U13.1 U13.10 U13.4 U14.1 U14.10
-+3V3A              C7.1 C8.1 C20.1 C21.1 FB1.2 U5.28 U5.29
++3V3               C6.1 C12.1 C13.1 C14.1 C15.1 C16.1 C26.1 C31.1 C35.1 C36.1 C37.1 C38.1 C39.1 C40.1 C41.1 C42.1 C43.1 C44.1 C45.1 C46.1 FB1.1 J1.3 JP1.1 R7.1 R8.1 U2.2 U4.1 U4.16 U4.32 U4.48 U4.64 U5.16 U6.16 U10.1 U10.10 U10.4 U11.1 U11.10 U12.1 U12.10 U12.4 U13.1 U13.10
++3V3A              C7.1 C8.1 C17.1 C18.1 FB1.2 U4.28 U4.29
 +5V                C4.1 C5.1 L1.2 R2.1 U1.1 U2.3
-+5V_CAN            C11.1 C35.1 C36.1 C37.1 L2.2 R4.1 R10.1 R12.1 R14.1 U3.1 U8.3 U9.3 U10.3
-ADDR0              SW2.8 U5.38
-ADDR1              SW2.7 U5.39
-ADDR2              SW2.6 U5.40
-ADDR3              SW2.5 U5.41
-BOOT0              R6.1 U5.61
-BOOT0_SEL          JP2.2 R6.2
++5V_CAN            C11.1 C32.1 C33.1 C34.1 L2.2 R4.1 R9.1 R11.1 R13.1 U3.1 U7.3 U8.3 U9.3
+ADDR0              SW2.8 U4.38
+ADDR1              SW2.7 U4.39
+ADDR2              SW2.6 U4.40
+ADDR3              SW2.5 U4.41
+BOOT0              R5.1 U4.61
+BOOT0_SEL          JP1.2 R5.2
 BUCKC_FSW          R3.1 U3.4
 BUCKC_LX           L2.1 U3.9
 BUCKC_PG           R4.2 U3.6
@@ -16,89 +16,83 @@ BUCK_FSW           R1.1 U1.4
 BUCK_LX            L1.1 U1.9
 BUCK_PG            R2.2 U1.6
 BUCK_VCC           C3.1 U1.3 U1.5
-BUS_A              J1.3 J2.3 R5.1 U4.8
-BUS_B              J1.4 J2.4 JP1.2 U4.9
-BUS_DE             U4.3 U5.57
-BUS_RX             U4.2 U5.55
-BUS_TERM           JP1.1 R5.2
-BUS_TX             U4.5 U5.54
-CAN1_H             J6.1 R11.1 U8.7
-CAN1_L             J6.2 JP3.2 U8.6
-CAN1_RXD           U5.45 U8.4
-CAN1_TERM          JP3.1 R11.2
-CAN1_TXD           R10.2 U5.46 U8.1
-CAN2_H             J7.1 R13.1 U9.7
-CAN2_L             J7.2 JP4.2 U9.6
-CAN2_RXD           U5.58 U9.4
-CAN2_TERM          JP4.1 R13.2
-CAN2_TXD           R12.2 U5.59 U9.1
-CAN3_H             J8.1 R15.1 U10.7
-CAN3_L             J8.2 JP5.2 U10.6
-CAN3_RXD           U5.42 U10.4
-CAN3_TERM          JP5.1 R15.2
-CAN3_TXD           R14.2 U5.51 U10.1
-GND                C1.2 C2.2 C3.2 C4.2 C5.2 C6.2 C7.2 C8.2 C9.2 C10.2 C11.2 C12.2 C13.2 C14.2 C15.2 C16.2 C17.2 C18.2 C19.2 C20.2 C21.2 C22.2 C23.2 C24.2 C27.2 C28.2 C29.2 C32.2 C33.2 C34.2 C35.2 C36.2 C37.2 C38.2 C39.2 C40.2 C41.2 C42.2 C43.2 C44.2 C45.2 C46.2 C47.2 C48.2 C49.2 D1.2 J1.2 J2.2 J3.11 J3.5/7 J4.5 J5.5 J6.3 J7.3 J8.3 J9.5 J10.5 JP2.3 R1.2 R3.2 SW1.2 SW2.1 SW2.2 SW2.3 SW2.4 U1.10/11 U1.2 U2.1 U3.10/11 U3.2 U4.11/6 U4.4 U5.15/31/47/63 U5.27 U6.15 U7.15 U8.2 U8.8 U9.2 U9.8 U10.2 U10.8 U11.11/6 U12.11/6 U12.3 U12.4 U12.5 U13.11/6 U14.11/6 U14.3 U14.4 U14.5 Y1.2/4
-HSE_IN             C23.1 U5.5 Y1.1
-HSE_OUT            R7.1 U5.6
-HSE_XO             C24.1 R7.2 Y1.3
-LED_FAULT          D4.1 U5.35
-LED_FAULT_A        D4.2 R9.2
-LED_RUN            D3.1 U5.34
-LED_RUN_A          D3.2 R8.2
-NRST               C22.1 J3.12 SW1.1 U5.7
-P1_A               J9.3 JP8.2 R17.1 U12.8
-P1_B               J9.4 JP7.2 JP9.2 U12.9
-P1_DE              U5.13 U11.3
-P1_RX              U5.17 U12.2
-P1_SLR             U5.24 U11.7 U12.7
-P1_TRX             JP7.1 R17.2
-P1_TTX             JP6.1 R16.2
-P1_TX              U5.14 U11.5
-P1_Y               J9.1 JP8.1 R16.1 U11.8
-P1_Z               J9.2 JP6.2 JP9.1 U11.9
-P2_A               J10.3 JP12.2 R19.1 U14.8
-P2_B               J10.4 JP11.2 JP13.2 U14.9
-P2_DE              U5.36 U13.3
-P2_RX              U5.33 U14.2
-P2_SLR             U5.25 U13.7 U14.7
-P2_TRX             JP11.1 R19.2
-P2_TTX             JP10.1 R18.2
-P2_TX              U5.30 U13.5
-P2_Y               J10.1 JP12.1 R18.1 U13.8
-P2_Z               J10.2 JP10.2 JP13.1 U13.9
-RS232_1_C1N        C25.2 U6.3
-RS232_1_C1P        C25.1 U6.1
-RS232_1_C2N        C26.2 U6.5
-RS232_1_C2P        C26.1 U6.4
-RS232_1_CTS        U5.11 U6.9
-RS232_1_CTSI       J4.8 U6.8
-RS232_1_RTS        U5.10 U6.10
-RS232_1_RTSO       J4.7 U6.7
-RS232_1_RX         U5.23 U6.12
-RS232_1_RXD        J4.2 U6.13
-RS232_1_TX         U5.22 U6.11
-RS232_1_TXD        J4.3 U6.14
-RS232_1_VN         C28.1 U6.6
-RS232_1_VP         C27.1 U6.2
-RS232_2_C1N        C30.2 U7.3
-RS232_2_C1P        C30.1 U7.1
-RS232_2_C2N        C31.2 U7.5
-RS232_2_C2P        C31.1 U7.4
-RS232_2_CTS        U5.60 U7.9
-RS232_2_CTSI       J5.8 U7.8
-RS232_2_RTS        U5.44 U7.10
-RS232_2_RTSO       J5.7 U7.7
-RS232_2_RX         U5.53 U7.12
-RS232_2_RXD        J5.2 U7.13
-RS232_2_TX         U5.52 U7.11
-RS232_2_TXD        J5.3 U7.14
-RS232_2_VN         C33.1 U7.6
-RS232_2_VP         C32.1 U7.2
-SWCLK              J3.6 U5.50
-SWDIO              J3.4 U5.49
-SWO                J3.8 U5.56
-VCP_RX             J3.14 U5.8
-VCP_TX             J3.13 U5.9
-VIN                F1.1 J1.1 J2.1
+CAN1_H             J4.3 J5.3 R10.1 U7.7
+CAN1_L             J4.4 J5.4 JP2.2 U7.6
+CAN1_RXD           U4.45 U7.4
+CAN1_TERM          JP2.1 R10.2
+CAN1_TXD           R9.2 U4.46 U7.1
+CAN2_H             J6.1 R12.1 U8.7
+CAN2_L             J6.2 JP3.2 U8.6
+CAN2_RXD           U4.58 U8.4
+CAN2_TERM          JP3.1 R12.2
+CAN2_TXD           R11.2 U4.59 U8.1
+CAN3_H             J7.1 R14.1 U9.7
+CAN3_L             J7.2 JP4.2 U9.6
+CAN3_RXD           U4.42 U9.4
+CAN3_TERM          JP4.1 R14.2
+CAN3_TXD           R13.2 U4.51 U9.1
+GND                C1.2 C2.2 C3.2 C4.2 C5.2 C6.2 C7.2 C8.2 C9.2 C10.2 C11.2 C12.2 C13.2 C14.2 C15.2 C16.2 C17.2 C18.2 C19.2 C20.2 C21.2 C24.2 C25.2 C26.2 C29.2 C30.2 C31.2 C32.2 C33.2 C34.2 C35.2 C36.2 C37.2 C38.2 C39.2 C40.2 C41.2 C42.2 C43.2 C44.2 C45.2 C46.2 D1.2 J1.11 J1.5/7 J2.5 J3.5 J4.2 J5.2 J6.3 J7.3 J8.5 J9.5 JP1.3 R1.2 R3.2 SW1.2 SW2.1 SW2.2 SW2.3 SW2.4 U1.10/11 U1.2 U2.1 U3.10/11 U3.2 U4.15/31/47/63 U4.27 U5.15 U6.15 U7.2 U7.8 U8.2 U8.8 U9.2 U9.8 U10.11/6 U11.11/6 U11.3 U11.4 U11.5 U12.11/6 U13.11/6 U13.3 U13.4 U13.5 Y1.2/4
+HSE_IN             C20.1 U4.5 Y1.1
+HSE_OUT            R6.1 U4.6
+HSE_XO             C21.1 R6.2 Y1.3
+LED_FAULT          D4.1 U4.35
+LED_FAULT_A        D4.2 R8.2
+LED_RUN            D3.1 U4.34
+LED_RUN_A          D3.2 R7.2
+NRST               C19.1 J1.12 SW1.1 U4.7
+P1_A               J8.3 JP7.2 R16.1 U11.8
+P1_B               J8.4 JP6.2 JP8.2 U11.9
+P1_DE              U4.13 U10.3
+P1_RX              U4.17 U11.2
+P1_SLR             U4.24 U10.7 U11.7
+P1_TRX             JP6.1 R16.2
+P1_TTX             JP5.1 R15.2
+P1_TX              U4.14 U10.5
+P1_Y               J8.1 JP7.1 R15.1 U10.8
+P1_Z               J8.2 JP5.2 JP8.1 U10.9
+P2_A               J9.3 JP11.2 R18.1 U13.8
+P2_B               J9.4 JP10.2 JP12.2 U13.9
+P2_DE              U4.36 U12.3
+P2_RX              U4.33 U13.2
+P2_SLR             U4.25 U12.7 U13.7
+P2_TRX             JP10.1 R18.2
+P2_TTX             JP9.1 R17.2
+P2_TX              U4.30 U12.5
+P2_Y               J9.1 JP11.1 R17.1 U12.8
+P2_Z               J9.2 JP9.2 JP12.1 U12.9
+RS232_1_C1N        C22.2 U5.3
+RS232_1_C1P        C22.1 U5.1
+RS232_1_C2N        C23.2 U5.5
+RS232_1_C2P        C23.1 U5.4
+RS232_1_CTS        U4.11 U5.9
+RS232_1_CTSI       J2.8 U5.8
+RS232_1_RTS        U4.10 U5.10
+RS232_1_RTSO       J2.7 U5.7
+RS232_1_RX         U4.23 U5.12
+RS232_1_RXD        J2.2 U5.13
+RS232_1_TX         U4.22 U5.11
+RS232_1_TXD        J2.3 U5.14
+RS232_1_VN         C25.1 U5.6
+RS232_1_VP         C24.1 U5.2
+RS232_2_C1N        C27.2 U6.3
+RS232_2_C1P        C27.1 U6.1
+RS232_2_C2N        C28.2 U6.5
+RS232_2_C2P        C28.1 U6.4
+RS232_2_CTS        U4.60 U6.9
+RS232_2_CTSI       J3.8 U6.8
+RS232_2_RTS        U4.44 U6.10
+RS232_2_RTSO       J3.7 U6.7
+RS232_2_RX         U4.53 U6.12
+RS232_2_RXD        J3.2 U6.13
+RS232_2_TX         U4.52 U6.11
+RS232_2_TXD        J3.3 U6.14
+RS232_2_VN         C30.1 U6.6
+RS232_2_VP         C29.1 U6.2
+SWCLK              J1.6 U4.50
+SWDIO              J1.4 U4.49
+SWO                J1.8 U4.56
+VCP_RX             J1.14 U4.8
+VCP_TX             J1.13 U4.9
+VIN                F1.1 J4.1 J5.1
 VIN_F              D1.1 D2.2 F1.2
 VIN_PROT           C1.1 C2.1 C9.1 D2.1 U1.7 U1.8 U3.7 U3.8

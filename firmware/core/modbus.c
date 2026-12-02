@@ -19,18 +19,8 @@ static int read_input(uint16_t a, uint16_t *v)
         *v = board.in_img[a];
         return MB_EX_NONE;
     }
-    if (a >= MB_REG_INFO && a < MB_REG_INFO + 8) {
-        uint32_t up = platform_millis() / 1000U;
-        switch (a - MB_REG_INFO) {
-        case 0: *v = board.board_id; break;
-        case 1: *v = (uint16_t)((ECU_FW_MAJOR << 8) | ECU_FW_MINOR); break;
-        case 2: *v = ecu_node_address(); break;
-        case 3: *v = (uint16_t)(up >> 16); break;
-        case 4: *v = (uint16_t)up; break;
-        case 5: *v = board_faults(); break;
-        case 6: *v = ecu_in_safe_state() ? 1U : 0U; break;
-        default: *v = (uint16_t)param_count(); break;
-        }
+    if (a >= MB_REG_INFO && a < MB_REG_INFO + ECU_INFO_WORDS) {
+        *v = ecu_info_word((uint8_t)(a - MB_REG_INFO));
         return MB_EX_NONE;
     }
     return MB_EX_ADDR;
@@ -66,10 +56,8 @@ static int write_holding(uint16_t a, uint16_t v, bool *outputs_changed)
         return MB_EX_NONE;
     }
     if (a == MB_REG_COMMAND) {
-        if (v == 0xA55A) return param_save() ? MB_EX_NONE : MB_EX_FAIL;
-        if (v == 0x5AA5) { param_defaults(); return MB_EX_NONE; }
-        if (v == 0xDEAD) { ecu_request_reboot(); return MB_EX_NONE; }
-        return MB_EX_VALUE;
+        int r = ecu_command(v);
+        return r == 0 ? MB_EX_NONE : r == -1 ? MB_EX_VALUE : MB_EX_FAIL;
     }
     if (a >= MB_REG_PARAM) {
         uint16_t id = (uint16_t)((a - MB_REG_PARAM) / 2U);

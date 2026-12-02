@@ -28,12 +28,8 @@
       "MCU"
     ],
     [
-      "947d0da9-0860-5f42-929a-92daeec73803",
-      "System bus segments"
-    ],
-    [
       "635590d1-8195-56c4-b291-57f8b94e0443",
-      "CAN ports"
+      "CAN system bus segments and CAN port"
     ],
     [
       "87bb32fb-c62d-5e74-8730-77d4cf38d26f",

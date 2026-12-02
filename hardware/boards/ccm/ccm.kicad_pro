@@ -24,10 +24,6 @@
       "Power supply"
     ],
     [
-      "fe8dd131-68d8-5311-86b5-30d08b652503",
-      "System bus"
-    ],
-    [
       "d19045c8-2094-509e-a87b-c7573d7c269b",
       "MCU"
     ],
@@ -37,7 +33,7 @@
     ],
     [
       "439f657f-7015-5192-93f8-3264ae02bc84",
-      "CAN ports"
+      "CAN system bus and CAN ports"
     ],
     [
       "71cbfabe-6eaa-5d0f-b049-81c53b0af75c",

@@ -11,20 +11,18 @@ DO_PINS = ["PC6", "PC7", "PC8", "PC9", "PB15", "PA9", "PA10", "PA11"]
 def build(symlib):
     b = Board("iom", "IO Module", symlib, comments=[
         "16x DI 12/24 V (sinking, PNP sensors), 8x DO low-side 0.5 A (IPS4260L)",
-        "Supply 9-30 V from system bus; DO field supply VDO 8-30 V on its own terminal"])
+        "Supply 9-30 V from the CAN system bus connector; DO field supply VDO 8-30 V on its own terminal"])
     b.root_notes.append("IOM - IO Module\n"
-                        "MCU STM32G474RET6. System bus RS-485 (STR485) on USART1 with hardware DE.\n"
+                        "MCU STM32G474RET6. System bus: CAN1 (FDCAN3 PA8/PA15), VIN/GND/CAN_H/CAN_L daisy chain. VCP on USART1 PB6/PB7.\n"
                         "DI: 10k wetting + 47k/10k divider + BAT54S clamp (RULES.md 4.4).\n"
                         "DO: 2x IPS4260L, ILIM 1.0 A, cut-off 1 ms. Loads connect between DOx and VDO.\n"
-                        "CAN1: FDCAN3 PA8/PA15. CAN: L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V; FDCAN pins are 5 V tolerant (FT).")
+                        "CAN: L9616 (5 V); FDCAN TX open-drain with 2.2k pull-up to 5 V; FDCAN pins are 5 V tolerant (FT).")
 
     B.power_supply(b.sheet("power", "Power supply"))
-    bus = b.sheet("bus", "System bus and CAN")
-    B.bus_node(bus)
-    B.can_port(bus, "CAN1", "CAN1_TXD", "CAN1_RXD")
+    B.can_port(b.sheet("can", "CAN system bus"), "CAN1", "CAN1_TXD", "CAN1_RXD", bus=("IN", "OUT"))
 
     m = b.sheet("mcu", "MCU")
-    assign = {"PB6": ("BUS_TX", "USART1_TX"), "PB7": ("BUS_RX", "USART1_RX"), "PA12": ("BUS_DE", "USART1_DE"),
+    assign = {"PB6": ("VCP_TX", "USART1_TX"), "PB7": ("VCP_RX", "USART1_RX"),
               "PC10": ("DOA_OL", "GPIO_EXTI"), "PC11": ("DOA_FLT", "GPIO_EXTI"),
               "PC12": ("DOB_OL", "GPIO_EXTI"), "PD2": ("DOB_FLT", "GPIO_EXTI"),
               "PC0": ("ADDR0", "GPIO_Input"), "PC1": ("ADDR1", "GPIO_Input"),
@@ -35,7 +33,7 @@ def build(symlib):
         assign[p] = ("DI%d_MCU" % n, "GPIO_Input")
     for n, p in enumerate(DO_PINS, 1):
         assign[p] = ("DO%d_CTL" % n, "GPIO_Output")
-    B.mcu(m, b, MCU, "STM32G474RETx", assign, leds={"LED_RUN": "green", "LED_FAULT": "red"},
+    B.mcu(m, b, MCU, "STM32G474RETx", assign, vcp=("VCP_TX", "VCP_RX"), leds={"LED_RUN": "green", "LED_FAULT": "red"},
           dip=["ADDR0", "ADDR1", "ADDR2", "ADDR3"])
 
     di = b.sheet("di", "Digital inputs")
