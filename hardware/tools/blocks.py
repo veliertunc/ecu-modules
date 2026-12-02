@@ -239,6 +239,7 @@ def ips4260l(sh, prefix, ins, outs, ol, flt, vdd):
     # INx through a series resistor; OL/FLT are open drain (pull-up needed).
     R(sh, "10k", "+3V3", ol)
     R(sh, "10k", "+3V3", flt)
+    C(sh, "100nF/100V", vdd, fp=C0805)    # RULES.md 4.0 decoupling exception (VCC, 50 V max)
     return ref
 
 
@@ -287,4 +288,5 @@ def can_port(sh, name, tx, rx, vs="+5V"):
                                          "C_H": name + "_H", "C_L": name + "_L", "VS": vs, "GND": "GND"},
            fields=st("L9616"))
     R(sh, "2.2k", vs, tx)
+    C(sh, "100nF", vs)                    # RULES.md 4.0 decoupling exception (VS)
     termination(sh, name + "_H", name + "_L", name + "_TERM")

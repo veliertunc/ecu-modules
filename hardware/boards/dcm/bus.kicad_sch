@@ -3438,49 +3438,211 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 116.84 111.76 0)
+		(lib_id "Device:C")
+		(at 119.38 109.22 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "318b1364-d5a1-5921-8898-83f48729c854")
-		(property "Reference" "R5"
-			(at 118.872 111.76 90)
+		(uuid "823a7f7f-0667-5f3d-bad6-024d0730eac0")
+		(property "Reference" "C12"
+			(at 120.015 106.68 0)
 			(effects
 				(font (size 1.27 1.27))
+				(justify left)
 			)
 		)
-		(property "Value" "120R"
-			(at 116.84 111.76 90)
+		(property "Value" "100nF"
+			(at 120.015 111.76 0)
 			(effects
 				(font (size 1.27 1.27))
+				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 115.062 111.76 90)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 120.3452 113.03 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
 		(property "Datasheet" "~"
-			(at 116.84 111.76 0)
+			(at 119.38 109.22 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 119.38 109.22 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "936841f4-23bb-5961-8c69-d11e09b53f72"))
+		(pin "2" (uuid "b5bb5e22-4883-54e6-aa79-37b4d15d1b16"))
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "C12") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 119.38 113.03) (xy 119.38 115.57))
+		(stroke (width 0) (type default))
+		(uuid "1eaa2e9f-f514-5ec5-8392-d5d4c71c8f9d")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 119.38 115.57 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "6c1b0b8d-6914-583a-b47e-80874b37bf24")
+		(property "Reference" "#PWR057"
+			(at 119.38 121.92 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 119.38 121.645 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 115.57 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 119.38 115.57 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 119.38 115.57 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "ea643ded-77d5-5928-8d31-e1881ac9051a"))
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR057") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 119.38 105.41) (xy 119.38 102.87))
+		(stroke (width 0) (type default))
+		(uuid "e4c72246-9b8c-5f44-a16e-912aba818b1b")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 119.38 102.87 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "84bc2e0e-1f73-5746-9d89-6b1b607e90a6")
+		(property "Reference" "#PWR058"
+			(at 119.38 106.68 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 119.38 96.795 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 102.87 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 119.38 102.87 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 119.38 102.87 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "35af3400-707c-5307-a195-02e34713064e"))
+		(instances
+			(project "dcm"
+				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "#PWR058") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 132.08 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0f3c9a8e-47e2-5fdb-91f2-e29323e103fe")
+		(property "Reference" "R5"
+			(at 134.112 111.76 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "120R"
+			(at 132.08 111.76 90)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 130.302 111.76 90)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 132.08 111.76 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
 		(property "Description" "Resistor"
-			(at 116.84 111.76 0)
+			(at 132.08 111.76 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "ee657f7b-2534-5040-82f0-82d1a281462c"))
-		(pin "2" (uuid "fa9534da-d5a8-5ae6-aaeb-e18043d61c23"))
+		(pin "1" (uuid "20f6ac0c-3d43-53eb-9eb9-174b8406494c"))
+		(pin "2" (uuid "e850000b-70bc-5deb-934f-4d26fd50714d"))
 		(instances
 			(project "dcm"
 				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "R5") (unit 1))
@@ -3488,12 +3650,12 @@
 		)
 	)
 	(wire
-		(pts (xy 116.84 115.57) (xy 116.84 118.11))
+		(pts (xy 132.08 115.57) (xy 132.08 118.11))
 		(stroke (width 0) (type default))
 		(uuid "8c5d6e03-6160-57b0-99ba-71ec824c5bc1")
 	)
 	(label "CAN1_TERM"
-		(at 116.84 118.11 270)
+		(at 132.08 118.11 270)
 		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
@@ -3502,12 +3664,12 @@
 		(uuid "c0cba1a0-cb81-5ceb-990a-224572d9a4f1")
 	)
 	(wire
-		(pts (xy 116.84 107.95) (xy 116.84 105.41))
+		(pts (xy 132.08 107.95) (xy 132.08 105.41))
 		(stroke (width 0) (type default))
 		(uuid "9cc3179d-95f0-52e1-8dd9-2c4e9f333eca")
 	)
 	(label "CAN1_H"
-		(at 116.84 105.41 90)
+		(at 132.08 105.41 90)
 		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
@@ -3517,48 +3679,48 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 147.32 101.6 0)
+		(at 162.56 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "710d2708-fe46-50af-9deb-a224512246ee")
+		(uuid "054ad4bb-08eb-51a9-83a0-1bc1e0505f2e")
 		(property "Reference" "JP2"
-			(at 147.32 99.06 0)
+			(at 162.56 99.06 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
 		(property "Value" "TERM"
-			(at 147.32 106.68 0)
+			(at 162.56 106.68 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 147.32 101.6 0)
+			(at 162.56 101.6 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
 		(property "Datasheet" "~"
-			(at 147.32 101.6 0)
+			(at 162.56 101.6 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 147.32 101.6 0)
+			(at 162.56 101.6 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(pin "1" (uuid "2e1b3c85-e758-5f3f-a5a4-2f4f3f36610d"))
-		(pin "2" (uuid "3daa3908-0dd0-5282-810d-e7eb98a3af06"))
+		(pin "1" (uuid "1df7d9e6-02b9-5d7c-9cdb-3668ea03399f"))
+		(pin "2" (uuid "5eb34c8f-2f42-56e2-940a-b2507bfb0b0a"))
 		(instances
 			(project "dcm"
 				(path "/c96d830f-1ef0-5399-8981-688f74fe5be3/796d7421-0736-50ab-9515-5a1d11142cfe" (reference "JP2") (unit 1))
@@ -3566,12 +3728,12 @@
 		)
 	)
 	(wire
-		(pts (xy 142.24 104.14) (xy 139.7 104.14))
+		(pts (xy 157.48 104.14) (xy 154.94 104.14))
 		(stroke (width 0) (type default))
 		(uuid "a8eef8be-af4a-5051-ae27-c8d240eb8cef")
 	)
 	(label "CAN1_L"
-		(at 139.7 104.14 180)
+		(at 154.94 104.14 180)
 		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
@@ -3580,12 +3742,12 @@
 		(uuid "404749d9-01e0-57e0-868f-3dc0b14bf744")
 	)
 	(wire
-		(pts (xy 142.24 101.6) (xy 139.7 101.6))
+		(pts (xy 157.48 101.6) (xy 154.94 101.6))
 		(stroke (width 0) (type default))
 		(uuid "401cd56f-ff58-5400-b940-5a7a93d7eca7")
 	)
 	(label "CAN1_TERM"
-		(at 139.7 101.6 180)
+		(at 154.94 101.6 180)
 		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))

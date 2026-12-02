@@ -10,7 +10,7 @@ Qty,References,Value,Footprint,Symbol,MPN,Manufacturer
 1,J7,CAN3,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal",Connector_Generic:Conn_01x03,,
 1,J3,BUS1_OUT,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",Connector_Generic:Conn_01x04,,
 1,J4,BUS2_OUT,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",Connector_Generic:Conn_01x04,,
-20,C5 C8 C12 C13 C14 C15 C16 C19 C20 C25 C26 C28 C29 C31 C32 C33 C34 C35 C36 C37,100nF,Capacitor_SMD:C_0603_1608Metric,Device:C,,
+23,C5 C8 C12 C13 C14 C15 C16 C19 C20 C25 C26 C28 C29 C31 C32 C33 C34 C35 C36 C37 C38 C39 C40,100nF,Capacitor_SMD:C_0603_1608Metric,Device:C,,
 1,C17,10uF,Capacitor_SMD:C_0805_2012Metric,Device:C,,
 1,C6,10uF/10V,Capacitor_SMD:C_0805_2012Metric,Device:C,,
 4,C7 C18 C27 C30,1uF,Capacitor_SMD:C_0603_1608Metric,Device:C,,

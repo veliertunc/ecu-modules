@@ -117,6 +117,10 @@ firmware/
   and record the conflict as `TODO(verify)` in `docs/architecture.md`.
 * Before adding or changing a part, read its typical application circuit and
   check every pin against it, including EN, bias, mode and exposed-pad pins.
+* **Decoupling exception** (decided 2026-12-02): when an IC's datasheet shows no
+  supply capacitor at all, fit one 100 nF X7R at each supply pin, rated for that
+  rail's maximum voltage. Currently applied to L9616 (VS) and IPS4260L (VCC,
+  100 V part). This never overrides capacitors the datasheet does specify.
 
 ### 4.1 Schematics are generated
 
