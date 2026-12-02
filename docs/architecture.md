@@ -55,7 +55,10 @@ Field loads (IPS4260L outputs, VNH5019A-E bridges, ACM op-amps) are fed from
 See [datasheet_audit.md](datasheet_audit.md) for the full per-IC audit against ST
 application circuits. Remaining items:
 
-1. ACM AOI2: DAC3_CH2 → OPAMP3 follower → PB1 (RM0440 internal routing).
+1. DCM current sense: with RCS = 1.5 kΩ (VNH5019A-E Fig. 4) and K ≈ 7000, V_CS reaches
+   3.3 V at about 15 A and up to 4.3 V at 20 A. The 10 kΩ series resistor limits the
+   injected current into PA2/PA3, but readings above ~15 A saturate. Firmware trips at
+   `hbN.ilimit_ma` (default 10 A). Check the injection limits, or lower RCS, for higher currents.
 2. IPS4260L footprint: KiCad `EP2.85x4mm` against the package EP of 3.0 × 4.2 mm
    (DS12305 Table 10). Check the land pattern.
 3. VNH5019A-E blocking capacitor (470 µF per bridge) is sized for about 10 A.

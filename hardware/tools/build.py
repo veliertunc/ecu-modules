@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import customsyms  # noqa: E402
+import fwpins  # noqa: E402
 from kigen import GenError, SymbolLibrary, _prop_val  # noqa: E402
 
 HW = os.path.dirname(HERE)
@@ -25,6 +26,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kicad-symbols")
     ap.add_argument("--footprints")
+    ap.add_argument("--cubemx-gpio-db", help="CubeMX GPIO-STM32G47x_gpio_v1_0_Modes.xml to refresh the AF cache")
     ap.add_argument("boards", nargs="*", default=BOARDS)
     a = ap.parse_args()
 
@@ -37,6 +39,8 @@ def main():
     if a.footprints:
         fps = {l.strip() for l in open(a.footprints, encoding="utf-8") if l.strip()}
 
+    aftab = fwpins.AfTable(os.path.join(HW, "lib", "stm32g47x_af.json"), a.cubemx_gpio_db)
+    fw = os.path.join(os.path.dirname(HW), "firmware", "boards")
     failed = False
     for code in a.boards:
         mod = importlib.import_module("boards." + code)
@@ -47,6 +51,13 @@ def main():
             print("ERROR", e)
             failed = True
             continue
+        try:
+            for i in board.insts:
+                if i.afcheck:
+                    fwpins.write_header(board, i, aftab, os.path.join(fw, code, "board_pins.h"))
+        except ValueError as e:
+            print("ERROR", e)
+            failed = True
         if fps is not None:
             for i in board.insts:
                 fp = i.footprint or _prop_val(i.info, "Footprint")

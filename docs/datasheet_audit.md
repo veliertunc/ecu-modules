@@ -23,10 +23,13 @@ text). This applies to all boards that use the part.
 | STD140N6F7 | STD140N6F7 datasheet, p. 1 | OK | G 1, D 2/tab, S 3 match the symbol. |
 | L9616 (added 2026-12-02) | DocID7425 Rev 3, Table 2, Table 4, Fig. 3, §4 | New | Pinout Table 2. Fig. 3: TXO/RXO to the controller, RA 120 Ω at each bus end (jumper). ASC to GND (≤ 1 Mbaud, §4). RX1 unused. Level interface required by Table 4 (TXO VIH ≥ 0.7 VS): FDCAN TX open-drain + 2.2 kΩ to VS; all FDCAN pins are FT. The datasheet shows no supply capacitor; a 100 nF on VS is fitted under the RULES.md §4.0 decoupling exception. |
 
+## Resolved
+
+* ACM AOI2 routing DAC3_CH2 → OPAMP3 → PB1: confirmed by the STM32G4 HAL
+  (`OPAMP_NONINVERTINGINPUT_DAC`: "DAC3_CH2 for OPAMP3"), used in `firmware/boards/acm/board.c`.
+
 ## Still open
 
-* ACM AOI2: DAC3_CH2 → OPAMP3 follower → PB1 internal routing must be checked in
-  RM0440 (reference manual not audited here).
 * IPS4260L footprint exposed pad (KiCad EP 2.85 × 4 mm vs. package 3.0 × 4.2 mm).
 * VNH5019A-E blocking capacitor: the datasheet suggests about 500 µF per 10 A of
   load. 470 µF per bridge suits about 10 A; scale it for the real motor current.
